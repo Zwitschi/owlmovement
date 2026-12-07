@@ -2,6 +2,21 @@
 
 This file contains all completed tasks for the project, moved here from the [TODO.md](TODO.md) file for record-keeping and reference.
 
+## 2026-12-07 - Icon wiring has a regression test
+
+Outcome: a template edit that drops an icon link, or a missing icon file, now fails the suite instead of
+reaching production silently.
+
+- `tests/test_app.py`: new `TestIcons` class. `test_every_page_links_the_icons` walks all five routes and asserts
+  each one references `images/favicon.ico`, `images/favicon-256.png` and `images/apple-touch-icon.png`, with
+  exactly two `rel="icon"` declarations. `test_icon_files_exist_and_the_ico_is_well_formed` checks the files on
+  disk and that `favicon.ico` begins with `00 00 01 00`.
+- `docs/testing.md` and `AGENTS.md`: suite count and class table updated to 35 tests in eight classes.
+
+Verification, same day: `python3 -m pytest -q` reports 35 passed. Negative checks: renaming
+`apple-touch-icon.png` in `_base.html` fails `test_every_page_links_the_icons`, and moving `favicon-256.png` out
+of `app/static/images/` fails the disk test; both were restored afterwards.
+
 ## 2026-12-07 - Source artwork moved out of the published tree
 
 Outcome: the 1.09 MB owl original is no longer copied into every deploy, and the icon pipeline still builds the

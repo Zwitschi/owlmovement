@@ -150,7 +150,7 @@ The four decisions that gate T3, T6, T8 and T9 are the first work item of each t
 | Dev server | `python3 app.py` | Flask debug on port 5000 |
 | Static export | `python3 generate_static.py` | deletes `build/` first, then rewrites pages and copies `app/static` |
 | Rebuild icons | `python3 tools/make_favicon.py` | needs `pip install -r requirements-dev.txt` and ImageMagick; `--preview` stops after the transparent PNG |
-| Tests | `python3 -m pytest -q` | 33 tests, `testpaths` pinned by `pytest.ini` |
+| Tests | `python3 -m pytest -q` | 35 tests, `testpaths` pinned by `pytest.ini` |
 | Serve the export | `python3 -m http.server 8000 --directory build/` | run `generate_static.py` first |
 | Inspect the icon | `identify app/static/images/favicon.ico` | expect 16, 32, 48, 64, 128 |
 | Preview a vector | `magick -background none app/static/images/owlmovement.svg -resize 256x256 /tmp/preview.png` | composite over a background before judging transparency |

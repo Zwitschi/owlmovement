@@ -320,6 +320,35 @@ class TestHTML:
         assert 'main.js' in data or '<script' in data
 
 
+class TestIcons:
+    """The icon links every page carries, and the files behind them."""
+
+    ROUTES = ['/', '/bio', '/portfolio', '/projects', '/contact']
+    ICONS = ['favicon.ico', 'favicon-256.png', 'apple-touch-icon.png']
+
+    def test_every_page_links_the_icons(self, client):
+        """Each route references the ico, the 256 px png and the apple-touch-icon."""
+        for route in self.ROUTES:
+            response = client.get(route)
+            assert response.status_code == 200
+            data = response.data.decode('utf-8')
+
+            for icon in self.ICONS:
+                assert f'images/{icon}' in data, f'{route} does not link {icon}'
+            # favicon.ico and favicon-256.png both declare rel="icon".
+            assert data.count('rel="icon"') == 2, f'{route} has an unexpected number of icon links'
+
+    def test_icon_files_exist_and_the_ico_is_well_formed(self, app):
+        """The referenced files are on disk, and the .ico starts with its 4-byte header."""
+        images = Path(app.static_folder) / 'images'
+        for icon in self.ICONS:
+            path = images / icon
+            assert path.is_file(), f'{icon} is missing from {images}'
+            assert path.stat().st_size > 0
+
+        assert (images / 'favicon.ico').read_bytes()[:4] == b'\x00\x00\x01\x00'
+
+
 class TestResponseHeaders:
     """Test suite for response headers and content type."""
 

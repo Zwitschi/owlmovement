@@ -1,6 +1,6 @@
 # TODO
 
-Current focus: **T7 - favicon regression tests**. T1-T5 and T9 are in `DONE.md`; T6 and T8 wait on decisions D2 and D3.
+Current focus: **T6 - 16 px icon legibility**, which waits on decision D2 (halo, badge or accept). T1-T5, T7 and T9 are in `DONE.md`; T8 waits on D3.
 Tasks are ordered by priority; one commit per task.
 Status markers and conventions: [`AGENTS.md`](AGENTS.md) § Task Management.
 
@@ -13,15 +13,6 @@ Goal: the mark stays visible on a near-black tab at 16 px (finding F1).
 - [ ] W3: rebuild and check — `identify app/static/images/favicon.ico` still lists 16/32/48/64/128, and corners stay transparent for the halo option
 
 Done when: the 16 px entry reads on a dark tab strip and no larger frame changed appearance unintentionally.
-
-## T7 - favicon regression tests
-
-Goal: a template edit cannot silently drop the icon links (finding F12).
-
-- [B] W1: add a `TestIcons` class asserting the three `<link>` tags on all five routes — blocked by T1, the suite cannot start; unblocks when T1/W3 is `[x]`
-- [B] W2: assert the referenced files exist on disk and `favicon.ico` begins with `\x00\x00\x01\x00` — blocked by T1; unblocks when T1/W3 is `[x]`
-
-Done when: removing a `<link>` line or an icon file turns the suite red.
 
 ## T8 - icon cleanup
 
