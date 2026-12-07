@@ -13,7 +13,9 @@ generated pattern, dimmed until the copy on top measures above 5:1.
   what lets the band patterns be scoped one page at a time.
 - W2: the poster primitives moved out of `.page-home` into shared rules — featured band ground, hairline
   `.project-card`, `.portfolio-item`, `.featured-item` and `.project-detail` cards, the link underline, and the
-  button hover colour (the hardcoded `#d99c00` became `var(--tan)`). Two duplicated rule pairs were merged.
+  button hover colour (the hardcoded `#d99c00` became `var(--tan)`). Card action buttons became ghost hairlines to
+  match "Learn More", the four dead page-title rules and `.section-subtitle` went with the old headings, and two
+  duplicated rule pairs were merged.
 - W3: `.page-band` — ink ground, chalk title, paper lede, 3 px berry rule, gradient scrim.
 - W4: three patterns generated locally on krea2_turbo_nvfp4 at 1920x1080 with a deliberately dimmed palette:
   `bg-bio-dim` (owl faces half in shadow, seed 862991795), `bg-portfolio-dim` (lattice of frames and owl eyes,
