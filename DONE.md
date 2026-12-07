@@ -2,6 +2,22 @@
 
 This file contains all completed tasks for the project, moved here from the [TODO.md](TODO.md) file for record-keeping and reference.
 
+## 2026-12-07 - One site name in every page title
+
+Outcome: no page names the brand twice in its `<title>`. The home page had named it three times over.
+
+`_base.html` rendered `<title>{{ title }} - Corey Pellizzi</title>` while every `metadata.json` title already ended
+with the brand, so the suffix doubled on five pages and the home page read `Corey Pellizzi - Comedian, Producer,
+Musician & Director - Corey Pellizzi`.
+
+- W1: the suffix is now added only when the title does not already contain `Corey Pellizzi`, so metadata stays the
+  source of truth and an entry may end with the brand or omit it. `TestPageTitle` holds every page to exactly one
+  occurrence across three cases (count, suffix added only when missing, no doubled separator). `docs/metadata.md`
+  gained a "Title rule" section so the next entry follows the same shape.
+
+Verified with `python3 -m pytest -q` (72 passed), `python3 generate_static.py`, and the live site after the merge:
+`/`, `/bio`, `/portfolio`, `/projects`, `/contact` and `/music` each name the brand once. PR #3 merged as `b0a2fba`.
+
 ## 2026-12-07 - Music page
 
 Outcome: `/music` exists as a page in its own right, reachable from the header, the home showcase, the bio and the
