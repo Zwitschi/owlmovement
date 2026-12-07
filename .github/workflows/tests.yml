@@ -1,0 +1,52 @@
+# Test suite and export build for pull requests.
+#
+# The deploy runs on Netlify, so this workflow is a gate, not a publisher: it must not
+# call Netlify or Cloudflare and needs no secrets. Python is pinned to the version
+# `netlify.toml` gives the build image, so a library that only works elsewhere shows up
+# on the pull request rather than in production.
+name: tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pytest:
+    name: pytest and export
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt -r requirements-dev.txt
+
+      - name: Run the test suite
+        run: python -m pytest -q
+
+      - name: Build the static export
+        run: python generate_static.py
+
+      - name: Check the export contains every page
+        run: |
+          for page in index bio portfolio projects contact music; do
+            test -s "build/$page.html" || { echo "missing build/$page.html"; exit 1; }
+          done
