@@ -258,39 +258,51 @@ browser → Cloudflare edge (proxied zone, WAF, HSTS preload)
         → Worker matomo-ai-tracker-coreypellizzi   routes: coreypellizzi.com/*, www.coreypellizzi.com/*
              · rewrites the origin host to $ORIGIN_URL, keeps the public host in x-forwarded-host
              · posts an async Matomo hit for allowlisted AI crawlers; fail-open, never delays the response
-        → https://owlmovement.netlify.app          the Netlify production deploy
+        → https://origin.coreypellizzi.com         CNAME → owlmovement.netlify.app, DNS only
+        → the Netlify production deploy
 ```
 
 Zone rules that matter: a 301 redirect rule sends `www` to the apex, and a cache rule keeps
 `/.well-known/acme-challenge/*` out of the cache. Cloudflare uses SSL mode Full (strict); the origin certificate
-is Netlify's own `*.netlify.app` one, because the Worker addresses the site by its Netlify hostname.
+is Netlify's, issued for the alias `origin.coreypellizzi.com` that the site holds alongside the apex.
 
-**The coupling to watch.** `ORIGIN_URL` is the only thing that connects the domain to the deployed site, and it
-lives in another repository: `app/cloudflare/matomo-ai-tracker/zones.json` (`00-docs`). Re-importing or renaming a
-Netlify site changes its `.netlify.app` name, which silently turns the custom domain into a 404 while the Netlify
-URL keeps working. That is what happened on 2026-12-07: the value still named `cheerful-bombolone-0947f9.netlify.app`,
-a deleted site, so both custom hosts returned Netlify's "Site not found" page.
+**The origin is a host this zone owns.** Until 2026-12-07 the Worker addressed the site by its generated
+`*.netlify.app` name, so renaming or re-importing the Netlify site silently 404-ed the domain while the Netlify URL
+kept working — that is exactly what happened when `cheerful-bombolone-0947f9.netlify.app` was deleted. The
+indirection is now a record we control:
 
-Fixing it is three commands in that repository:
+| Record | Type | Points at | Proxy |
+| --- | --- | --- | --- |
+| `origin.coreypellizzi.com` | CNAME | `owlmovement.netlify.app` | **off** |
+| `www.coreypellizzi.com` | CNAME | `origin.coreypellizzi.com` | on |
+| `coreypellizzi.com` | CNAME | `apex-loadbalancer.netlify.com` | on |
+
+`origin.coreypellizzi.com` is an **alias on the Netlify site**, so Netlify serves it and holds its certificate. The
+record must stay unproxied: a proxied one would send the Worker's subrequest back into this zone and around again.
+
+So the `.netlify.app` name appears in exactly one place — that CNAME — and `zones.json` names
+`https://origin.coreypellizzi.com` instead. If the Netlify site is renamed, one DNS record moves:
 
 ```sh
-cd app/cloudflare/matomo-ai-tracker
-# edit zones.json: "origin": "https://owlmovement.netlify.app"
-python3 scripts/generate-config.py          # regenerates wrangler.coreypellizzi.toml
-npx wrangler deploy --config wrangler.coreypellizzi.toml
+# Cloudflare dashboard → DNS → origin → point it at the new <site>.netlify.app target
+curl -sI https://origin.coreypellizzi.com/ | head -1     # must answer 200 before anything else
 ```
 
-Diagnosis, when the custom domain breaks: curl the origin host directly. If `https://owlmovement.netlify.app/`
-returns 200 while the domain does not, the Worker is the suspect, not DNS. A Netlify 404 page carrying an
-`x-nf-request-id` is Netlify answering, which rules out a Cloudflare-level failure.
+Nothing in the Worker or in this repository needs to change. The `00-docs` repository holds `ORIGIN_URL`, and it
+now names the alias; changing it for other reasons still goes through `python3 scripts/generate-config.py` and
+`npx wrangler deploy --config wrangler.coreypellizzi.toml`.
+
+Diagnosis, when the custom domain breaks: curl the origin host first. `https://origin.coreypellizzi.com/` answering
+200 while the domain does not points at the Worker; a Netlify 404 carrying `x-nf-request-id` means Netlify answered
+but does not know the hostname, so the alias is missing on the site.
 
 Because the Worker rewrites the host, Netlify never sees `coreypellizzi.com`: the domain is not a Netlify custom
 domain, so Netlify-side domain features (its own `www` redirect, domain analytics) do not apply. Canonical and
-`og:url` values come from `metadata.json` and now match the host that serves them. The apex DNS record still CNAMEs
-to `apex-loadbalancer.netlify.com`, a remnant of the earlier Netlify DNS setup; it is unused while the Worker is in
+`og:url` values come from `metadata.json` and match the host that serves them. The apex record still CNAMEs to
+`apex-loadbalancer.netlify.com`, a remnant of the earlier Netlify DNS setup; it is unused while the Worker is in
 front and would only serve as a fallback if the Worker were paused.
 
-`owlmovement.netlify.app` keeps serving the same deploy directly, which is how a deploy can be checked before
+`owlmovement.netlify.app` still serves the same deploy directly, which is how a deploy can be checked without
 touching DNS or the Worker.
 
 ## Rollback

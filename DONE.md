@@ -2,6 +2,37 @@
 
 This file contains all completed tasks for the project, moved here from the [TODO.md](TODO.md) file for record-keeping and reference.
 
+## 2026-12-07 - The domain no longer names the Netlify site
+
+Outcome: `coreypellizzi.com` reaches Netlify through a hostname this zone owns, `origin.coreypellizzi.com`. The
+`.netlify.app` name survives in exactly one DNS record, so renaming or re-importing the Netlify site is a
+one-record edit instead of the silent 404 that hit the domain on 2026-12-07.
+
+Closes the register item `T9/W10`. What changed:
+
+| Record | Type | Points at | Proxy |
+| --- | --- | --- | --- |
+| `origin.coreypellizzi.com` | CNAME | `owlmovement.netlify.app` | **off** — a proxied record would send the Worker's subrequest back into this zone |
+| `www.coreypellizzi.com` | CNAME | `origin.coreypellizzi.com` | on, still 301 to the apex |
+| `coreypellizzi.com` | CNAME | `apex-loadbalancer.netlify.com` | on, unchanged |
+
+- W1: the owner chose `origin.coreypellizzi.com`, mirroring `origin.allucanget.biz` in the same infra repository.
+- W2: the DNS-only CNAME was created through the Cloudflare API (`1204cc461cd0fdff90a3133ec8f408b9`).
+- W3: the hostname became a Netlify `domain_aliases` entry for the site, which is what makes Netlify answer it and
+  issue a certificate; it now answers 200 with `server: Netlify`.
+- W4: `www` repointed at the origin host (`5894d739fe242bf76a2e341ff2f75c24`).
+- W5: the Worker's `ORIGIN_URL` in `00-docs` was one line in `zones.json`; the wrangler config was regenerated,
+  `--check` and that repository's tests passed, and the Worker deployed as version
+  `1f2e2a25-e691-46a2-a034-5f2e7ce99c6f` (commit `c008bdb` there).
+- W6: `VENDOR.md` in that repository lost the stale `cheerful-bombolone-0947f9.netlify.app` row it still carried.
+- W7: verified — `grep owlmovement.netlify.app` over `zones.json`, every `wrangler.*.toml` and `VENDOR.md` returns
+  nothing; apex and `origin.` both answer 200 for `/music`; `www.` answers 301 to the apex; the stylesheet still
+  arrives through the Worker with `server: cloudflare`.
+- W8: `docs/deployment.md` § Custom domain now documents the request path, the three records, why the origin must
+  stay unproxied, the one-record rename procedure and the diagnosis order.
+
+Verified with `python3 -m pytest -q` (74 passed) after the doc change, and live requests to all three hostnames.
+
 ## 2026-12-07 - "Corkyverse" retired from the copy
 
 Outcome: five occurrences of the invented umbrella name are gone; the copy now says Owl Movement, which is what the
