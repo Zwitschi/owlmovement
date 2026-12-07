@@ -2,6 +2,51 @@
 
 This file contains all completed tasks for the project, moved here from the [TODO.md](TODO.md) file for record-keeping and reference.
 
+## 2026-12-07 - Dead contact-form styles removed
+
+Outcome: the contact page has been links-only since T3, so the `.contact-form` and `.form-group` rules were
+describing an interface that no longer exists. Five rules removed from `app/static/css/style.css` (1007 to 958
+lines): the form stack, the field groups, their labels, the input and textarea styling and the focus borders.
+
+Verified with `grep -c 'form-group\|contact-form\|textarea' app/static/css/style.css` returning 0,
+`grep -rn '<form' app/templates/` returning nothing, `python3 -m pytest -q` (40 passed) and a 200 response from
+all five routes after `python3 generate_static.py`.
+
+## 2026-12-07 - Poster layout on the owl palette
+
+Outcome: the whole site reads as poster print of the owl artwork — ink bars, chalk ground, crimson links,
+flat hairline cards, and the generated feather and eye bands carrying the home page edges. Every colour on the
+site is now one of nine tokens measured from `assets/source/owlmovement.svg`. Page weight fell instead of
+rising: the images the browser fetches for a card are a tenth of what they were.
+
+The ten work items, as they closed:
+
+- W1-W4 (earlier sessions): palette tokens in `:root`, backgrounds exported to
+  `app/static/images/backgrounds/`, the home hero rebuilt as an ink panel with the feather frame as a top and
+  bottom strip, and the home bands restyled. `assets/source/design/home-poster.jpg` is the accepted reference.
+- W5: `/bio`, `/portfolio`, `/projects` and `/contact` moved onto the same tokens. The six legacy colour
+  variables (`--primary-color`, `--secondary-color`, `--accent-color`, `--text-dark`, `--text-light`,
+  `--bg-light`) were renamed to palette tokens and both brand gradients became flat ink, so no page keeps the
+  blue/orange skin. Captured at 1280 px and 390 px: ink header and footer, chalk ground, left-aligned titles,
+  crimson links, hairline buttons.
+- W6: the home slice was verified before the rest of the site followed it; `/portfolio` still rendered the old
+  skin at that point, which was the scoping check.
+- W7: card images ship as WebP. `tools/make_card_images.py` writes `app/static/images/cards/` from every image
+  `content.json` references: stills get 400 px and 800 px variants, animations get one file with all frames
+  (2.3 MB GIF to 295 KB). Six sources totalling 5.5 MB became 500 KB of variants; the images a 1280 px home load
+  picks total about 460 KB, so the 1.5 MB target is met.
+- W8: the six legacy variables are gone — `grep -c 'var(--primary-color)\|var(--secondary-color)\|var(--accent-color)'`
+  on `style.css` returns 0.
+- W9: header and footer are shared rules now. The `.page-home .navbar` and `.page-home .footer` overrides were
+  deleted, so all five pages render the same 46 px mark, 1.3 rem wordmark and 3 px berry rule; the mobile header
+  was re-scaled to sit on one line at 390 px.
+- W10: `getting-caught-up.jpg`, `new-beginnings-and-old-endings.jpg` and `stains-of-comedy.png` — 2 MB that no
+  template or JSON referenced — moved to `assets/source/unused/`.
+
+Verified with `python3 -m pytest -q` (40 passed, including four new `TestCardImages` cases),
+`python3 generate_static.py`, a 200 response from all five routes, and screenshots of every page at 1280 px and
+390 px. Commit `f176972`.
+
 ## 2026-12-07 - AI-design tells removed from the stylesheet
 
 Outcome: the site no longer reads as a generated template. The audit against the `de-ai-ui` banned list found
