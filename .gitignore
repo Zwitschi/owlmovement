@@ -56,10 +56,5 @@ htmlcov/
 *.log
 logs/
 
-# Build artifacts
-dist/
-build/
-*.egg-info/
-
 # Instructions
 .github/instructions/

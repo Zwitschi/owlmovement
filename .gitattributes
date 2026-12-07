@@ -1,0 +1,13 @@
+# Every text file is stored with LF in the repository, whatever the editor writes.
+# This is what keeps a single-character edit from turning into a whole-file diff.
+* text=auto eol=lf
+
+# Binary formats: never converted, never diffed as text.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.woff binary
+*.woff2 binary
