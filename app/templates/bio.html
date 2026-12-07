@@ -1,7 +1,15 @@
-{% extends "_base.html" %} {% block content %}
-<section class="bio-section">
+{% extends "_base.html" %}
+{% block body_class %}page-bio{% endblock %}
+{% block content %}
+<section class="page-band">
   <div class="container">
     <h1>About {{ bio.name }}</h1>
+    <p class="band-lede">{{ meta.og_description }}</p>
+  </div>
+</section>
+
+<section class="bio-section">
+  <div class="container">
     <div class="bio-container">
       <div class="bio-image">
         <img

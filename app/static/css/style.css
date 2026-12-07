@@ -168,7 +168,7 @@ body {
 }
 
 .btn-primary:hover {
-  background-color: #d99c00;   /* 10% darker than --accent-color #f7b801 */
+  background-color: var(--tan);
 }
 
 .btn-secondary {
@@ -193,13 +193,65 @@ section {
   margin-bottom: 2rem;
 }
 
+/* Page band: every inner page opens on ink with its own dimmed pattern behind it.
+   `--band-image` is set per page further down; the scrim keeps the copy readable. */
+.page-band {
+  position: relative;
+  background-color: var(--ink);
+  background-image: var(--band-image, none);
+  background-position: center 42%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  color: var(--chalk);
+  padding: 4.75rem 0 3.5rem;
+  border-bottom: 3px solid var(--berry);
+  overflow: hidden;
+}
+
+.page-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(20, 15, 29, 0.84) 0%,
+    rgba(20, 15, 29, 0.64) 58%,
+    rgba(20, 15, 29, 0.52) 100%
+  );
+}
+
+.page-band .container {
+  position: relative;
+  z-index: 1;
+}
+
+.page-band h1 {
+  color: var(--chalk);
+  font-size: 3.4rem;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+
+.band-lede {
+  color: var(--paper);
+  font-size: 1.1rem;
+  max-width: 48ch;
+  margin-top: 1rem;
+}
+
 /* Featured Projects */
 .featured-projects {
-  background: var(--paper);
+  background: var(--chalk);
+  padding-top: 0;
+}
+
+.featured-projects .container {
+  padding-top: 3.5rem;
 }
 
 .featured-projects h2 {
-  font-size: 2.5rem;
+  font-size: 2.1rem;
   letter-spacing: -0.02em;
   margin-bottom: 2.2rem;
   color: var(--ink);
@@ -212,14 +264,15 @@ section {
 }
 
 .project-card {
-  border: 1px solid var(--border-color);
-  background: white;
-  overflow: hidden;
+  background: transparent;
+  border: 0;
+  border-top: 2px solid var(--ink);
+  padding-top: 1rem;
   transition: border-color 0.2s ease;
 }
 
 .project-card:hover {
-  border-color: var(--ink);
+  border-top-color: var(--crimson);
 }
 
 .project-image img {
@@ -229,7 +282,7 @@ section {
 }
 
 .project-info {
-  padding: 1.5rem;
+  padding: 1rem 0 0;
 }
 
 .project-info h3 {
@@ -257,8 +310,9 @@ section {
 }
 .project-link {
   color: var(--crimson);
+  font-weight: 700;
   text-decoration: none;
-  font-weight: 600;
+  border-bottom: 1px solid currentColor;
 }
 
 /* CTA Section */
@@ -312,10 +366,15 @@ section {
 }
 
 .portfolio-item {
-  border: 1px solid var(--border-color);
-  background: white;
-  overflow: hidden;
+  background: transparent;
+  border: 0;
+  border-top: 2px solid var(--ink);
+  padding-top: 1rem;
   transition: border-color 0.2s ease;
+}
+
+.portfolio-item:hover {
+  border-top-color: var(--crimson);
 }
 
 .portfolio-item:hover {
@@ -404,9 +463,10 @@ section {
   flex-direction: column;
   gap: 1rem;
   height: 100%;
-  padding: 1.25rem;
+  padding: 1rem 0 0;
   background: transparent;
-  border: 1px solid var(--border-color);
+  border: 0;
+  border-top: 2px solid var(--ink);
 }
 
 .featured-item-image {
@@ -445,9 +505,10 @@ section {
   flex-direction: column;
   gap: 1.25rem;
   height: 100%;
-  padding: 1.75rem;
-  background: white;
-  border: 1px solid var(--border-color);
+  padding: 1rem 0 0;
+  background: transparent;
+  border: 0;
+  border-top: 2px solid var(--ink);
 }
 
 .project-header {
@@ -742,6 +803,18 @@ section {
     letter-spacing: 0.06em;
   }
 
+  .page-band {
+    padding: 3rem 0 2.25rem;
+  }
+
+  .page-band h1 {
+    font-size: 2.4rem;
+  }
+
+  .band-lede {
+    font-size: 1rem;
+  }
+
   .bio-container,
   .contact-container {
     grid-template-columns: 1fr;
@@ -865,58 +938,7 @@ section {
   background-repeat: no-repeat;
 }
 
-/* Featured work: chalk ground, hairline rules, uncarded images. */
-.page-home .featured-projects {
-  background: var(--chalk);
-  padding-top: 0;
-}
-
-.page-home .featured-projects .container {
-  padding-top: 3.5rem;
-}
-
-.page-home .featured-projects h2 {
-  color: var(--ink);
-  text-align: left;
-  font-size: 2.1rem;
-  letter-spacing: -0.02em;
-  margin-bottom: 2.2rem;
-}
-
-.page-home .project-card {
-  background: transparent;
-  border: 0;
-  border-top: 2px solid var(--ink);
-  padding-top: 1rem;
-}
-
-.page-home .project-card:hover {
-  border-top-color: var(--crimson);
-  border-radius: 0;
-}
-
-.page-home .project-image img {
-  height: 200px;
-}
-
-.page-home .project-info {
-  padding: 1rem 0 0;
-}
-
-.page-home .project-info h3 {
-  color: var(--ink);
-}
-
-.page-home .project-info p {
-  color: #3a3340;
-}
-
-.page-home .project-link {
-  color: var(--crimson);
-  font-weight: 700;
-  border-bottom: 1px solid currentColor;
-  text-decoration: none;
-}
+/* Featured work on the home page uses the shared hairline cards above. */
 
 /* CTA: solid plum. */
 .page-home .cta-section {
@@ -956,3 +978,32 @@ section {
 }
 
 /* Footer: ink ground, tan headings. */
+
+/* ---------------------------------------------------------------------------
+   Page bands: one dimmed pattern per inner page (T16).
+   The generated art sits behind a 88-94% ink scrim, so the copy on it reads.
+   --------------------------------------------------------------------------- */
+
+.page-bio {
+  --band-image: url("../images/backgrounds/pattern-bio.jpg");
+  --band-image: image-set(url("../images/backgrounds/pattern-bio.webp") type("image/webp"),
+                          url("../images/backgrounds/pattern-bio.jpg") type("image/jpeg"));
+}
+
+.page-portfolio {
+  --band-image: url("../images/backgrounds/pattern-portfolio.jpg");
+  --band-image: image-set(url("../images/backgrounds/pattern-portfolio.webp") type("image/webp"),
+                          url("../images/backgrounds/pattern-portfolio.jpg") type("image/jpeg"));
+}
+
+.page-projects {
+  --band-image: url("../images/backgrounds/pattern-projects.jpg");
+  --band-image: image-set(url("../images/backgrounds/pattern-projects.webp") type("image/webp"),
+                          url("../images/backgrounds/pattern-projects.jpg") type("image/jpeg"));
+}
+
+.page-contact {
+  --band-image: url("../images/backgrounds/pattern-contact.jpg");
+  --band-image: image-set(url("../images/backgrounds/pattern-contact.webp") type("image/webp"),
+                          url("../images/backgrounds/pattern-contact.jpg") type("image/jpeg"));
+}

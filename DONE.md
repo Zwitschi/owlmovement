@@ -2,6 +2,33 @@
 
 This file contains all completed tasks for the project, moved here from the [TODO.md](TODO.md) file for record-keeping and reference.
 
+## 2026-12-07 - One poster layout for every page
+
+Outcome: `/bio`, `/portfolio`, `/projects` and `/contact` no longer look like the old site wearing new colours.
+Each opens on an ink band with its title and a lede drawn from `metadata.json`, sits on the chalk ground, and uses
+the same hairline cards, left-aligned headings and accent link colour as the home page. Every page now carries one
+generated pattern, dimmed until the copy on top measures above 5:1.
+
+- W1: `body_class` on the four templates (`page-bio`, `page-portfolio`, `page-projects`, `page-contact`), which is
+  what lets the band patterns be scoped one page at a time.
+- W2: the poster primitives moved out of `.page-home` into shared rules — featured band ground, hairline
+  `.project-card`, `.portfolio-item`, `.featured-item` and `.project-detail` cards, the link underline, and the
+  button hover colour (the hardcoded `#d99c00` became `var(--tan)`). Two duplicated rule pairs were merged.
+- W3: `.page-band` — ink ground, chalk title, paper lede, 3 px berry rule, gradient scrim.
+- W4: three patterns generated locally on krea2_turbo_nvfp4 at 1920x1080 with a deliberately dimmed palette:
+  `bg-bio-dim` (owl faces half in shadow, seed 862991795), `bg-portfolio-dim` (lattice of frames and owl eyes,
+  seed 55490605) and `bg-contact-dim` (paisley feathers, seed 1978930469). Prompts, seeds and the export step are
+  in `assets/source/backgrounds/prompts.json`.
+- W5: shipped as `pattern-{bio,portfolio,contact}` webp (72-77 KB) plus jpg fallback, cropped to 1920x640 from the
+  16:9 renders and wired through a per-page `--band-image` custom property.
+- W6: `/projects` got the owl crowd that had been generated and never used. It measured a 99th-percentile
+  luminance of 0.84, far too bright to scrim, so it ships dimmed to 0.09 as `pattern-projects`.
+- W7: verified — 45 tests pass including five new `TestPageBands` cases (body class, band plus lede, files present,
+  mean luminance under 60/255, home keeps its two strips), `generate_static.py` rebuilds with the patterns copied,
+  every route answers 200 from the dev server and from the exported build, and screenshots were taken at 1280 px
+  and 390 px. The contrast check puts chalk text at 6.4:1 and paper at 5.5:1 against the brightest pixel of the
+  worst band, behind the 0.52 scrim at its lightest end.
+
 ## 2026-12-07 - Dead contact-form styles removed
 
 Outcome: the contact page has been links-only since T3, so the `.contact-form` and `.form-group` rules were

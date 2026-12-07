@@ -210,6 +210,56 @@ class TestCardImages:
         assert 'src="/static/images/thumbnail_for_odyssey.png"' in data
 
 
+class TestPageBands:
+    """Every inner page opens on an ink band with its own dimmed pattern (T16)."""
+
+    PAGES = {
+        '/bio': ('page-bio', 'pattern-bio'),
+        '/portfolio': ('page-portfolio', 'pattern-portfolio'),
+        '/projects': ('page-projects', 'pattern-projects'),
+        '/contact': ('page-contact', 'pattern-contact'),
+    }
+
+    def test_each_page_declares_its_body_class(self, client):
+        """The scoped CSS needs a body class on every page, not just the home page."""
+        for route, (body_class, _) in self.PAGES.items():
+            html = client.get(route).data.decode('utf-8')
+            assert f'<body class="{body_class}">' in html, route
+
+    def test_each_page_renders_a_band_and_lede(self, client):
+        """The band carries the page title and the subtitle comes from metadata."""
+        for route in self.PAGES:
+            html = client.get(route).data.decode('utf-8')
+            assert 'class="page-band"' in html, route
+            assert 'class="band-lede"' in html, route
+
+    def test_band_patterns_ship_as_webp_with_a_fallback(self, app):
+        """Each band pattern is a webp plus a jpg, and the stylesheet points at both."""
+        css = (Path(app.static_folder) / 'css' / 'style.css').read_text()
+        backgrounds = Path(app.static_folder) / 'images' / 'backgrounds'
+        for _, pattern in self.PAGES.values():
+            assert (backgrounds / f'{pattern}.webp').exists(), pattern
+            assert (backgrounds / f'{pattern}.jpg').exists(), pattern
+            assert f'{pattern}.webp' in css and f'{pattern}.jpg' in css, pattern
+
+    def test_patterns_are_dark_enough_for_the_copy(self, app):
+        """Measured mean luminance stays near-black, so cream text keeps its contrast."""
+        from PIL import Image
+
+        backgrounds = Path(app.static_folder) / 'images' / 'backgrounds'
+        for _, pattern in self.PAGES.values():
+            with Image.open(backgrounds / f'{pattern}.webp') as im:
+                raw = im.convert('RGB').resize((60, 20)).tobytes()
+            mean = sum(raw) / len(raw)
+            assert mean < 60, f'{pattern} averages {mean:.0f}/255, too bright for chalk text'
+
+    def test_home_keeps_the_two_bands_it_had(self, app):
+        """The home page keeps the hero frame strip and the eye divider."""
+        css = (Path(app.static_folder) / 'css' / 'style.css').read_text()
+        assert 'hero-frame-strip.webp' in css
+        assert 'eye-divider-strip.webp' in css
+
+
 class TestPageContent:
     """Test suite for page content rendering."""
 

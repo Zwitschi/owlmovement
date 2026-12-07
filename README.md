@@ -225,9 +225,17 @@ To add or update content:
 **CSS** (`app/static/css/style.css`)
 
 - Responsive design with mobile-first approach
-- CSS variables for consistent theming
+- Nine colour tokens in `:root`, measured from `assets/source/owlmovement.svg`
 - Flexbox and CSS Grid for layouts
 - Smooth transitions and animations
+
+**Page bands and patterns**
+
+Every page opens on an ink band (`.page-band`) carrying the page title and a short lede. Each inner page sets its
+own dimmed pattern through `--band-image`, and a gradient scrim over it keeps the chalk and paper text above 5:1
+contrast. The home page additionally runs the feather frame strip above the hero and the eye divider between
+sections. Patterns are generated locally; prompts, seeds and the dimming step are in
+`assets/source/backgrounds/prompts.json`.
 
 **JavaScript** (`app/static/js/main.js`)
 

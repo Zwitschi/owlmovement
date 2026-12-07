@@ -1,6 +1,6 @@
 {
-  "note": "Backgrounds for T15: regenerate with the local ComfyUI script and these seeds.",
-  "style_suffix": "Screen-printed poster illustration, flat limited palette, bold ink outlines, risograph grain, 1970s psychedelic rock poster influence.",
+  "note": "Backgrounds for T15 and T16. Regenerate with the local ComfyUI script and these seeds. The T16 page bands are deliberately dimmed (mean luminance about 0.03, 99th percentile about 0.1) so chalk and paper text on top stays above 5:1 contrast behind a 0.5-0.85 ink scrim.",
+  "style_suffix": "Screen-printed poster illustration, flat limited palette, bold ink outlines, risograph grain, 1970s psychedelic rock poster influence. For the T16 page bands: deep low-key night palette, mostly near-black ink, muted plum, clay and terracotta, evenly dim overall, no bright cream or amber fields, no white paper.",
   "scenes": {
     "bg-hero-feathers": {
       "prompt": "An ornamental frame of owl feathers and concentric paisley swirls around a large empty near-black centre, plum magenta terracotta amber and cream, symmetric, decorative, dense pattern at the edges only, negative space in the middle",
@@ -28,6 +28,50 @@
       "seed": 1583200678,
       "generator": "ComfyUI 0.47.0, krea2_turbo_nvfp4, 1920x1080, 10 steps, cfg 1.0",
       "rendered": "2026-12-07"
+    },
+    "bg-bio-dim": {
+      "prompt": "A dim field of overlapping owl faces half lost in shadow, feathers in deep plum and clay, faint terracotta outlines on near-black ink, quiet and low-key, an evenly dark decorative texture",
+      "negative": "text, words, letters, captions, watermark, signature, logo, ui, frame, photorealistic, photograph, 3d render, blurry, bright cream background, pale, washed out, white highlights, high key, sunlit, neon, glowing, high contrast white",
+      "steps": 10,
+      "cfg": 1.0,
+      "seed": 862991795,
+      "generator": "ComfyUI 0.47.0, krea2_turbo_nvfp4, 1920x1080, 10 steps, cfg 1.0",
+      "rendered": "2026-12-07",
+      "page": "/bio",
+      "export": "cropped to 1920x640, webp q72 and jpg q82"
+    },
+    "bg-portfolio-dim": {
+      "prompt": "A dark lattice of empty picture frames and owl eyes arranged in a regular grid, deep plum and clay shapes on near-black ink, muted crimson pupils, faint terracotta outlines, evenly dark decorative print",
+      "negative": "text, words, letters, captions, watermark, signature, logo, ui, photorealistic, photograph, 3d render, blurry, bright cream background, pale, washed out, white highlights, high key, sunlit, neon, glowing",
+      "steps": 10,
+      "cfg": 1.0,
+      "seed": 55490605,
+      "generator": "ComfyUI 0.47.0, krea2_turbo_nvfp4, 1920x1080, 10 steps, cfg 1.0",
+      "rendered": "2026-12-07",
+      "page": "/portfolio",
+      "export": "cropped to 1920x640, webp q72 and jpg q82"
+    },
+    "bg-contact-dim": {
+      "prompt": "Dim paisley swirls and owl feathers curling into each other across the frame, deep plum, clay and muted crimson on near-black ink, low-key screen print, subtle terracotta outlines, evenly dark, calm and dense",
+      "negative": "text, words, letters, captions, watermark, signature, logo, ui, photorealistic, photograph, 3d render, blurry, bright cream background, pale, washed out, white highlights, high key, sunlit, neon, glowing",
+      "steps": 10,
+      "cfg": 1.0,
+      "seed": 1978930469,
+      "generator": "ComfyUI 0.47.0, krea2_turbo_nvfp4, 1920x1080, 10 steps, cfg 1.0",
+      "rendered": "2026-12-07",
+      "page": "/contact",
+      "export": "cropped to 1920x640, webp q72 and jpg q82"
+    },
+    "pattern-projects": {
+      "prompt": "derived, not generated: bg-curious-owls (owls-poster.jpg) dimmed with magick -modulate 44,50 -colorize 34% in #2a1b33 and cropped to 1920x640",
+      "negative": "",
+      "steps": 0,
+      "cfg": 0.0,
+      "seed": 1583200678,
+      "generator": "ImageMagick 7 from assets/source/backgrounds/owls-poster.jpg",
+      "rendered": "2026-12-07",
+      "page": "/projects",
+      "export": "webp q72 and jpg q82"
     }
   }
 }

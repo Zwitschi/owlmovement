@@ -1,9 +1,15 @@
-{% extends "_base.html" %} {% block content %}
-<section class="projects-section">
+{% extends "_base.html" %}
+{% block body_class %}page-projects{% endblock %}
+{% block content %}
+<section class="page-band">
   <div class="container">
     <h1>Projects</h1>
-    <p class="section-subtitle">Current and recent creative projects</p>
+    <p class="band-lede">{{ meta.og_description }}</p>
+  </div>
+</section>
 
+<section class="projects-section">
+  <div class="container">
     {% if featured_projects %}
     <section class="featured-projects-section">
       <h2>Featured Shows & Collaborations</h2>

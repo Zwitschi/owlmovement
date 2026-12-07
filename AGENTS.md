@@ -152,7 +152,7 @@ The four decisions that gate T3, T6, T8 and T9 are the first work item of each t
 | Static export | `python3 generate_static.py` | deletes `build/` first, then rewrites pages and copies `app/static` |
 | Rebuild icons | `python3 tools/make_favicon.py` | needs `pip install -r requirements-dev.txt` and ImageMagick; `--preview` stops after the transparent PNG |
 | Rebuild card images | `python3 tools/make_card_images.py` | needs ImageMagick; reads `content.json` and writes `app/static/images/cards/` |
-| Tests | `python3 -m pytest -q` | 40 tests, `testpaths` pinned by `pytest.ini` |
+| Tests | `python3 -m pytest -q` | 45 tests, `testpaths` pinned by `pytest.ini` |
 | Serve the export | `python3 -m http.server 8000 --directory build/` | run `generate_static.py` first |
 | Inspect the icon | `identify app/static/images/favicon.ico` | expect 16, 32, 48, 64, 128 |
 | Preview a vector | `magick -background none assets/source/owlmovement.svg -resize 256x256 /tmp/preview.png` | composite over a background before judging transparency |
@@ -170,7 +170,8 @@ Order matters: run `tools/make_favicon.py` before `generate_static.py`, because 
 | `app/static/images/` | Site images plus the derived icon set | `favicon.ico`, `favicon-256.png`, `apple-touch-icon.png` and `owl-mark.svg` are generated from the blueprint; keep source artwork out of here |
 | `app/static/images/cards/` | Web-sized WebP variants of every image `content.json` references, served through the `card_webp` filter and a `<picture>` source | generated; rerun `tools/make_card_images.py` instead of editing |
 | `assets/source/` | Source artwork the pipeline reads: `owlmovement.svg` (the blueprint every icon is built from) and `owlmovement-original.png` (the raster it was traced from) | never published |
-| `assets/source/backgrounds/` | Generated page backgrounds, their prompts and seeds | never published; the copies that ship go to `app/static/images/backgrounds/` |
+| `assets/source/backgrounds/` | Generated page backgrounds and band patterns, their prompts and seeds in `prompts.json` | never published; the copies that ship go to `app/static/images/backgrounds/` |
+| `app/static/images/backgrounds/` | The band patterns and strips the CSS loads, webp with a jpg fallback | set per page through `--band-image`; regenerate rather than editing |
 | `assets/source/design/` | Layout prototype and before/after screenshots | never published |
 | `content.json`, `metadata.json` | All page copy and SEO metadata | the source of truth for text |
 | `tests/` | pytest suite, fixtures in `conftest.py` | see T1 before running |

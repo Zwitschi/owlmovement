@@ -1,10 +1,15 @@
-{% extends "_base.html" %} {% block content %}
-<section class="contact-section">
+{% extends "_base.html" %}
+{% block body_class %}page-contact{% endblock %}
+{% block content %}
+<section class="page-band">
   <div class="container">
     <h1>Get In Touch</h1>
-    <p class="section-subtitle">Let's collaborate on something amazing</p>
+    <p class="band-lede">{{ meta.og_description }}</p>
+  </div>
+</section>
 
-    <div class="contact-container">
+<section class="contact-section">
+  <div class="container">    <div class="contact-container">
       <div class="contact-info">
         <h2>Connect</h2>
         <p>Reach out through any of my social media channels:</p>

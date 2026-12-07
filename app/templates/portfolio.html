@@ -1,11 +1,15 @@
-{% extends "_base.html" %} {% block content %}
-<section class="portfolio-section">
+{% extends "_base.html" %}
+{% block body_class %}page-portfolio{% endblock %}
+{% block content %}
+<section class="page-band">
   <div class="container">
     <h1>Portfolio</h1>
-    <p class="section-subtitle">
-      A showcase of work across comedy, music, film, and digital media
-    </p>
+    <p class="band-lede">{{ meta.og_description }}</p>
+  </div>
+</section>
 
+<section class="portfolio-section">
+  <div class="container">
     <div class="portfolio-filters">
       <button class="filter-btn active" data-filter="all">All</button>
       <button class="filter-btn" data-filter="comedy">Comedy</button>
