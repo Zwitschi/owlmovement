@@ -152,7 +152,8 @@ The four decisions that gate T3, T6, T8 and T9 are the first work item of each t
 | Static export | `python3 generate_static.py` | deletes `build/` first, then rewrites pages and copies `app/static` |
 | Rebuild icons | `python3 tools/make_favicon.py` | needs `pip install -r requirements-dev.txt` and ImageMagick; `--preview` stops after the transparent PNG |
 | Rebuild card images | `python3 tools/make_card_images.py` | needs ImageMagick; reads `content.json` and writes `app/static/images/cards/` |
-| Tests | `python3 -m pytest -q` | 54 tests, `testpaths` pinned by `pytest.ini` |
+| Purge the edge cache | `python3 tools/purge_cache.py` | needs `CLOUDFLARE_ZONE_ID` and a purge token in `.env`; the same purge runs automatically after each deploy (`plugins/purge-edge-cache/`) |
+| Tests | `python3 -m pytest -q` | 60 tests, `testpaths` pinned by `pytest.ini` |
 | Serve the export | `python3 -m http.server 8000 --directory build/` | run `generate_static.py` first |
 | Inspect the icon | `identify app/static/images/favicon.ico` | expect 16, 32, 48, 64, 128 |
 | Preview a vector | `magick -background none assets/source/owlmovement.svg -resize 256x256 /tmp/preview.png` | composite over a background before judging transparency |
@@ -178,6 +179,7 @@ Order matters: run `tools/make_favicon.py` before `generate_static.py`, because 
 | `app/icons.py` | Brand marks for social and platform links, vendored from simple-icons (CC0-1.0), plus the hostname lookup | edit the path data only when a brand changes its mark |
 | `tools/make_favicon.py` | Crop, alpha, vector trace, ICO packing | regenerate rather than hand-editing icons |
 | `tools/make_card_images.py` | WebP variants of the content images, 400/800 px for stills and one file for animations | regenerate rather than hand-editing |
+| `plugins/purge-edge-cache/` | Netlify build plugin that purges the Cloudflare edge cache in `onSuccess` | runs on Netlify only; `tools/purge_cache.py` is the manual path |
 | `generate_static.py` | Static site export | never edit `build/` by hand |
 | `build/` | Generated output, gitignored | throw it away and regenerate |
 | `docs/` | Human-facing guides | describes current state, not the backlog |

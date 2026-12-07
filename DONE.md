@@ -2,6 +2,53 @@
 
 This file contains all completed tasks for the project, moved here from the [TODO.md](TODO.md) file for record-keeping and reference.
 
+## 2026-12-07 - One header, Spotify everywhere, brand marks from simple-icons
+
+Outcome: the header carries the same navigation and an Instagram link on every page, the Spotify artist page is
+reachable from wherever music is sold, and social and platform links show the recognisable brand mark.
+
+**T17 - one header.** `.navbar` is one rule set and `_nav.html` the only header markup; the navbar container was
+narrowed to the 1200 px measure the rest of the site uses, which leaves room for the mark and keeps the row on one
+line at 390 px. The Instagram link reads its destination from `content.json`, carries the brand mark at 18 px and
+`aria-label="Instagram"`, and the 404 and 500 pages now receive the social links they render.
+
+**T18 - Spotify.** `https://open.spotify.com/intl-de/artist/367DsRThjCifIkh8BN3y0j` is in the footer follow list on
+every page, under *More Platforms* on `/contact`, and on the *Original Music* card on `/projects`. Three lines
+added to `content.json`, so the copy still lives in one place.
+
+**T19 - icons.** `app/icons.py` holds eleven marks vendored from simple-icons (CC0-1.0, retrieved 2026-12-07) —
+instagram, spotify, soundcloud, youtube, twitch, tiktok, facebook, x, kofi, imdb and spreadshirt for the merch
+shop. `_icons.html` renders one as an inline SVG in `currentColor`, and `icon_for_url()` maps a link's hostname to
+its mark, so no template names a brand and no page load calls a CDN. The data is registered as a Jinja global
+rather than a context processor, because an imported macro does not inherit the render context.
+
+Verified with `python3 -m pytest -q` (48 passing at the time, eight new cases across `TestSpotify` and `TestIcons`),
+markup counts per page (10 marks on a page without link lists, 20 on `/contact`, 22 on `/projects`), screenshots of
+the header at 1280 px and 390 px, and a footer capture showing all nine platforms.
+
+## 2026-12-07 - Cloudflare cache purged on deploy
+
+Outcome: a deploy is visible at the edge immediately. Pages were already safe, because Netlify serves them with
+`max-age=0` and Cloudflare answers `DYNAMIC`; the risk was `/static/*`, which the edge holds for four hours, so a
+restyle could sit behind the previous stylesheet.
+
+- W1: measured the live headers — pages `public, max-age=0, must-revalidate` and `DYNAMIC`, assets
+  `public, max-age=14400, must-revalidate` and cached.
+- W2: chose a local Netlify build plugin over a Worker endpoint or a dashboard webhook, because `onSuccess` is
+  the only hook that fires after the deploy is published. Purging during the build would be undone by traffic
+  refilling the cache from the old origin before the new files landed.
+- W3: `plugins/purge-edge-cache/` wired through `[[plugins]]` in `netlify.toml`; it purges the whole zone, skips
+  without credentials, and never fails a deploy that is already live. `tools/purge_cache.py` does the same by
+  hand and reads `.env`. Credentials and the method are documented in `.env.example` and
+  `docs/deployment.md` § Cache invalidation.
+- W4: run against the live zone, the plugin reported `Edge cache purged`, and a request straight after a purge
+  returned `cf-cache-status: MISS` where the cached copy had been. Observing a real deploy is still blocked on
+  `T9/W5` (no pull request exists), so that half stays a register line.
+
+Verified with `python3 -m pytest -q` (60 passed, six new `TestCachePurge` cases covering the netlify.toml wiring,
+the plugin files, the `onSuccess` export, the credential guard and the purge payload), plus the two live purges
+above.
+
 ## 2026-12-07 - Design system audit, AVIF backgrounds, divider bands
 
 Outcome: the stylesheet has one palette and one type scale, the backgrounds travel in the format that saves the

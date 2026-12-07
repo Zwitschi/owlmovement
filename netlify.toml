@@ -12,3 +12,8 @@
 [build.environment]
   # Kept in step with docs/deployment.md. The build image installs any official CPython version.
   PYTHON_VERSION = "3.13"
+
+[[plugins]]
+  # Local plugin. Runs after the deploy is live and purges the Cloudflare edge cache, which
+  # otherwise keeps serving the previous stylesheet and images for up to four hours (T21).
+  package = "/plugins/purge-edge-cache"

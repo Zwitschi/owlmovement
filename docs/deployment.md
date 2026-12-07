@@ -177,6 +177,50 @@ curl -s https://<site>/ | grep -c 'rel="icon"'        # 2: favicon.ico and favic
 Then check the Netlify UI: the deploy marked *Published* is the build that ran `generate_static.py`, not an
 older repo-root deploy.
 
+## Cache invalidation (T21)
+
+Cloudflare sits in front of Netlify through the Worker that proxies `coreypellizzi.com`, so two caches stack:
+Netlify's own CDN and Cloudflare's edge.
+
+Measured on the live site (2026-12-07):
+
+| Path | `cache-control` from Netlify | `cf-cache-status` | Meaning |
+| --- | --- | --- | --- |
+| `/` and every page | `public, max-age=0, must-revalidate` | `DYNAMIC` | not cached at the edge; a deploy is visible at once |
+| `/static/*` | `public, max-age=14400, must-revalidate` | `MISS` / `REVALIDATED` | cached for up to four hours |
+
+So pages are never stale, but a deploy that rewrites `style.css` or a background image can sit behind an
+edge copy for the rest of those four hours.
+
+`plugins/purge-edge-cache/` is a local Netlify build plugin that calls the Cloudflare purge API in `onSuccess`,
+which fires once the deploy is published. That order matters: a purge during the build would be refilled by
+traffic from the old origin before the new files land.
+
+Set these in Netlify (Site configuration → Environment variables):
+
+| Variable | Source |
+| --- | --- |
+| `CLOUDFLARE_ZONE_ID` | the zone listing call in `.env.example`; `coreypellizzi.com` is `985e733a02ecbe808f44240b9d267dc2` |
+| `CLOUDFLARE_PURGE_TOKEN` | a Cloudflare API token limited to `Zone → Cache Purge → Purge` on that zone |
+
+Without them the plugin logs "Edge cache untouched" and the deploy continues, so forks and local builds work.
+
+Manual purge, for the times a deploy predates the plugin or something needs dropping by hand:
+
+```sh
+python3 tools/purge_cache.py                          # everything in the zone
+python3 tools/purge_cache.py --list https://coreypellizzi.com/static/css/style.css
+```
+
+Both the plugin and the tool read `.env` when the variables are not exported.
+
+Verifying it worked: purge, then request a cached asset and read the header back.
+
+```sh
+python3 tools/purge_cache.py
+curl -sI https://coreypellizzi.com/static/css/style.css | grep -i cf-cache-status   # MISS, then REVALIDATED
+```
+
 ## Deploy previews and contexts
 
 - Pull requests from this repository get a deploy preview on a `deploy-preview-<n>` subdomain. Forks do not

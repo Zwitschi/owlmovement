@@ -1,0 +1,7 @@
+{
+  "name": "purge-edge-cache",
+  "version": "1.0.0",
+  "description": "Purge the Cloudflare edge cache after a Netlify deploy is live.",
+  "type": "module",
+  "main": "index.js"
+}

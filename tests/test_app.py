@@ -260,6 +260,61 @@ class TestPageBands:
         assert 'eye-divider-strip.webp' in css
 
 
+class TestCachePurge:
+    """A deploy drops the Cloudflare edge cache through a Netlify build plugin (T21)."""
+
+    ROOT = Path(__file__).parent.parent
+
+    def test_netlify_config_loads_the_local_plugin(self):
+        config = (self.ROOT / 'netlify.toml').read_text()
+        assert '[[plugins]]' in config
+        assert '/plugins/purge-edge-cache' in config
+
+    def test_plugin_files_exist(self):
+        plugin = self.ROOT / 'plugins' / 'purge-edge-cache'
+        for name in ('index.js', 'manifest.yml', 'package.json'):
+            assert (plugin / name).exists(), name
+
+    def test_plugin_purges_only_after_success(self):
+        source = (self.ROOT / 'plugins' / 'purge-edge-cache' / 'index.js').read_text()
+        assert 'export async function onSuccess' in source
+        assert 'purge_everything' in source
+        # a failed purge must not fail an already-published deploy
+        assert 'catch' in source
+
+    def test_plugin_skips_without_credentials(self):
+        source = (self.ROOT / 'plugins' / 'purge-edge-cache' / 'index.js').read_text()
+        assert 'if (!token())' in source
+
+    def test_manual_purge_tool_builds_the_right_payload(self, monkeypatch):
+        """Purge everything by default, or exactly the URLs it is handed."""
+        import sys
+
+        sys.path.insert(0, str(self.ROOT))
+        from tools import purge_cache
+
+        sent = {}
+
+        def fake_request(method, path, payload=None):
+            sent.update(method=method, path=path, payload=payload)
+            return {'success': True}
+
+        monkeypatch.setattr(purge_cache, 'request', fake_request)
+        monkeypatch.setattr(purge_cache, 'zone_id', lambda: 'zone123')
+
+        purge_cache.purge()
+        assert sent['payload'] == {'purge_everything': True}
+        assert sent['path'] == '/zones/zone123/purge_cache'
+
+        purge_cache.purge(['https://coreypellizzi.com/static/css/style.css'])
+        assert sent['payload'] == {'files': ['https://coreypellizzi.com/static/css/style.css']}
+
+    def test_env_example_documents_the_new_variables(self):
+        example = (self.ROOT / '.env.example').read_text()
+        assert 'CLOUDFLARE_ZONE_ID=' in example
+        assert 'CLOUDFLARE_PURGE_TOKEN' in example
+
+
 class TestDesignSystem:
     """One palette, one type scale, one card treatment, and modern image formats (T20)."""
 
