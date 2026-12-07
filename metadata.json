@@ -58,5 +58,17 @@
     "twitter_card": "summary",
     "twitter_creator": "@corkycomedynow",
     "canonical": "https://coreypellizzi.com/contact"
+  },
+  "music": {
+    "title": "Music - Owl Movement & Corky Time | Corey Pellizzi",
+    "description": "Original music by Corey Pellizzi under the Owl Movement and Corky Time names. Listen on Spotify and SoundCloud, including music from the Super Silly Show.",
+    "keywords": "music, owl movement, corky time, super silly show, spotify, soundcloud, original music, soundscapes, Corey Pellizzi",
+    "og_title": "Owl Movement Music",
+    "og_description": "Original music and soundscapes from the Corkyverse, streaming on Spotify and SoundCloud.",
+    "og_image": "https://coreypellizzi.com/static/images/comedy-square-logo.png",
+    "og_url": "https://coreypellizzi.com/music",
+    "twitter_card": "summary_large_image",
+    "twitter_creator": "@corkycomedynow",
+    "canonical": "https://coreypellizzi.com/music"
   }
 }

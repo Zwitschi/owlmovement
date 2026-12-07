@@ -94,6 +94,17 @@
       "rendered": "2026-12-07",
       "page": "/projects",
       "export": "cropped to 1920x320, avif crf38, webp q78, jpg q82"
+    },
+    "bg-music-dim": {
+      "prompt": "A dim field of musical instruments and owl feathers intertwined, a lute, hand drums and curling paisley vines in deep plum, clay and muted terracotta on near-black ink, faint outlines, low-key, evenly dark decorative texture",
+      "negative": "text, words, letters, captions, watermark, signature, logo, ui, photorealistic, photograph, 3d render, blurry, bright cream background, pale, washed out, white highlights, high key, sunlit, neon, glowing",
+      "steps": 10,
+      "cfg": 1.0,
+      "seed": 1554852003,
+      "generator": "ComfyUI 0.47.0, krea2_turbo_nvfp4, 1920x1080, 10 steps, cfg 1.0",
+      "rendered": "2026-12-07",
+      "page": "/music",
+      "export": "cropped to 1920x640, avif crf40, webp q72, jpg q82"
     }
   }
 }

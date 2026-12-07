@@ -1015,6 +1015,105 @@ section {
 
 /* Footer: ink ground, tan headings. */
 
+/* Music page: where to listen, then the releases behind it. */
+.music-section {
+  padding: 3.5rem 0 4rem;
+}
+
+.music-section h2 {
+  font-size: 2rem;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 0.9rem;
+}
+
+.music-intro {
+  color: var(--clay);
+  max-width: 58ch;
+  margin-bottom: 2.5rem;
+}
+
+.music-label {
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--clay);
+  border-top: 1px solid var(--border-color);
+  padding-top: 0.9rem;
+  margin: 2.5rem 0 1.25rem;
+}
+
+.platform-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.platform-card a {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.8rem;
+  align-items: center;
+  border-top: 2px solid var(--ink);
+  padding: 1rem 0 0;
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.2s ease;
+}
+
+.platform-card a:hover {
+  border-top-color: var(--crimson);
+}
+
+.platform-card .icon {
+  grid-row: 1 / span 2;
+  color: var(--crimson);
+}
+
+.platform-name {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.platform-note {
+  grid-column: 2;
+  color: var(--clay);
+  font-size: 0.9rem;
+}
+
+.release-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.release-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  border-top: 2px solid var(--ink);
+  padding-top: 1rem;
+}
+
+.release-image img {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.release-body h4 {
+  font-size: 1.3rem;
+  color: var(--ink);
+  margin-bottom: 0.4rem;
+}
+
+.release-body p {
+  color: var(--clay);
+  margin-bottom: 1rem;
+}
+
 /* ---------------------------------------------------------------------------
    Page bands: one dimmed pattern per inner page (T16).
    The generated art sits behind a 88-94% ink scrim, so the copy on it reads.
@@ -1039,6 +1138,13 @@ section {
   --band-image: image-set(url("../images/backgrounds/pattern-projects.avif") type("image/avif"),
                             url("../images/backgrounds/pattern-projects.webp") type("image/webp"),
                             url("../images/backgrounds/pattern-projects.jpg") type("image/jpeg"));
+}
+
+.page-music {
+  --band-image: url("../images/backgrounds/pattern-music.jpg");
+  --band-image: image-set(url("../images/backgrounds/pattern-music.avif") type("image/avif"),
+                            url("../images/backgrounds/pattern-music.webp") type("image/webp"),
+                            url("../images/backgrounds/pattern-music.jpg") type("image/jpeg"));
 }
 
 .page-contact {

@@ -1,0 +1,61 @@
+{% from "_icons.html" import icon, icon_for %}
+{% extends "_base.html" %}
+{% block body_class %}page-music{% endblock %}
+{% block content %}
+<section class="page-band">
+  <div class="container">
+    <h1>Music</h1>
+    <p class="band-lede">{{ meta.og_description }}</p>
+  </div>
+</section>
+
+<section class="music-section">
+  <div class="container">
+    <h2>{{ music.heading }}</h2>
+    <p class="music-intro">{{ music.intro }}</p>
+
+    <h3 class="music-label">Listen</h3>
+    <ul class="platform-list">
+      {% for platform in music.platforms %}
+      <li class="platform-card">
+        <a href="{{ platform.url }}" target="_blank" rel="noopener noreferrer">
+          {{ icon_for(platform.url, 22) }}
+          <span class="platform-name">{{ platform.label }}</span>
+          <span class="platform-note">{{ platform.note }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+
+    <h3 class="music-label">Releases</h3>
+    <div class="release-grid">
+      {% for release in music.releases %}
+      <article class="release-card">
+        <div class="release-image">
+          {% set release_webp = release.image|card_webp %}
+          <picture>
+            {% if release_webp %}
+            <source type="image/webp" srcset="{{ release_webp }}"
+              sizes="(min-width: 960px) 30vw, 92vw" />
+            {% endif %}
+            <img src="{{ release.image }}" alt="{{ release.title }}" />
+          </picture>
+        </div>
+        <div class="release-body">
+          <h4>{{ release.title }}</h4>
+          <p>{{ release.description }}</p>
+          <div class="project-links">
+            {% for label, url in release.links.items() %}
+            <a href="{{ url }}" target="_blank" rel="noopener noreferrer"
+              class="project-link-btn"
+              >{{ icon_for(url) }}<span>{{ label }}</span></a
+            >
+            {% endfor %}
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

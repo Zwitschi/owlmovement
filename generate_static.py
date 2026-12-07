@@ -44,6 +44,7 @@ def generate_static_site():
         '/portfolio': 'portfolio.html',
         '/projects': 'projects.html',
         '/contact': 'contact.html',
+        '/music': 'music.html',
     }
 
     # Generate static HTML files

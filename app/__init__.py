@@ -21,6 +21,7 @@ def load_content():
         data['social_media'],
         data['bio'],
         data['contact_links'],
+        data['music'],
     )
 
 
@@ -69,7 +70,8 @@ def create_app():
      PROJECTS,
      SOCIAL_MEDIA,
      BIO,
-     CONTACT_LINKS) = load_content()
+     CONTACT_LINKS,
+     MUSIC) = load_content()
 
     PAGE_METADATA = load_metadata()
 
@@ -126,6 +128,16 @@ def create_app():
                                contact_links=CONTACT_LINKS,
                                social_media=SOCIAL_MEDIA)
 
+    @app.route('/music')
+    def music():
+        """Music page: where to listen, and the releases behind it."""
+        meta = PAGE_METADATA.get('music', {})
+        return render_template('music.html',
+                               title=meta.get('title', 'Music'),
+                               meta=meta,
+                               music=MUSIC,
+                               social_media=SOCIAL_MEDIA)
+
     @app.route('/robots.txt')
     def robots_txt():
         """Serve robots.txt"""
@@ -135,7 +147,7 @@ def create_app():
     def sitemap_xml():
         """Serve sitemap.xml of all pages and images"""
         base_url = "https://coreypellizzi.com"
-        pages = ['/', '/bio', '/portfolio', '/projects', '/contact']
+        pages = ['/', '/bio', '/portfolio', '/music', '/projects', '/contact']
         images = []
         for project in FEATURED_PROJECTS + PORTFOLIO_ITEMS + PROJECTS:
             if 'image' in project:

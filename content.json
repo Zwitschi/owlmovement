@@ -56,6 +56,46 @@
       ]
     }
   ],
+  "music": {
+    "heading": "Original music from the Corkyverse",
+    "intro": "Music is written and released under the Owl Movement and Corky Time names. Everything below streams free — start with the artist page and follow whichever account matches the mood.",
+    "platforms": [
+      {
+        "label": "Spotify",
+        "note": "Owl Movement artist page",
+        "url": "https://open.spotify.com/intl-de/artist/367DsRThjCifIkh8BN3y0j"
+      },
+      {
+        "label": "SoundCloud",
+        "note": "Owl Movement — original compositions and soundscapes",
+        "url": "https://soundcloud.com/owl_movement"
+      },
+      {
+        "label": "SoundCloud",
+        "note": "Super Silly Show — music from Corky Time and the Sunday show",
+        "url": "https://soundcloud.com/supersillyshow"
+      }
+    ],
+    "releases": [
+      {
+        "title": "Owl Movement Collection",
+        "description": "Original compositions and soundscapes",
+        "image": "/static/images/corky-eye-pizza.gif",
+        "links": {
+          "Spotify": "https://open.spotify.com/intl-de/artist/367DsRThjCifIkh8BN3y0j",
+          "SoundCloud": "https://soundcloud.com/owl_movement"
+        }
+      },
+      {
+        "title": "Supersillyshow Music",
+        "description": "Music from Corky Time and Super Silly Sunday Show on SoundCloud",
+        "image": "/static/images/comedy-square-logo.png",
+        "links": {
+          "SoundCloud": "https://soundcloud.com/supersillyshow"
+        }
+      }
+    ]
+  },
   "bio": {
     "name": "Corey Pellizzi",
     "image": "images/comedy-square-logo.png",
@@ -90,7 +130,7 @@
       "title": "Owl Movement Music",
       "description": "Original music and soundscapes from the Corkyverse, available on multiple streaming platforms.",
       "image": "/static/images/corky-eye-pizza.gif",
-      "link": "https://soundcloud.com/owl_movement"
+      "link": "/music"
     }
   ],
   "portfolio_items": [
@@ -127,7 +167,7 @@
       "categories": ["music"],
       "description": "Original compositions and soundscapes",
       "image": "/static/images/corky-eye-pizza.gif",
-      "link": "https://soundcloud.com/owl_movement"
+      "link": "/music"
     },
     {
       "title": "Supersillyshow Music",
