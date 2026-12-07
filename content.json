@@ -57,7 +57,7 @@
     }
   ],
   "music": {
-    "heading": "Original music from the Corkyverse",
+    "heading": "Original music from Owl Movement",
     "intro": "Music is written and released under the Owl Movement and Corky Time names. Everything below streams free — start with the artist page and follow whichever account matches the mood.",
     "platforms": [
       {
@@ -128,7 +128,7 @@
     },
     {
       "title": "Owl Movement Music",
-      "description": "Original music and soundscapes from the Corkyverse, available on multiple streaming platforms.",
+      "description": "Original music and soundscapes from Owl Movement, available on multiple streaming platforms.",
       "image": "/static/images/corky-eye-pizza.gif",
       "link": "/music"
     }
@@ -197,7 +197,7 @@
     {
       "title": "Original Music",
       "type": "Music Production",
-      "description": "Creating and releasing original music under the Owl Movement and Corky Time brands. Music is available across streaming platforms including SoundCloud, with new uploads from the Corkyverse regularly added.",
+      "description": "Creating and releasing original music under the Owl Movement and Corky Time brands. Music is available across streaming platforms including SoundCloud, with new uploads from Owl Movement regularly added.",
       "links": {
         "Owl Movement SoundCloud": "https://soundcloud.com/owl_movement",
           "Owl Movement Spotify": "https://open.spotify.com/intl-de/artist/367DsRThjCifIkh8BN3y0j",

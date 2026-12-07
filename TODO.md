@@ -1,6 +1,6 @@
 # TODO
 
-Current focus: nothing is open. T15-T23 closed on 2026-12-07; the register below holds `T9/W10`, `T13/W6` and `T10`.
+Current focus: nothing is open. T15-T24 closed on 2026-12-07; the register below holds `T9/W10`, `T13/W6` and `T10`.
 Tasks are ordered by priority; one commit per task.
 Status markers and conventions: [`AGENTS.md`](AGENTS.md) § Task Management.
 

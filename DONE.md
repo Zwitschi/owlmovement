@@ -2,6 +2,22 @@
 
 This file contains all completed tasks for the project, moved here from the [TODO.md](TODO.md) file for record-keeping and reference.
 
+## 2026-12-07 - "Corkyverse" retired from the copy
+
+Outcome: five occurrences of the invented umbrella name are gone; the copy now says Owl Movement, which is what the
+music actually is and what a visitor can search for.
+
+- `content.json` — the music heading (`Original music from Owl Movement`), the "Owl Movement Music" card
+  description and the "Original Music" project description, which had leaned on the word twice.
+- `metadata.json` — the `/music` Open Graph description, so link previews match the page.
+- `assets/source/design/prototype.html` — the archived layout mock, so a search for the old name returns nothing.
+
+Left alone deliberately: "Corky Time", "Corky Merchandise Store", "Corkytube" and the handles — those are the
+names of things, not the umbrella term that was retired.
+
+Verified with `grep -rn -i corkyverse` over the tracked files returning nothing, `python3 -m pytest -q` (74 passed,
+two new `TestRetiredBranding` cases so the name cannot creep back in), and a rebuilt export with zero occurrences.
+
 ## 2026-12-07 - One site name in every page title
 
 Outcome: no page names the brand twice in its `<title>`. The home page had named it three times over.

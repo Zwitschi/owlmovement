@@ -260,6 +260,22 @@ class TestPageBands:
         assert 'eye-divider-strip.webp' in css
 
 
+class TestRetiredBranding:
+    """The site stopped calling the catalogue "the Corkyverse" (retired 2026-12-07)."""
+
+    FILES = ('content.json', 'metadata.json')
+
+    def test_no_published_copy_uses_the_retired_name(self):
+        for name in self.FILES:
+            text = (Path(__file__).parent.parent / name).read_text().lower()
+            assert 'corkyverse' not in text, name
+
+    def test_the_music_page_reads_cleanly(self, client):
+        html = client.get('/music').data.decode('utf-8')
+        assert 'Corkyverse' not in html
+        assert 'Owl Movement' in html
+
+
 class TestPageTitle:
     """The brand appears once in every <title>; metadata titles stay verbatim (T23)."""
 
