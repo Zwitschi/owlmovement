@@ -2,6 +2,44 @@
 
 This file contains all completed tasks for the project, moved here from the [TODO.md](TODO.md) file for record-keeping and reference.
 
+## 2026-12-07 - AGENTS.md diagnostics resolved
+
+Outcome: the three Analyzer findings on `AGENTS.md` are fixed and the re-run on 2026-12-07 reported none.
+
+- the approval rule and the closeout sweep no longer contradict each other: section 1 names section 7 as the one
+  exception, and section 7 says it needs no approval
+- `next` is gone from the approval word list, with a rule for replies that are neither an approval nor a refusal
+- the verification section asks for every applicable check instead of the first one that matches
+
+Also corrected while there: the Hosting bullet still claimed `netlify.toml` was unverified and published the repo
+root, which stopped being true when T9 closed.
+
+## 2026-12-07 - Legacy icon retired, iOS tile made opaque
+
+Outcome: `app/static/images/` contains only files the site references, and the iOS touch icon no longer depends on
+how the system composites transparency.
+
+- `app/static/images/favicon.svg` (the old C-with-an-eye mark) deleted; the template comment no longer mentions it
+- `tools/make_favicon.py`: `apple-touch-icon.png` is flattened onto the brand navy `#002E54` before quantising, so
+  it has no alpha channel. `favicon.ico` and `favicon-256.png` are untouched and stay transparent.
+
+Verification, same day: `identify` reports `srgb` for the touch icon and `srgba` for the 256 px PNG;
+`identify app/static/images/favicon.ico` still lists five frames, each with corner alpha 0; `md5sum` shows
+`favicon.ico`, `favicon-256.png` and `owlmovement.svg` unchanged; `python3 -m pytest -q` reports 35 passed and
+`generate_static.py` copies only the files the templates reference.
+
+## 2026-12-07 - 16 px icon limitation accepted
+
+Outcome: the small-size icon stays as it is. On a near-black tab strip the artwork's black outline merges with the
+background, so at 16 px mostly the eyes read; 32 px and up are fine.
+
+The alternatives were a 1-2 px cream halo behind the silhouette or an opaque navy badge on the small frames. Both
+would have changed the mark's appearance at other sizes, and the owner accepted the current frame instead. The
+limitation is written down in `tools/README.md` so it is a decision rather than an unexplained rough edge.
+
+Verification, same day: `identify app/static/images/favicon.ico` lists 16, 32, 48, 64 and 128 px, every frame with
+corner alpha 0, and the rebuild reproduced the same bytes.
+
 ## 2026-12-07 - Icon wiring has a regression test
 
 Outcome: a template edit that drops an icon link, or a missing icon file, now fails the suite instead of

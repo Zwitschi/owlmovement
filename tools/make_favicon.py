@@ -35,6 +35,7 @@ WHITE_TOL = 232                    # min(RGB) above this counts as background wh
 CANVAS = 1024                      # square working canvas
 MARGIN = 0.025                     # safe margin as a fraction of the canvas
 FADE_BOTTOM = 0.07                 # chest is cut by the crop; dissolve that edge
+BRAND_NAVY = '#002E54'             # apple-touch-icon backing: iOS composites alpha on black
 
 
 def log(msg: str) -> None:
@@ -189,11 +190,18 @@ def build_favicons(badge: Image.Image) -> None:
         + ', '.join(str(w) for w, _ in ICO_SIZES) + ')')
 
     # 192-colour palette: 5x smaller than RGBA at an imperceptible error (MAE ~2.5/255).
-    for name, size in (('favicon-256.png', 256), ('apple-touch-icon.png', 180)):
-        out = IMG_DIR / name
-        resized = badge.resize((size, size), Image.LANCZOS)
-        resized.quantize(colors=192, method=Image.FASTOCTREE).save(out, optimize=True)
-        log(f'✓ png {name} ({out.stat().st_size / 1024:.1f} KB, {size}px)')
+    transparent = IMG_DIR / 'favicon-256.png'
+    badge.resize((256, 256), Image.LANCZOS).quantize(
+        colors=192, method=Image.FASTOCTREE).save(transparent, optimize=True)
+    log(f'✓ png {transparent.name} ({transparent.stat().st_size / 1024:.1f} KB, 256px)')
+
+    # iOS ignores alpha and composites transparent icons on black, which swallows the
+    # owl's black outline. Flatten onto the brand navy instead: no alpha, by design.
+    touch = IMG_DIR / 'apple-touch-icon.png'
+    flat = Image.new('RGB', (180, 180), BRAND_NAVY)
+    flat.paste(badge.resize((180, 180), Image.LANCZOS), (0, 0), badge.resize((180, 180), Image.LANCZOS))
+    flat.quantize(colors=192, method=Image.FASTOCTREE).save(touch, optimize=True)
+    log(f'✓ png {touch.name} ({touch.stat().st_size / 1024:.1f} KB, 180px, opaque {BRAND_NAVY})')
 
 
 def main() -> int:
