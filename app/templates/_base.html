@@ -64,7 +64,7 @@
       href="{{ url_for('static', filename='css/style.css') }}"
     />
   </head>
-  <body>
+  <body class="{% block body_class %}{% endblock %}">
     <!-- Navigation -->
     <nav class="navbar">{% include '_nav.html' %}</nav>
 

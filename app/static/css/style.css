@@ -9,6 +9,17 @@
   --border-color: #ddd;
   --spacing-unit: 1rem;
   --radius: 2px;
+
+  /* Palette measured from assets/source/owlmovement.svg (area-weighted, 2026-12-07). */
+  --ink: #140f1d;
+  --clay: #9b5a50;
+  --plum: #672f55;
+  --paper: #e9d3b0;
+  --tan: #dd9255;
+  --amber: #e7a235;
+  --crimson: #b22c35;
+  --berry: #9e366d;
+  --chalk: #ece4db;
 }
 
 * {
@@ -797,4 +808,238 @@ section {
   .footer-info {
     text-align: center;
   }
+}
+
+/* ---------------------------------------------------------------------------
+   Home page: poster treatment on the owl palette (T15, home slice).
+   Scoped to .page-home so the other four pages keep their current skin until W5.
+   --------------------------------------------------------------------------- */
+
+.page-home {
+  background: var(--ink);   /* any shortfall below the footer stays ink, not paper */
+  color: var(--ink);
+}
+
+/* Header: flat ink bar, hairline of berry, no shadow. */
+.page-home .navbar {
+  background: var(--ink);
+  border-bottom: 3px solid var(--berry);
+  box-shadow: none;
+}
+
+.page-home .logo img {
+  height: 46px;
+}
+
+.page-home .logo-text {
+  color: var(--chalk);
+  font-size: 1.3rem;
+}
+
+.page-home .nav-link {
+  color: var(--paper);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+}
+
+.page-home .nav-link:hover {
+  color: var(--amber);
+}
+
+/* Hero: ink panel, the generated frame runs as a strip top and bottom. */
+.page-home .hero {
+  position: relative;
+  background: var(--ink);
+  padding: 5.5rem 0 6rem;
+}
+
+.page-home .hero::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 88px;
+  background-color: var(--ink);
+  background-image: url("../images/backgrounds/hero-frame-strip.jpg");
+  background-image: image-set(url("../images/backgrounds/hero-frame-strip.webp") type("image/webp"),
+                              url("../images/backgrounds/hero-frame-strip.jpg") type("image/jpeg"));
+  background-position: center top;
+  background-size: 100% auto;
+  background-repeat: no-repeat;
+}
+
+.page-home .hero::before {
+  top: 0;
+}
+
+.page-home .hero-container {
+  position: relative;
+  z-index: 1;
+}
+
+.page-home .hero-content h1 {
+  color: var(--chalk);
+  font-size: 4.6rem;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.9rem;
+}
+
+.page-home .tagline {
+  color: var(--paper);
+  font-size: 1.15rem;
+  max-width: 46ch;
+  line-height: 1.5;
+  margin-bottom: 2rem;
+  opacity: 1;
+}
+
+.page-home .btn-primary {
+  background: var(--amber);
+  color: var(--ink);
+  border-color: var(--amber);
+}
+
+.page-home .btn-primary:hover {
+  background: var(--tan);
+  border-color: var(--tan);
+}
+
+.page-home .btn-secondary {
+  background: transparent;
+  color: var(--paper);
+  border-color: var(--paper);
+}
+
+.page-home .btn-secondary:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.page-home .hero-image img {
+  border: 1px solid rgba(233, 211, 176, 0.35);
+}
+
+/* Eye kaleidoscope as a full-bleed divider. */
+.page-home .hero + section::before {
+  content: "";
+  display: block;
+  height: 170px;
+  background-color: var(--ink);
+  background-image: url("../images/backgrounds/eye-divider-strip.jpg");
+  background-image: image-set(url("../images/backgrounds/eye-divider-strip.webp") type("image/webp"),
+                              url("../images/backgrounds/eye-divider-strip.jpg") type("image/jpeg"));
+  background-position: center 50%;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+/* Featured work: chalk ground, hairline rules, uncarded images. */
+.page-home .featured-projects {
+  background: var(--chalk);
+  padding-top: 0;
+}
+
+.page-home .featured-projects .container {
+  padding-top: 3.5rem;
+}
+
+.page-home .featured-projects h2 {
+  color: var(--ink);
+  text-align: left;
+  font-size: 2.1rem;
+  letter-spacing: -0.02em;
+  margin-bottom: 2.2rem;
+}
+
+.page-home .project-card {
+  background: transparent;
+  border: 0;
+  border-top: 2px solid var(--ink);
+  padding-top: 1rem;
+}
+
+.page-home .project-card:hover {
+  border-top-color: var(--crimson);
+  border-radius: 0;
+}
+
+.page-home .project-image img {
+  height: 200px;
+}
+
+.page-home .project-info {
+  padding: 1rem 0 0;
+}
+
+.page-home .project-info h3 {
+  color: var(--ink);
+}
+
+.page-home .project-info p {
+  color: #3a3340;
+}
+
+.page-home .project-link {
+  color: var(--crimson);
+  font-weight: 700;
+  border-bottom: 1px solid currentColor;
+  text-decoration: none;
+}
+
+/* CTA: solid plum. */
+.page-home .cta-section {
+  background: var(--plum);
+  color: var(--chalk);
+  text-align: left;
+  padding: 3.5rem 0;
+}
+
+.page-home .cta-section .container {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.4rem 2rem;
+}
+
+.page-home .cta-section h2 {
+  grid-column: 1;
+  margin-bottom: 0;
+}
+
+.page-home .cta-section p {
+  grid-column: 1;
+}
+
+.page-home .cta-section .btn {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.page-home .cta-section h2 {
+  color: var(--chalk);
+}
+
+.page-home .cta-section p {
+  color: var(--paper);
+}
+
+/* Footer: ink ground, tan headings. */
+.page-home .footer {
+  background: var(--ink);
+  color: var(--paper);
+  margin-top: 0;
+  padding: 3rem 0 3.5rem;
+}
+
+.page-home .footer h3 {
+  color: var(--tan);
+}
+
+.page-home .footer a {
+  color: var(--paper);
+}
+
+.page-home .footer a:hover {
+  color: var(--amber);
 }

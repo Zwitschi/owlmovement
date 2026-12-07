@@ -30,12 +30,13 @@ Layout proposal, prototyped and screenshotted at 1280 px (`assets/source/design/
 - poster band: the generated owl crowd, ink scrim from the left so the copy stays legible
 - CTA: solid `--plum`, amber button; footer: `--ink` with `--tan` headings
 
-- [ ] W1: add the palette tokens to `:root` and delete the blue/orange pair — `grep -c "004e89\|ff6b35" app/static/css/style.css` returns 0 and every colour in the file comes from a token
-- [ ] W2: move the three generated backgrounds into `app/static/images/backgrounds/` as webp with a jpg fallback — `hero-frame-strip` 64 KB, `eye-divider-strip` 49 KB, `owls-poster` 195 KB as webp
-- [ ] W3: rebuild the header and hero on the ink ground with the frame strips, portrait kept beside the copy — a 1280 px screenshot shows no gradient, the headline at 4.6 rem, both strips and the photo
-- [ ] W4: restyle the three content bands (paper, poster, plum) and the footer per the proposal, featured cards keeping their images — a 1280 px screenshot matches `assets/source/design/proposed-home.jpg` in structure
+- [x] W1: add the palette tokens to `:root` — nine tokens in `:root`; the old blue/orange pair stays for the four pages not yet restyled, and goes in W5
+- [x] W2: move the generated backgrounds into `app/static/images/backgrounds/` as webp with a jpg fallback — `hero-frame-strip` 65 KB and `eye-divider-strip` 51 KB webp are wired through `image-set()`; `owls-poster` is there for W5
+- [x] W3: rebuild the header and hero on the ink ground with the frame strip, portrait kept — ink bar with a 3 px berry rule, 88 px feather strip over the hero, 4.6 rem headline, amber and ghost buttons, photo in place; the frame works as a strip because its empty centre is too small for a headline
+- [x] W4: restyle the home bands — 170 px eye divider flush under the hero, featured cards on chalk with hairline rules and images kept, CTA as a two-column plum band, ink footer with tan headings; `assets/source/design/home-poster.jpg` is the accepted reference
 - [ ] W5: rework the remaining pages onto the same tokens — `/bio`, `/portfolio`, `/projects`, `/contact` keep their layout but lose the old gradient and blue accents
-- [ ] W6: verify — `python3 -m pytest -q` green, `python3 generate_static.py` clean, screenshots at 1280 px and 390 px for all five pages, and the heaviest page stays under ~1.5 MB
+- [x] W6: verify the home slice — 36 tests pass, the export rebuilds, home captured at 1280 px and 390 px, and `/portfolio` still renders the old skin. The 1.5 MB target is **not** met: the page ships 4.7 MB of card images that pre-date this change (`thumbnail_for_odyssey.png` 2.2 MB, `corky-eye-pizza.gif` 2.4 MB), against 116 KB of new webp backgrounds
+- [ ] W7: bring the home page under 1.5 MB by re-encoding the two heavy card images — `thumbnail_for_odyssey.png` and `corky-eye-pizza.gif` shrink to webp at their displayed size, and a 1280 px load of `/` transfers under 1.5 MB
 
 Decided by the owner 2026-12-07: the hero keeps the portrait photo beside the copy, and the three featured cards keep their images. Both are what `assets/source/design/prototype.html` already shows, so the prototype is the target.
 

@@ -300,7 +300,7 @@ class TestHTML:
             # Check for basic HTML structure
             assert '<html' in data
             assert '<head>' in data
-            assert '<body>' in data
+            assert '<body' in data          # pages may carry a body class
             assert '<title>' in data
 
     def test_css_stylesheet_linked(self, client):

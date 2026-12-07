@@ -181,6 +181,7 @@ Order matters: run `tools/make_favicon.py` before `generate_static.py`, because 
 
 - Python follows PEP 8 with 4-space indentation and single quotes. Templates use 4-space indentation as well, with Jinja blocks nested one level deeper. Match the file you are editing instead of reindenting it.
 - Content changes go into `content.json` or `metadata.json`. Templates only render.
+- Page-specific styling hangs off `<body class="{% block body_class %}{% endblock %}">`; a template opts in by overriding `body_class`, and the CSS scopes its rules under that class so a restyle can land one page at a time (`T15`).
 - New page means a route in `app/__init__.py`, a template, an entry in `metadata.json`, and a line in the route list inside `generate_static.py`.
 - Assets referenced from templates use `url_for('static', filename='...')`; the static export rewrites these to `/static/...`.
 - Keep the existing link tags in `_base.html`: `favicon.ico` (`sizes="any"`), `favicon-256.png`, `apple-touch-icon.png`. They are covered by task T7 (no regression test yet).

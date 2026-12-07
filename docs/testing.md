@@ -36,7 +36,7 @@ which is why the import of `app` and `config` sits below that line.
 | `TestImageEmbedding` | 3 | images referenced by the templates exist under `app/static/images/` |
 | `TestPageContent` | 6 | featured projects, portfolio items, project detail, featured section ordered before the full list, bio text, contact links |
 | `TestNavigation` | 3 | every page carries the navigation and the expected links |
-| `TestHTML` | 4 | document shell: doctype, `lang`, the stylesheet, the icon links |
+| `TestHTML` | 4 | document shell: doctype, `html`/`head`/`body`/`title` present, stylesheet and script linked |
 | `TestIcons` | 2 | every page links `favicon.ico`, `favicon-256.png` and `apple-touch-icon.png`; the files exist and the `.ico` starts with its 4-byte header |
 | `TestLogo` | 1 | every page renders the owl mark and the visible name, and no page references the retired `logo.svg` |
 | `TestResponseHeaders` | 2 | content type and status headers on the served pages |
