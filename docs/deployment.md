@@ -221,6 +221,27 @@ python3 tools/purge_cache.py
 curl -sI https://coreypellizzi.com/static/css/style.css | grep -i cf-cache-status   # MISS, then REVALIDATED
 ```
 
+## Checks on a pull request
+
+Two separate things run when a pull request opens.
+
+**Netlify** builds a deploy preview and reports three inspectors — *Header rules*, *Redirect rules* and *Pages
+changed*. They confirm the preview built and note what the deploy changes; they do not run any code.
+
+**GitHub Actions** (`.github/workflows/tests.yml`) runs the gate:
+
+```sh
+python -m pytest -q          # the 74 tests in tests/
+python generate_static.py    # the export must still build
+```
+
+on Python 3.13, the version `netlify.toml` gives the build image, installing `requirements.txt` and
+`requirements-dev.txt` and nothing else. No secrets are involved, so the workflow also runs on pull requests from
+forks. It repeats on every push to `main` so the default branch cannot drift green-by-accident.
+
+Adding a page means adding it to the list the last step checks (`index bio portfolio projects contact music`),
+otherwise its missing file is caught only by hand.
+
 ## Deploy previews and contexts
 
 - Pull requests from this repository get a deploy preview on a `deploy-preview-<n>` subdomain. Forks do not
