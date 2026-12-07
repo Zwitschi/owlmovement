@@ -1,6 +1,6 @@
 # TODO
 
-Current focus: **T25 - decouple the domain from the Netlify hostname** (the old `T9/W10`), which starts with the origin-hostname decision. `T13/W6` stays in the register.
+Current focus: **T25 - decouple the domain from the Netlify hostname** (the old `T9/W10`), which starts with the origin-hostname decision. T15-T24 are closed; `T13/W6` stays in the register.
 Tasks are ordered by priority; one commit per task.
 Status markers and conventions: [`AGENTS.md`](AGENTS.md) § Task Management.
 
