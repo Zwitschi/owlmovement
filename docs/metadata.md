@@ -57,6 +57,13 @@ Metadata is organized in `PAGE_METADATA` dictionary with page-specific tags for:
 - **OG Image:** Comedy square logo
 - **Twitter Card:** summary
 
+## Title rule
+
+`title` in `metadata.json` is what a search engine sees, with one twist: when it does not name the site owner, the
+base template appends ` - Corey Pellizzi`. An entry may therefore end with the brand (`Contact - Get In Touch With
+Corey Pellizzi`) or leave it out (`Portfolio - Comedy, Music, Video & Podcast Projects`) — the browser tab names the
+brand once either way, and `TestPageTitle` holds every page to that.
+
 ## Meta Tags Implemented
 
 ### Standard Meta Tags
@@ -151,7 +158,7 @@ The `_base.html` template automatically renders all meta tags when the `meta` va
   />
   {% endif %}
 
-  <title>{{ title }} - Corey Pellizzi</title>
+  <title>{% if 'Corey Pellizzi' in title %}{{ title }}{% else %}{{ title }} - Corey Pellizzi{% endif %}</title>
 </head>
 ```
 

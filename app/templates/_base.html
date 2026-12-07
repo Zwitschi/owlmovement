@@ -40,7 +40,8 @@
       content="{{ meta.get('twitter_creator', '') }}"
     />
     {% endif %}
-    <title>{{ title }} - Corey Pellizzi</title>
+    {#- metadata titles already carry the brand on some pages; never name it twice -#}
+    <title>{% if 'Corey Pellizzi' in title %}{{ title }}{% else %}{{ title }} - Corey Pellizzi{% endif %}</title>
     <!-- Owlmovement owl badge: multi-size .ico + hi-res PNG + iOS touch icon.
          Rebuilt with tools/make_favicon.py; do not hand-edit the files. -->
     <link

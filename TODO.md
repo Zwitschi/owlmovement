@@ -12,7 +12,7 @@ Found on 2026-12-07 while checking the merged music page: `_base.html` renders
 all six pages ship a doubled suffix — `Contact - Get In Touch With Corey Pellizzi - Corey Pellizzi`. The home page
 is the worst case, because its title starts with the brand as well.
 
-- [ ] W1: stop the template appending a second brand — the suffix is added only when the metadata title does not already contain `Corey Pellizzi`, and a test holds every page to exactly one occurrence
+- [x] W1: stop the template appending a second brand — the suffix is added only when the metadata title does not already contain `Corey Pellizzi`, and a test holds every page to exactly one occurrence — `_base.html` composes the title conditionally; six pages now name the brand once, `TestPageTitle` holds the rule with three cases, and `docs/metadata.md` gained a "Title rule" section. 72 tests pass, the export carries the corrected titles
 
 ## Deferred and blocked
 
