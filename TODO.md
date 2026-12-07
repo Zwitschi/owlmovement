@@ -1,6 +1,6 @@
 # TODO
 
-Current focus: **T9 - first Netlify deploy**. W3-W6 wait on the first build log; T1 (test suite) is next.
+Current focus: **T1 - runnable test suite**. Deploy is live on `coreypellizzi.com` (T9/W1-W4, W6-W7, W9 done); T9/W5 needs a pull request, T9/W8 and W10 are follow-ups.
 Tasks are ordered by priority; one commit per task.
 Status markers and conventions: [`AGENTS.md`](AGENTS.md) § Task Management.
 
@@ -95,12 +95,15 @@ Goal: pushes to `main` build through Netlify's build pipeline and publish `build
 
 - [x] W1: confirm how the Netlify project is wired — answered 2026-12-07: the repo is being imported on the Sinn Consulting team, production branch `main`, and the dashboard still held no build command
 - [x] W2: replace `netlify.toml` with the build command, `publish = "build"`, `[build.environment] PYTHON_VERSION = "3.13"` and the `$schema` key — file written 2026-12-07; file-based settings override the dashboard, so the import screen values are only initial defaults
-- [ ] W3: confirm the build log shows `pip install -r requirements.txt` and Flask 3.1.1 before the export runs — the export writes five pages and does not raise `ModuleNotFoundError`
-- [ ] W4: confirm the interpreter the build image resolves from `PYTHON_VERSION` — the build log prints `3.13.x`; bump to `3.15` for local parity only after a build proves the image provides it
+- [x] W3: confirm the build log shows `pip install -r requirements.txt` and Flask 3.1.1 before the export runs — first build 2026-12-07: `Installing pip dependencies from requirements.txt`, Flask 3.1.1 and six transitive packages, then five pages generated
+- [x] W4: confirm the interpreter the build image resolves from `PYTHON_VERSION` — first build: `mise python@3.13.18`, `Python version set to 3.13`, and a `cp313` markupsafe wheel; bump to `3.15` for local parity only after a build proves the image provides it
 - [ ] W5: confirm a pull request produces a deploy preview and nothing reaches production — the PR gets a preview URL and the production deploy list is unchanged
-- [ ] W6: verify the published site serves the assets — `curl -sI https://<site>/static/css/style.css` returns 200, `/static/images/favicon.ico` returns 200 `image/vnd.microsoft.icon`, and the home page contains exactly one `rel="icon"` link
+- [x] W6: verify the published site serves the assets — `https://owlmovement.netlify.app`: `style.css` 200 `text/css`, `favicon.ico` 200 `image/vnd.microsoft.icon` 43485 bytes, home page carries both `rel="icon"` links
 - [x] W7: document the Netlify build pipeline, the settings, verification and rollback in `docs/deployment.md` — the document was revised to the Netlify design on 2026-12-07, replacing the GitHub Actions design before it was ever implemented
 - [D] W8: cache `/static/images/*` for a year with a `[[headers]]` rule — deferred: the paths are unhashed, so a rename would serve a stale icon; revisit when the asset naming question is settled
+
+- [x] W9: attach the canonical domain to this site — 2026-12-07: the 404 came from the Matomo Worker's stale `ORIGIN_URL` (`cheerful-bombolone-0947f9.netlify.app`, a deleted site), not from DNS; fixed in `00-docs` (`zones.json` → regenerated wrangler config → deploy), apex 200, `www` 301, five pages and both icons 200 on `coreypellizzi.com`
+- [ ] W10: decouple the domain from the Netlify site's generated hostname — the Worker's `ORIGIN_URL` breaks whenever the site is renamed or re-imported; acceptance: renaming the Netlify site does not take `coreypellizzi.com` down, either by a stable site name, a Netlify custom domain, or a documented one-line update path
 
 Done when: a `main` push builds and publishes without manual steps, a PR produces a preview and no production deploy, and every referenced asset resolves on the live site.
 

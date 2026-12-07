@@ -3,10 +3,11 @@
 How the site reaches production: Netlify clones the repository, runs the Flask export, and publishes the
 result. No GitHub Actions workflow, no deploy token, no CI secrets.
 
-**Status: first deploy in progress.** The site is being connected to the `main` branch of the GitHub repo;
-`netlify.toml` already carries the build command, publish directory and Python version, so the first build
-should export and publish `build/`. What remains is the first build log check and the live asset check
-(`T9/W3`-`T9/W6`). Netlify's documentation was read on 2026-12-07.
+**Status: deployed.** The first production build from `main` succeeded on 2026-12-07 and the site is live at
+`https://owlmovement.netlify.app`. The build log confirmed the interpreter, the dependency install and the
+publish directory (`T9/W3`, `T9/W4`, `T9/W6`). Still open: a deploy preview has not been exercised yet
+(`T9/W5`), and the canonical domain in `metadata.json` does not serve this site yet (`T9/W9`). Netlify's
+documentation was read on 2026-12-07.
 
 ## Connecting the repository: what goes in each field
 
@@ -127,6 +128,30 @@ Details that matter:
 6. **Confirm deploy previews.** Open a pull request; Netlify comments a preview URL. Production stays on the
    last `main` deploy.
 
+## Verified first build (2026-12-07)
+
+What the log actually showed, so the next person does not have to re-derive it:
+
+| Line | Meaning |
+| --- | --- |
+| `build-image version: … (noble-new-builds)` | Ubuntu Noble build image |
+| `mise python@3.13.18` then `Python version set to 3.13` | tool versions are installed with `mise`, not `pyenv`; `PYTHON_VERSION` is honoured |
+| `Installing pip dependencies from requirements.txt` | Netlify runs its own pip install before the command, from the file, with no extra configuration |
+| `build.command from netlify.toml` → `$ python -m pip install … && python generate_static.py` | the file's command wins; the explicit install reports `Requirement already satisfied` and costs well under a second |
+| `Created build directory structure at: /opt/build/repo/build` | the export ran from the repo root, not from a subdirectory |
+| `Generated 5 static HTML pages` … `Total files: 30` … `Total size: 8.83 MB` | the full export |
+| `Secrets scanning complete. 54 file(s) scanned. No secrets detected` | Netlify scans code and output; `.env` is absent, as intended |
+| `Starting to deploy site from 'build'` | `publish` resolved correctly |
+| `13 new file(s) to upload` | uploads are deduplicated by hash, so only the new HTML and the recently changed assets were transferred; the 3 MB gif and 2.2 MB png were already on the CDN |
+| `Site is live` — build 1.2 s, whole request 14.9 s | timings to compare against if builds slow down later |
+
+Two consequences:
+
+- The `python -m pip install` prefix in `netlify.toml` duplicates a step Netlify already performs. It stays
+  because it costs under a second and removes one dependency on language detection.
+- Deploys are atomic: the previous deploy published the repository root, and none of those files survive,
+  because only the publish directory's contents are uploaded.
+
 ## What the export does that the build depends on
 
 `generate_static.py` deletes `build/`, writes five HTML pages, copies `app/static/{css,js,images}`, and
@@ -146,7 +171,7 @@ After the first successful build, run these and record the result in `DONE.md` w
 curl -sI https://<site>/static/css/style.css          # 200, text/css
 curl -sI https://<site>/static/images/favicon.ico     # 200, image/vnd.microsoft.icon
 curl -sI https://<site>/static/images/apple-touch-icon.png
-curl -s https://<site>/ | grep -c 'rel="icon"'        # 1
+curl -s https://<site>/ | grep -c 'rel="icon"'        # 2: favicon.ico and favicon-256.png
 ```
 
 Then check the Netlify UI: the deploy marked *Published* is the build that ran `generate_static.py`, not an
@@ -179,6 +204,51 @@ netlify deploy --prod --dir=build
 Those two commands need a Netlify token and site ID. They are not part of the normal workflow, and the
 names are documented in [`.env.example`](../.env.example).
 
+## Custom domain: coreypellizzi.com
+
+The domain does not point straight at Netlify. Cloudflare owns the zone, proxies it, and a Worker sits in front
+of it, so a request travels:
+
+```
+browser → Cloudflare edge (proxied zone, WAF, HSTS preload)
+        → Worker matomo-ai-tracker-coreypellizzi   routes: coreypellizzi.com/*, www.coreypellizzi.com/*
+             · rewrites the origin host to $ORIGIN_URL, keeps the public host in x-forwarded-host
+             · posts an async Matomo hit for allowlisted AI crawlers; fail-open, never delays the response
+        → https://owlmovement.netlify.app          the Netlify production deploy
+```
+
+Zone rules that matter: a 301 redirect rule sends `www` to the apex, and a cache rule keeps
+`/.well-known/acme-challenge/*` out of the cache. Cloudflare uses SSL mode Full (strict); the origin certificate
+is Netlify's own `*.netlify.app` one, because the Worker addresses the site by its Netlify hostname.
+
+**The coupling to watch.** `ORIGIN_URL` is the only thing that connects the domain to the deployed site, and it
+lives in another repository: `app/cloudflare/matomo-ai-tracker/zones.json` (`00-docs`). Re-importing or renaming a
+Netlify site changes its `.netlify.app` name, which silently turns the custom domain into a 404 while the Netlify
+URL keeps working. That is what happened on 2026-12-07: the value still named `cheerful-bombolone-0947f9.netlify.app`,
+a deleted site, so both custom hosts returned Netlify's "Site not found" page.
+
+Fixing it is three commands in that repository:
+
+```sh
+cd app/cloudflare/matomo-ai-tracker
+# edit zones.json: "origin": "https://owlmovement.netlify.app"
+python3 scripts/generate-config.py          # regenerates wrangler.coreypellizzi.toml
+npx wrangler deploy --config wrangler.coreypellizzi.toml
+```
+
+Diagnosis, when the custom domain breaks: curl the origin host directly. If `https://owlmovement.netlify.app/`
+returns 200 while the domain does not, the Worker is the suspect, not DNS. A Netlify 404 page carrying an
+`x-nf-request-id` is Netlify answering, which rules out a Cloudflare-level failure.
+
+Because the Worker rewrites the host, Netlify never sees `coreypellizzi.com`: the domain is not a Netlify custom
+domain, so Netlify-side domain features (its own `www` redirect, domain analytics) do not apply. Canonical and
+`og:url` values come from `metadata.json` and now match the host that serves them. The apex DNS record still CNAMEs
+to `apex-loadbalancer.netlify.com`, a remnant of the earlier Netlify DNS setup; it is unused while the Worker is in
+front and would only serve as a fallback if the Worker were paused.
+
+`owlmovement.netlify.app` keeps serving the same deploy directly, which is how a deploy can be checked before
+touching DNS or the Worker.
+
 ## Rollback
 
 Netlify UI → *Deploys* → pick the last good deploy → *Publish deploy*. Two clicks, no rebuild, no token.
@@ -189,7 +259,7 @@ The CLI has no rollback command (checked against the 27.23.0 command list: `api`
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
-| `ModuleNotFoundError: No module named 'flask'` | the install step did not run before the export | the command installs explicitly; if it still fails, read the pip output in the log (`T9/W3`) |
+| `ModuleNotFoundError: No module named 'flask'` | the install step did not run before the export | the command installs explicitly, so read the pip output above it in the log; if pip hits the network, re-run the build |
 | Build uses a different Python than 3.13 | `PYTHON_VERSION` missing, misspelled, or overridden in the dashboard | the file wins on conflict; read the log's version line |
 | `Deploy directory 'build' does not exist` | the command failed, or `publish` does not match the script's output directory | check the command's exit status; the script writes to `build/` |
 | Site shows templates or 404s on `/static/...` | the deploy published the repo root instead of `build/` | check the dashboard still shows the file's values, then redeploy |
