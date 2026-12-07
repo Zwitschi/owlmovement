@@ -1,0 +1,3 @@
+# Build and test tooling. Not needed to run or deploy the site, which uses requirements.txt.
+pytest>=8
+vtracer>=1.0

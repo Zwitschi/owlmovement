@@ -2,6 +2,25 @@
 
 This file contains all completed tasks for the project, moved here from the [TODO.md](TODO.md) file for record-keeping and reference.
 
+## 2026-12-07 - The asset pipeline is reproducible
+
+Outcome: `tools/make_favicon.py` and `generate_static.py` can run in either order, the toolchain is declared, and
+a missing icon is reported instead of silently shipping a site without one.
+
+- `tools/make_favicon.py`: scratch output moved from `build/favicon-work/` to `.cache/favicon-work/`, with
+  `.cache/` in `.gitignore`. The order-dependence existed only because the export deletes `build/` wholesale.
+- `generate_static.py`: after copying images it now checks for `favicon.ico`, `favicon-256.png` and
+  `apple-touch-icon.png` and prints a warning naming `tools/make_favicon.py`. The export still exits 0, because
+  the icons are committed inputs, not build products.
+- `requirements-dev.txt`: `pytest>=8` and `vtracer>=1.0`. `requirements.txt` stays runtime-only and gained the
+  trailing newline it was missing.
+- `tools/README.md` and `AGENTS.md` describe the split and the new scratch location.
+
+Verification, same day: `rm -rf build .cache` then export-then-icons, and icons-then-export, both ran clean and
+`md5sum -c` confirmed the four generated assets were byte-identical to the committed ones. Moving `favicon.ico`
+away made the export print the warning and exit 0. A fresh venv installed `requirements-dev.txt` (pytest 9.2.0,
+`vtracer` importable). `git diff --check -- requirements.txt` is silent.
+
 ## 2026-12-07 - Contact page is links-only, and the suite is green
 
 Outcome: the contact page, its route, the tests and the documentation say the same thing. Visitors reach Corey

@@ -109,6 +109,17 @@ def generate_static_site():
             print(
                 f"✓ Copied image files: {image_count} file(s) (~{total_size / 1024 / 1024:.2f} MB)")
 
+            # The icons are committed, not generated: this script only copies them.
+            # A missing one does not fail the export, but the site loses its tab icon.
+            missing = [
+                name for name in ('favicon.ico', 'favicon-256.png', 'apple-touch-icon.png')
+                if not (img_dest / name).is_file()
+            ]
+            if missing:
+                print(
+                    f"⚠️  Missing icon files: {', '.join(missing)}")
+                print("    Rebuild them with: python3 tools/make_favicon.py")
+
     print("-" * 60)
 
     print("\n📄 Generating special files (robots.txt, sitemap.xml)...")

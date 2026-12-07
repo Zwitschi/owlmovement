@@ -39,7 +39,9 @@ Tracking rules, in the order an agent needs them.
 
 Reading code, running read-only commands, and answering questions need no approval.
 
-Before any change other than writing the plan into `TODO.md`, present the plan and wait for `ok`, `go`, `yes`, or `next`. On `no`, `stop`, or `cancel`, abandon the change and go back to planning. If the reply changes the request, update the plan in `TODO.md` and ask again.
+Before any change other than writing the plan into `TODO.md`, present the plan and wait for an explicit approval such as `ok`, `go`, or `yes`; treat any other reply, including `next`, as a request to revise the plan and ask again. On `no`, `stop`, or `cancel`, abandon the change and go back to planning. If the reply changes the request, update the plan in `TODO.md` and ask again. If the reply is neither a listed approval word nor a clear refusal, treat it as a question: answer it, do not change any files, and ask for an explicit approval word.
+
+The closeout sweep in section 7 is the only exception to this rule: it edits `TODO.md` and `DONE.md` without waiting for approval, because it records work that was already approved.
 
 ### 2. One place for open work, one place for history
 
@@ -106,7 +108,7 @@ When moving it: delete the section from `TODO.md`, keep its identifiers and its 
 
 ### 7. Closeout sweep
 
-Do this unprompted before ending a work session:
+Do this unprompted before ending a work session. This is the exception to the approval rule in section 1, so it needs no approval: it only edits `TODO.md` and `DONE.md` to record work that was already approved.
 
 1. read `TODO.md` top to bottom and list sections whose items are all `[x]`;
 2. move date-gated or blocked leftovers into the register with a reason and a revisit condition;
@@ -147,7 +149,7 @@ The four decisions that gate T3, T6, T8 and T9 are the first work item of each t
 | --- | --- | --- |
 | Dev server | `python3 app.py` | Flask debug on port 5000 |
 | Static export | `python3 generate_static.py` | deletes `build/` first, then rewrites pages and copies `app/static` |
-| Rebuild icons | `python3 tools/make_favicon.py` | needs `vtracer` and ImageMagick; `--preview` stops after the transparent PNG |
+| Rebuild icons | `python3 tools/make_favicon.py` | needs `pip install -r requirements-dev.txt` and ImageMagick; `--preview` stops after the transparent PNG |
 | Tests | `python3 -m pytest -q` | 33 tests, `testpaths` pinned by `pytest.ini` |
 | Serve the export | `python3 -m http.server 8000 --directory build/` | run `generate_static.py` first |
 | Inspect the icon | `identify app/static/images/favicon.ico` | expect 16, 32, 48, 64, 128 |
@@ -184,7 +186,7 @@ Order matters: run `tools/make_favicon.py` before `generate_static.py`, because 
 
 ## Verification before marking anything done
 
-Use the first option that applies, and record the command you ran on the work item:
+Run every option that applies to the change, and record each command you ran on the work item:
 
 1. `python3 -m pytest -q` for route, metadata, and template behaviour; it runs green and takes well under a second.
 2. `python3 generate_static.py` for template or asset changes, then confirm the new files appear in `build/static/`.

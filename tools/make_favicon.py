@@ -27,7 +27,7 @@ from PIL import Image, ImageFilter
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'app' / 'static' / 'images' / 'owlmovement.png'
 IMG_DIR = ROOT / 'app' / 'static' / 'images'
-WORK = ROOT / 'build' / 'favicon-work'
+WORK = ROOT / '.cache' / 'favicon-work'   # outside build/, which the export deletes
 
 # Owl badge only: ear tufts top out at y=36, the wordmark halo starts at y=546.
 CROP = (166, 22, 858, 510)        # left, top, right, bottom

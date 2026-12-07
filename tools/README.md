@@ -22,8 +22,10 @@ Pipeline: crop to the badge (the wordmark is dropped), flood-fill the white back
 crop border only, recover edge alpha and un-premultiply the colours, frame on a square canvas, trace with
 `vtracer`, then downscale `favicon.ico` and the PNGs from the 1024 px badge.
 
-Requirements: `vtracer` (`python3 -m pip install --user vtracer`), Pillow, numpy, and ImageMagick for the
-verification renders. All three are missing from `requirements.txt` on purpose: they are build-time only.
+Requirements: `vtracer`, Pillow and numpy, all declared in `requirements-dev.txt`
+(`python3 -m pip install -r requirements-dev.txt`), plus ImageMagick for the verification renders.
+They stay out of `requirements.txt` because the deploy installs only what the site needs at runtime.
 
-Intermediate files go to `build/favicon-work/`, so run this **before** `python3 generate_static.py`,
-which deletes `build/` (tracked as finding F7 in `TODO.md`).
+Intermediate files go to `.cache/favicon-work/`, outside `build/`. `generate_static.py` deletes `build/`
+on every run, so keeping the scratch files there made the two scripts order-dependent; they are not any more,
+and either order produces the same icons.

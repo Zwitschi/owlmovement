@@ -1,20 +1,8 @@
 # TODO
 
-Current focus: **T4 - asset pipeline reproducibility**. T1, T2, T3 and T9 are in `DONE.md`.
+Current focus: **T5 - source artwork location**. T1-T4 and T9 are in `DONE.md`.
 Tasks are ordered by priority; one commit per task.
 Status markers and conventions: [`AGENTS.md`](AGENTS.md) § Task Management.
-
-## T4 - asset pipeline reproducibility
-
-Goal: the icon script and the static export run in either order, and the toolchain is declared (findings F7, F8).
-
-- [ ] W1: move the scratch directory from `build/favicon-work` to `.cache/favicon-work` and add `.cache/` to `.gitignore` — `generate_static.py` then `make_favicon.py`, and the reverse order, both succeed
-- [ ] W2: warn in `generate_static.py` when `favicon.ico`, `favicon-256.png` or `apple-touch-icon.png` is missing, naming `tools/make_favicon.py` — deleting one prints the hint and still exits 0
-- [ ] W3: add `requirements-dev.txt` with `pytest` and `vtracer>=1.0` — `python3 -m pip install -r requirements-dev.txt` in a clean venv installs the pipeline
-- [ ] W4: add the missing trailing newline to `requirements.txt` and keep it runtime-only — `git diff --check` is silent
-- [x] W5: document the build requirements (vtracer, Pillow, numpy, ImageMagick) in `tools/README.md` — "Requirements" paragraph added 2026-12-07
-
-Done when: a clean rebuild reproduces the icons byte for byte (`md5sum app/static/images/favicon.ico` before and after) and `generate_static.py` imports no tracer.
 
 ## T5 - source artwork location
 
@@ -54,6 +42,16 @@ Goal: no transparent iOS tile and no unreferenced icon files (findings F11, F13)
 - [ ] W3: apply W1's decision — nothing under `app/static/images/` is unreferenced, with T7/W2 guarding the wiring
 
 Done when: every file in `app/static/images/` is used by a template or documented as a build deliverable, and the iOS tile has no alpha.
+
+## T11 - AGENTS.md evaluation diagnostics
+
+Goal: the Chat Customizations Evaluations diagnostics on `AGENTS.md` are resolved, with no new sections added.
+
+- [x] W1: resolve the approval-rule contradiction with the closeout sweep — `git --no-pager diff AGENTS.md` shows section 1 naming section 7 as the only exception, and section 7 saying the same
+- [x] W2: remove `next` from the approval word list and add a rule for unlisted replies — `grep -n "explicit approval" AGENTS.md` matches both the approval rule and the closeout sweep
+- [x] W3: make the verification list cumulative instead of first-match — `grep -n "Run every option that applies" AGENTS.md` matches the verification section
+
+Done when: re-running the analyzer reports no contradiction, ambiguity or coverage-gap diagnostic on `AGENTS.md`. That re-run is the user's step — the agent cannot invoke the extension — so the section stays here until it is confirmed.
 
 ## Deferred and blocked
 
