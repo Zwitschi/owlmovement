@@ -1,15 +1,16 @@
 """
 Pytest configuration and shared fixtures for the Flask application tests.
 """
-from config import TestingConfig
-from run import create_app
 import sys
 from pathlib import Path
 
 import pytest
 
-# Add the parent directory to the path so we can import the app
+# Add the parent directory to the path before importing the application modules.
 sys.path.insert(0, str(Path(__file__).parent.parent))
+
+from app import create_app  # noqa: E402
+from config import TestingConfig  # noqa: E402
 
 
 @pytest.fixture

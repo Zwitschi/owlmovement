@@ -2,6 +2,35 @@
 
 This file contains all completed tasks for the project, moved here from the [TODO.md](TODO.md) file for record-keeping and reference.
 
+## 2026-12-07 - Test suite runs from the repo root
+
+Outcome: `python3 -m pytest -q` starts without a shim, collects all 36 tests and reports 35 passing.
+`tests/conftest.py` imported `from run import create_app`, a module that stopped existing when the entry point
+became `app.py`, and the `sys.path` insert that would have made the import resolvable ran *after* it.
+
+- `tests/conftest.py`: imports `app.create_app`, and the path insert now precedes the application imports
+- `pytest.ini`: `testpaths = tests`, so a bare `pytest` collects from the repository root
+- verification: `python3 -m pytest -q` → 36 collected, 35 passed, 1 failed
+
+The remaining failure is `TestPageContent::test_contact_has_form`, which asserts a form the contact page does
+not have. That is the contact-contract work in T3, not a harness fault, and T1's goal was a suite that runs.
+
+## 2026-12-07 - Netlify builds and publishes the site at coreypellizzi.com
+
+Outcome: a push to `main` builds the export on Netlify and publishes `build/`; the custom domain serves the same
+deploy, with no deploy token anywhere in CI.
+
+- `netlify.toml`: `command` installs `requirements.txt` and runs `generate_static.py`, `publish = "build"`,
+  `PYTHON_VERSION = "3.13"`
+- first production build (2026-12-07): Python 3.13.18 via `mise`, Netlify's own pip install of Flask 3.1.1,
+  five pages and 30 files exported, deploy from `build/`, build 1.2 s, request 14.9 s
+- live checks: `owlmovement.netlify.app` and `coreypellizzi.com` both return 200 for `/`, the five pages,
+  `style.css` and both icon files; `www.coreypellizzi.com` returns 301 to the apex
+- the custom-domain 404 was traced to the Matomo Worker's `ORIGIN_URL` naming a deleted Netlify site, and fixed
+  in `00-docs` (commit `4d7871e`)
+- moved to the register: W5 (no pull request exists to exercise a deploy preview yet) and W10 (decouple the
+  domain from the generated `.netlify.app` hostname)
+
 ## 2026-12-07 - Publish approach changed to Netlify builds
 
 Outcome: the deployment design no longer runs a GitHub Actions workflow. `docs/deployment.md` was rewritten

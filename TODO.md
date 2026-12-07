@@ -1,18 +1,8 @@
 # TODO
 
-Current focus: **T1 - runnable test suite**. Deploy is live on `coreypellizzi.com` (T9/W1-W4, W6-W7, W9 done); T9/W5 needs a pull request, T9/W8 and W10 are follow-ups.
+Current focus: **T2 - line endings and git attributes**. T1 and T9 are in `DONE.md`; the deploy is live on `coreypellizzi.com`.
 Tasks are ordered by priority; one commit per task.
 Status markers and conventions: [`AGENTS.md`](AGENTS.md) § Task Management.
-
-## T1 - runnable test suite
-
-Goal: `python3 -m pytest -q` starts from the repo root and collects all 36 tests (finding F2).
-
-- [ ] W1: change `tests/conftest.py:5` to `from app import create_app` — the suite no longer raises `ModuleNotFoundError: No module named 'run'`
-- [ ] W2: move the `sys.path.insert(0, …)` line above the app import — collection succeeds when pytest is run from the repo root
-- [ ] W3: add `pytest.ini` with `testpaths = tests` — `python3 -m pytest -q` collects without a path argument
-
-Done when: the suite collects and runs; the remaining failure is the contact assertion owned by T3/W3.
 
 ## T2 - line endings and git attributes
 
@@ -89,26 +79,10 @@ Goal: no transparent iOS tile and no unreferenced icon files (findings F11, F13)
 
 Done when: every file in `app/static/images/` is used by a template or documented as a build deliverable, and the iOS tile has no alpha.
 
-## T9 - Netlify build and deploy
-
-Goal: pushes to `main` build through Netlify's build pipeline and publish `build/`, pull requests get deploy previews, and the live site serves every asset the templates reference (finding F14).
-
-- [x] W1: confirm how the Netlify project is wired — answered 2026-12-07: the repo is being imported on the Sinn Consulting team, production branch `main`, and the dashboard still held no build command
-- [x] W2: replace `netlify.toml` with the build command, `publish = "build"`, `[build.environment] PYTHON_VERSION = "3.13"` and the `$schema` key — file written 2026-12-07; file-based settings override the dashboard, so the import screen values are only initial defaults
-- [x] W3: confirm the build log shows `pip install -r requirements.txt` and Flask 3.1.1 before the export runs — first build 2026-12-07: `Installing pip dependencies from requirements.txt`, Flask 3.1.1 and six transitive packages, then five pages generated
-- [x] W4: confirm the interpreter the build image resolves from `PYTHON_VERSION` — first build: `mise python@3.13.18`, `Python version set to 3.13`, and a `cp313` markupsafe wheel; bump to `3.15` for local parity only after a build proves the image provides it
-- [ ] W5: confirm a pull request produces a deploy preview and nothing reaches production — the PR gets a preview URL and the production deploy list is unchanged
-- [x] W6: verify the published site serves the assets — `https://owlmovement.netlify.app`: `style.css` 200 `text/css`, `favicon.ico` 200 `image/vnd.microsoft.icon` 43485 bytes, home page carries both `rel="icon"` links
-- [x] W7: document the Netlify build pipeline, the settings, verification and rollback in `docs/deployment.md` — the document was revised to the Netlify design on 2026-12-07, replacing the GitHub Actions design before it was ever implemented
-- [D] W8: cache `/static/images/*` for a year with a `[[headers]]` rule — deferred: the paths are unhashed, so a rename would serve a stale icon; revisit when the asset naming question is settled
-
-- [x] W9: attach the canonical domain to this site — 2026-12-07: the 404 came from the Matomo Worker's stale `ORIGIN_URL` (`cheerful-bombolone-0947f9.netlify.app`, a deleted site), not from DNS; fixed in `00-docs` (`zones.json` → regenerated wrangler config → deploy), apex 200, `www` 301, five pages and both icons 200 on `coreypellizzi.com`
-- [ ] W10: decouple the domain from the Netlify site's generated hostname — the Worker's `ORIGIN_URL` breaks whenever the site is renamed or re-imported; acceptance: renaming the Netlify site does not take `coreypellizzi.com` down, either by a stable site name, a Netlify custom domain, or a documented one-line update path
-
-Done when: a `main` push builds and publishes without manual steps, a PR produces a preview and no production deploy, and every referenced asset resolves on the live site.
-
 ## Deferred and blocked
 
-- [D] T10/W1-W8: GitHub Actions publish pipeline — retired 2026-12-07, publishing goes through Netlify's build tools instead (T9); nothing was implemented, and the research that made Actions attractive is kept in `docs/deployment.md` § Alternatives considered
+Items land here when a task would otherwise be complete and its remainder is `[B]`, `[C]` or `[D]`.
 
-Items land here when a task is otherwise complete and its remainder is `[B]`, `[C]` or `[D]`.
+- [B] T9/W5: confirm a pull request produces a deploy preview and nothing reaches production — blocked by no pull request existing on the repository; unblocks when a PR is opened against `main`
+- [D] T9/W10: decouple the domain from the Netlify site's generated hostname — deferred: the coupling is documented and the fix is three commands; revisit when the site is renamed again or a second environment is added
+- [D] T10/W1-W8: GitHub Actions publish pipeline — retired 2026-12-07, publishing goes through Netlify's build tools instead (T9); nothing was implemented, and the research that made Actions attractive is kept in `docs/deployment.md` § Alternatives considered
