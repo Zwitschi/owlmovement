@@ -1,8 +1,18 @@
 # TODO
 
-Current focus: nothing is open. T15-T22 closed on 2026-12-07; the register below holds `T9/W10`, `T13/W6` and `T10`. PR #2 (`feat/music-page`) is open and awaiting a merge.
+Current focus: **T23 - the page title repeats the site name**, found during the post-merge check. T15-T22 closed on 2026-12-07; PR #2 merged as `7062f1c` and `/music` is live. The register holds `T9/W10`, `T13/W6` and `T10`.
 Tasks are ordered by priority; one commit per task.
 Status markers and conventions: [`AGENTS.md`](AGENTS.md) § Task Management.
+
+## T23 - the page title repeats the site name
+Goal: every `<title>` names the brand once.
+
+Found on 2026-12-07 while checking the merged music page: `_base.html` renders
+`<title>{{ title }} - Corey Pellizzi</title>`, and every entry in `metadata.json` already ends with the brand, so
+all six pages ship a doubled suffix — `Contact - Get In Touch With Corey Pellizzi - Corey Pellizzi`. The home page
+is the worst case, because its title starts with the brand as well.
+
+- [ ] W1: stop the template appending a second brand — the suffix is added only when the metadata title does not already contain `Corey Pellizzi`, and a test holds every page to exactly one occurrence
 
 ## Deferred and blocked
 
