@@ -1,0 +1,33 @@
+{
+  "note": "Backgrounds for T15: regenerate with the local ComfyUI script and these seeds.",
+  "style_suffix": "Screen-printed poster illustration, flat limited palette, bold ink outlines, risograph grain, 1970s psychedelic rock poster influence.",
+  "scenes": {
+    "bg-hero-feathers": {
+      "prompt": "An ornamental frame of owl feathers and concentric paisley swirls around a large empty near-black centre, plum magenta terracotta amber and cream, symmetric, decorative, dense pattern at the edges only, negative space in the middle",
+      "negative": "text, words, letters, captions, watermark, signature, logo, ui, frame, photorealistic, photograph, 3d render, cgi, depth of field, blurry, flat empty background, low contrast, pale, washed out",
+      "steps": 10,
+      "cfg": 1.0,
+      "seed": 1172012050,
+      "generator": "ComfyUI 0.47.0, krea2_turbo_nvfp4, 1920x1080, 10 steps, cfg 1.0",
+      "rendered": "2026-12-07"
+    },
+    "bg-owl-eyes": {
+      "prompt": "A kaleidoscope made of many owl eyes and faces, radial symmetry, rings of cream and terracotta, crimson and magenta pupils, ink-black outlines, hand-drawn, hypnotic",
+      "negative": "text, words, letters, captions, watermark, signature, logo, ui, frame, photorealistic, photograph, 3d render, cgi, depth of field, blurry, flat empty background, low contrast, pale, washed out",
+      "steps": 10,
+      "cfg": 1.0,
+      "seed": 438176286,
+      "generator": "ComfyUI 0.47.0, krea2_turbo_nvfp4, 1920x1080, 10 steps, cfg 1.0",
+      "rendered": "2026-12-07"
+    },
+    "bg-curious-owls": {
+      "prompt": "A crowd of curious owls peering out of dense night foliage, stylised 1970s poster illustration, plum terracotta amber and cream on ink black, bold black outlines",
+      "negative": "text, words, letters, captions, watermark, signature, logo, ui, frame, photorealistic, photograph, 3d render, cgi, depth of field, blurry, flat empty background, low contrast, pale, washed out",
+      "steps": 10,
+      "cfg": 1.0,
+      "seed": 1583200678,
+      "generator": "ComfyUI 0.47.0, krea2_turbo_nvfp4, 1920x1080, 10 steps, cfg 1.0",
+      "rendered": "2026-12-07"
+    }
+  }
+}

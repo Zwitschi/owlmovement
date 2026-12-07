@@ -168,6 +168,8 @@ Order matters: run `tools/make_favicon.py` before `generate_static.py`, because 
 | `app/static/css/style.css`, `app/static/js/main.js` | Styling and small interactions | no build step, edit directly |
 | `app/static/images/` | Site images plus the derived icon set | `favicon.ico`, `favicon-256.png`, `apple-touch-icon.png` and `owl-mark.svg` are generated from the blueprint; keep source artwork out of here |
 | `assets/source/` | Source artwork the pipeline reads: `owlmovement.svg` (the blueprint every icon is built from) and `owlmovement-original.png` (the raster it was traced from) | never published |
+| `assets/source/backgrounds/` | Generated page backgrounds, their prompts and seeds | never published; the copies that ship go to `app/static/images/backgrounds/` |
+| `assets/source/design/` | Layout prototype and before/after screenshots | never published |
 | `content.json`, `metadata.json` | All page copy and SEO metadata | the source of truth for text |
 | `tests/` | pytest suite, fixtures in `conftest.py` | see T1 before running |
 | `tools/make_favicon.py` | Crop, alpha, vector trace, ICO packing | regenerate rather than hand-editing icons |

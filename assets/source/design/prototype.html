@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Layout proposal</title>
+<style>
+  :root {
+    --ink: #140f1d;        /* 42% of the artwork: the outline */
+    --plum: #672f55;       /* 11% */
+    --clay: #9b5a50;       /* 13% */
+    --tan: #dd9255;        /* 9% */
+    --amber: #e7a235;      /* 5% */
+    --berry: #9e366d;      /* 2% */
+    --crimson: #b22c35;    /* 2% */
+    --paper: #e9d3b0;      /* 9%: the owl's face */
+    --chalk: #ece4db;      /* 2% */
+    --rule: rgba(20, 15, 29, 0.18);
+    --display: "Adwaita Sans", "Segoe UI", system-ui, sans-serif;
+    --body: "Adwaita Sans", "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--body); color: var(--ink); background: var(--chalk); line-height: 1.55; }
+  a { color: inherit; }
+
+  /* header: ink bar, hairline of berry under it */
+  header { background: var(--ink); color: var(--chalk); border-bottom: 3px solid var(--berry); }
+  .bar { max-width: 1200px; margin: 0 auto; padding: .7rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; }
+  .brand img { height: 46px; width: auto; display: block; }
+  .brand span { font-weight: 800; letter-spacing: -.015em; font-size: 1.35rem; }
+  nav { display: flex; gap: 1.6rem; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; }
+  nav a { text-decoration: none; color: var(--paper); }
+  nav a:hover { color: var(--amber); }
+
+  /* hero: the generated frame, ink centre carries the type */
+  /* the generated frame is a border, not a backdrop: its empty centre is too small to hold type */
+  .hero { position: relative; background: var(--ink); padding-top: 5.5rem; }
+  .hero::before, .hero::after {
+    content: ""; position: absolute; left: 0; right: 0; height: 88px;
+    background: url(bg-hero-feathers.jpg) center top / 100% auto no-repeat;
+  }
+  .hero::before { top: 0; }
+  .hero::after { bottom: 0; transform: scaleY(-1); }
+  .hero-inner { max-width: 1200px; margin: 0 auto; padding: 2rem 1.5rem 3rem; display: grid; grid-template-columns: 1.05fr .75fr; gap: 3rem; align-items: center; }
+  .hero h1 { margin: 0 0 .8rem; font-size: 4.6rem; line-height: .96; letter-spacing: -.03em; color: var(--chalk); font-weight: 800; }
+  .hero .kicker { color: var(--amber); font-size: .82rem; letter-spacing: .18em; text-transform: uppercase; margin: 0 0 1.2rem; }
+  .hero p.lede { color: var(--paper); font-size: 1.15rem; max-width: 34ch; margin: 0 0 2rem; }
+  .actions { display: flex; gap: .75rem; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: .8rem 1.6rem; text-decoration: none; font-weight: 700; border: 1px solid transparent; border-radius: 2px; }
+  .btn-solid { background: var(--amber); color: var(--ink); }
+  .btn-ghost { border-color: var(--paper); color: var(--paper); }
+  .hero figure { margin: 0; }
+  .hero figure img { width: 100%; display: block; border: 1px solid rgba(233,211,176,.35); }
+
+  /* a paper band: the featured work, cards kept but quiet */
+  .band { padding: 4.5rem 0; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+  .band h2 { font-size: 2.1rem; letter-spacing: -.02em; margin: 0 0 .4rem; }
+  .band .sub { color: var(--clay); margin: 0 0 2.4rem; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem; }
+  .card { background: transparent; border-top: 2px solid var(--ink); padding-top: 1rem; }
+  .card img { width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block; margin-bottom: 1rem; }
+  .card h3 { margin: 0 0 .45rem; font-size: 1.15rem; }
+  .card p { margin: 0 0 .8rem; color: #3a3340; font-size: .95rem; }
+  .card a { font-weight: 700; color: var(--crimson); text-decoration: none; border-bottom: 1px solid currentColor; }
+
+  /* the eye pattern as a thin divider band, cropped */
+  .strip { height: 130px; background: var(--ink) url(bg-owl-eyes.jpg) center 40%/cover no-repeat; border-block: 3px solid var(--ink); }
+
+  /* owl band: poster section with the scrim */
+  .poster { position: relative; color: var(--chalk); background: var(--ink) url(bg-curious-owls.jpg) center 30%/cover no-repeat; }
+  .poster::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20,15,29,.92) 0%, rgba(20,15,29,.55) 55%, rgba(20,15,29,.15) 100%); }
+  .poster .wrap { position: relative; padding-block: 5rem; }
+  .poster h2 { margin: 0 0 1rem; font-size: 2.6rem; letter-spacing: -.02em; max-width: 22ch; }
+  .poster p { max-width: 46ch; color: var(--paper); margin: 0 0 1.8rem; }
+
+  /* cta block: solid plum */
+  .cta { background: var(--plum); color: var(--chalk); padding: 4rem 0; }
+  .cta .wrap { display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+  .cta h2 { margin: 0 0 .4rem; font-size: 1.9rem; }
+  .cta p { margin: 0; color: var(--paper); }
+
+  footer { background: var(--ink); color: var(--paper); padding: 3rem 0 3.5rem; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+  footer h3 { margin: 0 0 .8rem; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--tan); }
+  footer ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.2rem; flex-wrap: wrap; }
+  footer a { color: var(--paper); text-decoration: none; }
+  footer a:hover { color: var(--amber); }
+  footer .legal { color: #8d8595; font-size: .9rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="brand" href="#"><img src="owl-mark.svg" alt=""><span>Corey Pellizzi</span></a>
+    <nav><a href="#">Home</a><a href="#">Bio</a><a href="#">Portfolio</a><a href="#">Projects</a><a href="#">Contact</a></nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <p class="kicker">Comedian · Producer · Musician · Director</p>
+      <h1>Corey<br>Pellizzi</h1>
+      <p class="lede">Comedy stains, open mic odysseys and owl-shaped soundscapes. Pull up a perch.</p>
+      <div class="actions">
+        <a class="btn btn-solid" href="#">View portfolio</a>
+        <a class="btn btn-ghost" href="#">Get in touch</a>
+      </div>
+    </div>
+    <figure><img src="portrait.jpg" alt="Corey Pellizzi performing"></figure>
+  </div>
+</section>
+
+<div class="strip" aria-hidden="true"></div>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Featured work</h2>
+    <p class="sub">Current shows, collaborations and sound.</p>
+    <div class="grid">
+      <article class="card"><img src="w1.jpg" alt=""><h3>Open Mic Odyssey</h3><p>Three best friends on an outrageous adventure.</p><a href="#">View project</a></article>
+      <article class="card"><img src="w2.jpg" alt=""><h3>Super Silly Show</h3><p>Corky and Beefrost host a variety show like no other.</p><a href="#">View project</a></article>
+      <article class="card"><img src="w3.jpg" alt=""><h3>Owl Movement Music</h3><p>Original soundscapes from the Corkyverse.</p><a href="#">View project</a></article>
+    </div>
+  </div>
+</section>
+
+<section class="poster">
+  <div class="wrap">
+    <h2>A curious night of comedy and noise</h2>
+    <p>Stand-up, songs and a mascot with too many eyes. Torch-lit rooms, tape hiss, and a set list that changes when the audience does.</p>
+    <a class="btn btn-solid" href="#">See the dates</a>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div>
+      <h2>Interested in collaborating?</h2>
+      <p>Shows, podcasts, scores, strange ideas. Say hello.</p>
+    </div>
+    <a class="btn btn-solid" href="#">Contact me</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h3>Follow</h3>
+      <ul><li><a href="#">Instagram</a></li><li><a href="#">Twitter</a></li><li><a href="#">YouTube</a></li><li><a href="#">SoundCloud</a></li><li><a href="#">Ko-Fi</a></li></ul>
+    </div>
+    <p class="legal">© 2026 Corey Pellizzi</p>
+  </div>
+</footer>
+
+</body>
+</html>

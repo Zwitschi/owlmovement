@@ -1,8 +1,45 @@
 # TODO
 
-Current focus: **T14 - remove the dead contact-form styles**. T13 is in `DONE.md` with W6 deferred; the register also holds `T9/W5` and `T9/W10`.
+Current focus: **T15 - poster layout on the owl palette**, which starts with the palette tokens. T14 (dead form CSS) is still open; the register holds `T9/W5`, `T9/W10` and `T13/W6`.
 Tasks are ordered by priority; one commit per task.
 Status markers and conventions: [`AGENTS.md`](AGENTS.md) § Task Management.
+
+## T15 - poster layout on the owl palette
+Goal: the site looks like the artwork it belongs to — ink, cream, terracotta, plum and amber, a brutal poster grid instead of a centred gradient hero — with the generated psychedelic owl imagery carrying the page edges and two bands.
+
+Palette taken from `assets/source/owlmovement.svg` (area-weighted over its opaque pixels, 2026-12-07):
+
+| Token | Hex | Share | Role |
+| --- | --- | --- | --- |
+| `--ink` | `#140f1d` | 42.3 % | the outline: page ground, header, footer, type |
+| `--clay` | `#9b5a50` | 12.6 % | secondary text on paper, rules |
+| `--plum` | `#672f55` | 10.8 % | CTA band, hover states |
+| `--paper` | `#e9d3b0` | 9.4 % | the owl's face: warm band background |
+| `--tan` | `#dd9255` | 9.4 % | small labels, footer headings |
+| `--amber` | `#e7a235` | 4.5 % | primary action |
+| `--crimson` | `#b22c35` | 2.2 % | links, emphasis |
+| `--berry` | `#9e366d` | 2.1 % | 3 px rule under the header |
+| `--chalk` | `#ece4db` | 2.1 % | body text on ink |
+
+Layout proposal, prototyped and screenshotted at 1280 px (`assets/source/design/prototype.html`, `proposed-home.jpg`):
+
+- header: flat `--ink` bar, owl mark 46 px, name in `--chalk`, uppercase nav at 0.8 rem with 0.12 em tracking, 3 px `--berry` rule beneath
+- hero: ink panel, **not** a gradient; the generated feather frame runs as a 90 px strip along the top and a mirrored one along the bottom, headline at 4.6 rem in `--chalk`, no centre gradient
+- divider: 130 px band of the generated owl-eye kaleidoscope, full bleed
+- featured work: `--chalk` ground, hairlines above each card, images uncarded, links in `--crimson` with a colour-matched underline
+- poster band: the generated owl crowd, ink scrim from the left so the copy stays legible
+- CTA: solid `--plum`, amber button; footer: `--ink` with `--tan` headings
+
+- [ ] W1: add the palette tokens to `:root` and delete the blue/orange pair — `grep -c "004e89\|ff6b35" app/static/css/style.css` returns 0 and every colour in the file comes from a token
+- [ ] W2: move the three generated backgrounds into `app/static/images/backgrounds/` as webp with a jpg fallback — `hero-frame-strip` 64 KB, `eye-divider-strip` 49 KB, `owls-poster` 195 KB as webp
+- [ ] W3: rebuild the header and hero on the ink ground with the frame strips — a 1280 px screenshot shows no gradient, the headline at 4.6 rem and both strips visible
+- [ ] W4: restyle the three content bands (paper, poster, plum) and the footer per the proposal — a 1280 px screenshot matches `assets/source/design/proposed-home.jpg` in structure
+- [ ] W5: rework the remaining pages onto the same tokens — `/bio`, `/portfolio`, `/projects`, `/contact` keep their layout but lose the old gradient and blue accents
+- [ ] W6: verify — `python3 -m pytest -q` green, `python3 generate_static.py` clean, screenshots at 1280 px and 390 px for all five pages, and the heaviest page stays under ~1.5 MB
+
+Open questions: whether the hero keeps the portrait photo (the prototype uses the talk photo, which is the current hero image) and whether the three-up featured cards keep their images now that `T13/W6` is deferred.
+
+Done when: the site reads as poster-print owl, every colour is a token from the artwork, and the page weight does not exceed today's by more than the two band images.
 
 ## T14 - remove the dead contact-form styles
 Goal: `style.css` stops carrying rules for a form the site no longer has.
