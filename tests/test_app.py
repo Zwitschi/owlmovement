@@ -260,6 +260,73 @@ class TestPageBands:
         assert 'eye-divider-strip.webp' in css
 
 
+class TestSpotify:
+    """The artist page is reachable from the footer, the contact page and the music project."""
+
+    URL = 'open.spotify.com/intl-de/artist/367DsRThjCifIkh8BN3y0j'
+
+    def test_footer_carries_spotify_on_every_page(self, client):
+        for route in ('/', '/bio', '/portfolio', '/projects', '/contact'):
+            assert self.URL in client.get(route).data.decode('utf-8'), route
+
+    def test_contact_page_lists_spotify_under_more_platforms(self, client):
+        html = client.get('/contact').data.decode('utf-8')
+        assert html.count(self.URL) == 2
+        assert 'Spotify: Owl Movement' in html
+
+    def test_original_music_project_links_to_spotify(self, client):
+        html = client.get('/projects').data.decode('utf-8')
+        assert 'Owl Movement Spotify' in html
+
+
+class TestIcons:
+    """Brand marks are vendored, mapped from the URL host, and rendered inline."""
+
+    def test_url_mapping(self):
+        from app.icons import icon_for_url
+
+        assert icon_for_url('https://open.spotify.com/intl-de/artist/x') == 'spotify'
+        assert icon_for_url('https://www.youtube.com/coreyowl') == 'youtube'
+        assert icon_for_url('https://ko-fi.com/corky') == 'kofi'
+        assert icon_for_url('https://corkstore.myspreadshop.com/') == 'spreadshirt'
+        assert icon_for_url('https://openmicodyssey.com/') is None
+        assert icon_for_url(None) is None
+
+    def test_every_mark_has_path_data(self):
+        from app.icons import ICONS
+
+        for name, path in ICONS.items():
+            assert len(path) > 40, name
+            assert path.startswith('M'), name
+
+    def test_header_links_instagram_with_a_mark(self, client):
+        html = client.get('/bio').data.decode('utf-8')
+        assert 'aria-label="Instagram"' in html
+        assert 'href="https://instagram.com/owlmovement"' in html
+
+    def test_footer_marks_match_the_social_links(self, client):
+        from app.icons import ICONS, icon_for_url
+
+        html = client.get('/').data.decode('utf-8')
+        social = CONTENT['social_media']
+        mapped = [icon_for_url(url) for url in social.values()]
+        assert all(mapped), 'every social link needs a mark'
+        assert set(mapped) <= set(ICONS)
+        # one header mark plus one per social link
+        assert html.count('<svg class="icon"') == 1 + len(social)
+
+    def test_contact_rows_carry_marks(self, client):
+        html = client.get('/contact').data.decode('utf-8')
+        # nine footer marks plus one per contact link group entry
+        links = sum(len(group['links']) for group in CONTENT['contact_links'])
+        assert html.count('<svg class="icon"') == 9 + links
+
+    def test_error_pages_still_render_the_nav(self, client):
+        html = client.get('/does-not-exist').data.decode('utf-8')
+        assert 'aria-label="Instagram"' in html
+        assert '<svg class="icon"' in html
+
+
 class TestPageContent:
     """Test suite for page content rendering."""
 

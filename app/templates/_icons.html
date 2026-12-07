@@ -1,0 +1,9 @@
+{#- Brand marks for social and platform links. The path data lives in app/icons.py. -#}
+{% macro icon(name, size=16, cls='icon') -%}
+{%- if name and icons.get(name) -%}
+<svg class="{{ cls }}" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24"
+  fill="currentColor" aria-hidden="true" focusable="false"><path d="{{ icons[name] }}" /></svg>
+{%- endif -%}
+{%- endmacro %}
+
+{% macro icon_for(url, size=16) -%}{{ icon(icon_for_url(url), size) }}{%- endmacro %}

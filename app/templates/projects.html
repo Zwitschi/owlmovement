@@ -1,3 +1,4 @@
+{% from "_icons.html" import icon, icon_for %}
 {% extends "_base.html" %}
 {% block body_class %}page-projects{% endblock %}
 {% block content %}
@@ -67,7 +68,7 @@
                   href="{{ link_url }}"
                   target="_blank"
                   class="project-link-btn"
-                  >{{ link_title }}</a
+                  >{{ icon_for(link_url) }}<span>{{ link_title }}</span></a
                 >
                 {% endfor %}
               </div>

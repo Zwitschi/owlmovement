@@ -4,6 +4,8 @@ Flask application package.
 import json
 from pathlib import Path
 from flask import Flask, current_app, render_template, url_for
+
+from .icons import ICONS, icon_for_url
 from config import Config
 
 
@@ -57,6 +59,9 @@ def create_app():
                 static_folder='static')
     app.config.from_object(Config)
     app.template_filter('card_webp')(card_webp)
+
+    # globals, not a context processor: an imported macro does not inherit the context
+    app.jinja_env.globals.update(icons=ICONS, icon_for_url=icon_for_url)
 
     # Load content data from JSON files
     (FEATURED_PROJECTS,
@@ -149,11 +154,11 @@ def create_app():
     @app.errorhandler(404)
     def not_found(error):
         """Handle 404 errors"""
-        return render_template('404.html'), 404
+        return render_template('404.html', social_media=SOCIAL_MEDIA), 404
 
     @app.errorhandler(500)
     def server_error(error):
         """Handle 500 errors"""
-        return render_template('500.html'), 500
+        return render_template('500.html', social_media=SOCIAL_MEDIA), 500
 
     return app

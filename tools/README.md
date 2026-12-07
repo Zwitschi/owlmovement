@@ -68,3 +68,14 @@ python3 tools/make_card_images.py   # prints source size → variant size for ev
 
 The six content images go from 5.5 MB of originals to 500 KB of variants. Re-run it after adding or replacing an
 image that `content.json` references; the script is idempotent and needs ImageMagick and Pillow.
+
+## Brand marks (`app/icons.py`)
+
+The social and platform links draw their logos from [simple-icons](https://github.com/simple-icons/simple-icons),
+vendored rather than fetched: `app/icons.py` holds the `path` data of the 24x24 marks (CC0-1.0, retrieved
+2026-12-07), `app/templates/_icons.html` wraps one in an inline SVG that inherits `currentColor`, and
+`icon_for_url()` maps a link's hostname to its mark so templates never hard-code a brand name.
+
+Ten marks are in use — instagram, spotify, soundcloud, youtube, twitch, tiktok, facebook, x, kofi, imdb — plus
+the spreadshirt mark for the merch shop. Refreshing them means copying the new `path` from
+`https://cdn.simpleicons.org/<slug>` into the dict; there is nothing to install and no runtime request.

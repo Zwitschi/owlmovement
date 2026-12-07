@@ -1,3 +1,4 @@
+{% from "_icons.html" import icon %}
 <div class="navbar-container">
   <div class="logo">
     <a href="{{ url_for('index') }}">
@@ -20,6 +21,18 @@
     </li>
     <li>
       <a href="{{ url_for('contact') }}" class="nav-link">CONTACT</a>
+    </li>
+    <li>
+      <a
+        href="{{ social_media.Instagram }}"
+        class="nav-link nav-icon"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Instagram"
+        title="Instagram"
+      >
+        {{ icon('instagram', 18) }}
+      </a>
     </li>
   </ul>
 </div>

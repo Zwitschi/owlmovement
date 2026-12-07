@@ -5,6 +5,7 @@
     "Facebook": "https://facebook.com/corkycomedynow",
     "YouTube": "https://youtube.com/coreyowl",
     "SoundCloud": "https://soundcloud.com/owl_movement",
+    "Spotify": "https://open.spotify.com/intl-de/artist/367DsRThjCifIkh8BN3y0j",
     "TikTok": "https://www.tiktok.com/@comedystains",
     "Twitch": "https://www.twitch.tv/officialbroadcast",
     "Ko-Fi": "https://ko-fi.com/corky"
@@ -49,6 +50,7 @@
           "label": "IMDb Profile",
           "url": "https://www.imdb.com/name/nm3869184/"
         },
+        { "label": "Spotify: Owl Movement", "url": "https://open.spotify.com/intl-de/artist/367DsRThjCifIkh8BN3y0j" },
         { "label": "SoundCloud", "url": "https://soundcloud.com/owl_movement" },
         { "label": "Twitch", "url": "https://www.twitch.tv/officialbroadcast" }
       ]
@@ -158,6 +160,7 @@
       "description": "Creating and releasing original music under the Owl Movement and Corky Time brands. Music is available across streaming platforms including SoundCloud, with new uploads from the Corkyverse regularly added.",
       "links": {
         "Owl Movement SoundCloud": "https://soundcloud.com/owl_movement",
+          "Owl Movement Spotify": "https://open.spotify.com/intl-de/artist/367DsRThjCifIkh8BN3y0j",
         "Super Silly Show SoundCloud": "https://soundcloud.com/supersillyshow"
       }
     },

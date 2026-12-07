@@ -1,4 +1,4 @@
-<!doctype html>
+{% from "_icons.html" import icon, icon_for %}<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -81,7 +81,7 @@
             %}
             <li>
               <a href="{{ url }}" target="_blank" rel="noopener noreferrer"
-                >{{ platform }}</a
+                >{{ icon_for(url) }}<span>{{ platform }}</span></a
               >
             </li>
             {% endfor %} {% endif %}
