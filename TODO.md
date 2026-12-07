@@ -1,10 +1,11 @@
 # TODO
 
-Current focus: **T20 - page style consistency**, then the Cloudflare cache purge (T21). T17, T18 and T19 closed on 2026-12-07.
+Current focus: **T21 - purge the Cloudflare cache on deploy**. T17, T18, T19 and T20 closed on 2026-12-07.
 Tasks are ordered by priority; one commit per task.
 Status markers and conventions: [`AGENTS.md`](AGENTS.md) § Task Management.
 
 ## T17 - one header on every page
+
 Goal: the same header everywhere, carrying navigation, the owl mark and the Instagram link, with nothing page-specific left in it.
 
 - [x] W1: confirm the header is shared — one `.navbar` rule set serves all five pages, with no `.page-*` header override left — `grep -c 'page-.* \.navbar' app/static/css/style.css` returns 0, `_nav.html` is the only header markup, and the navbar container width was aligned to the 1200 px measure the other containers use so the new icon fits
@@ -12,6 +13,7 @@ Goal: the same header everywhere, carrying navigation, the owl mark and the Inst
 - [x] W3: keep the header readable at 390 px with the icon present — the nav row still fits one line — captured at 390 px: five links plus the mark on one row
 
 ## T18 - Spotify link
+
 Goal: `https://open.spotify.com/intl-de/artist/367DsRThjCifIkh8BN3y0j` reaches the listener from every place music is sold.
 
 - [x] W1: add Spotify to `social_media` — it appears in the footer's follow list — ninth entry in `content.json`, rendered between SoundCloud and TikTok on every page
@@ -20,6 +22,7 @@ Goal: `https://open.spotify.com/intl-de/artist/367DsRThjCifIkh8BN3y0j` reaches t
 - [x] W4: verify the URL renders on all three surfaces — `/contact`, `/projects` and every footer contain the artist URL — `/contact` and `/projects` each carry it twice, the other three routes once; `TestSpotify` holds all three cases
 
 ## T19 - icons from simple-icons
+
 Goal: social and platform links carry the recognisable brand mark, drawn from one vendored source instead of a CDN call.
 
 Research (2026-12-07): `github.com/simple-icons/simple-icons`, 26.3k stars, **CC0-1.0**, 3300+ marks, single 24x24
@@ -33,14 +36,9 @@ inherits our palette, and the icons work in the static export.
 - [x] W4: put icons on the footer follow list and the projects card buttons — matched by URL host — `icon_for_url()` resolves `open.spotify.com`, `ko-fi.com` and `myspreadshop.com` too, so no template names a brand
 - [x] W5: verify the marks render at 16 px and inherit the text colour — screenshots at 1280 px and 390 px, tests green — marks show in the header, the footer list and the contact rows at 16-18 px, taking the crimson of contact links and the paper of the footer; 48 tests pass with eight new cases
 
-## T20 - page style consistency
-Goal: every page demonstrably follows the design system, with its own background image in an efficient format.
-
-- [ ] W1: audit the five pages against the system — one navbar, one band, one card treatment, one type scale, no page-specific colour
-- [ ] W2: serve the band patterns as AVIF with a webp fallback — browsers that take AVIF transfer less than the webp
-- [ ] W3: add a second generated band to the two longest pages — `/projects` and `/portfolio` get a divider between sections, matching the home page's eye divider
 
 ## T21 - purge the Cloudflare cache on deploy
+
 Goal: a new Netlify deploy is visible immediately, not after the edge cache expires.
 
 - [ ] W1: establish what Cloudflare caches today — the Worker's `ORIGIN_URL` proxy, and which asset paths carry long `max-age`

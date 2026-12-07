@@ -225,7 +225,8 @@ To add or update content:
 **CSS** (`app/static/css/style.css`)
 
 - Responsive design with mobile-first approach
-- Nine colour tokens in `:root`, measured from `assets/source/owlmovement.svg`
+- Nine colour tokens in `:root`, measured from `assets/source/owlmovement.svg`; no other hex value appears in the
+  stylesheet, and the type scale is twelve fixed steps
 - Flexbox and CSS Grid for layouts
 - Smooth transitions and animations
 
@@ -234,8 +235,11 @@ To add or update content:
 Every page opens on an ink band (`.page-band`) carrying the page title and a short lede. Each inner page sets its
 own dimmed pattern through `--band-image`, and a gradient scrim over it keeps the chalk and paper text above 5:1
 contrast. The home page additionally runs the feather frame strip above the hero and the eye divider between
-sections. Patterns are generated locally; prompts, seeds and the dimming step are in
-`assets/source/backgrounds/prompts.json`.
+sections, and `/portfolio` and `/projects` split their content with a full-bleed divider band.
+
+Every background ships as AVIF, WebP and JPEG and is offered through `image-set()` in that order, so a browser
+that takes AVIF transfers roughly a third less than the WebP. Patterns are generated locally; prompts, seeds and
+the export settings are in `assets/source/backgrounds/prompts.json`.
 
 **JavaScript** (`app/static/js/main.js`)
 

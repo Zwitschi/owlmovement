@@ -29,6 +29,7 @@ body {
   color: var(--ink);
   line-height: 1.6;
   background-color: var(--chalk);
+  overflow-x: clip;   /* .page-divider bleeds past the container */
 }
 
 .container {
@@ -58,6 +59,30 @@ body {
 
 .project-link-btn {
   gap: 0.45rem;
+}
+
+/* Full-bleed divider between two bands of content, the way the home page splits its hero. */
+.page-divider {
+  margin-inline: calc(50% - 50vw);
+  height: 130px;
+  background-color: var(--ink);
+  background-position: center 50%;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.page-divider--frames {
+  background-image: url("../images/backgrounds/divider-frames.jpg");
+  background-image: image-set(url("../images/backgrounds/divider-frames.avif") type("image/avif"),
+                              url("../images/backgrounds/divider-frames.webp") type("image/webp"),
+                              url("../images/backgrounds/divider-frames.jpg") type("image/jpeg"));
+}
+
+.page-divider--branch {
+  background-image: url("../images/backgrounds/divider-branch.jpg");
+  background-image: image-set(url("../images/backgrounds/divider-branch.avif") type("image/avif"),
+                              url("../images/backgrounds/divider-branch.webp") type("image/webp"),
+                              url("../images/backgrounds/divider-branch.jpg") type("image/jpeg"));
 }
 
 /* Navigation */
@@ -150,7 +175,7 @@ body {
 }
 
 .hero-content h1 {
-  font-size: 3.5rem;
+  font-size: 3.4rem;
   margin-bottom: 1rem;
   font-weight: 700;
 }
@@ -268,7 +293,7 @@ section {
 }
 
 .featured-projects h2 {
-  font-size: 2.1rem;
+  font-size: 2rem;
   letter-spacing: -0.02em;
   margin-bottom: 2.2rem;
   color: var(--ink);
@@ -416,7 +441,7 @@ section {
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.7);
+  background: rgba(20, 15, 29, 0.72);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -452,7 +477,7 @@ section {
   color: var(--ink);
   padding: 0.25rem 0.75rem;
   border-radius: var(--radius);
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   margin-bottom: 0.5rem;
 }
 
@@ -497,7 +522,7 @@ section {
 .featured-item h3 {
   margin: 0;
   color: var(--ink);
-  font-size: 1.35rem;
+  font-size: 1.3rem;
 }
 
 .featured-item p {
@@ -538,7 +563,7 @@ section {
 .project-header h2 {
   margin: 0;
   color: var(--ink);
-  font-size: 1.4rem;
+  font-size: 1.3rem;
 }
 
 .project-type {
@@ -547,9 +572,9 @@ section {
   flex-shrink: 0;
   padding: 0.35rem 0.8rem;
   border-radius: var(--radius);
-  background: rgba(247, 184, 1, 0.2);
+  background: rgba(231, 162, 53, 0.2);
   color: var(--ink);
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   font-weight: 600;
 }
 
@@ -747,7 +772,7 @@ section {
 }
 
 .error-content h1 {
-  font-size: 5rem;
+  font-size: 4.6rem;
   margin-bottom: 1rem;
   font-weight: 700;
 }
@@ -786,7 +811,7 @@ section {
   }
 
   .logo-text {
-    font-size: 1.12rem;
+    font-size: 1.1rem;
   }
 
   .hero-container {
@@ -794,7 +819,7 @@ section {
   }
 
   .hero-content h1 {
-    font-size: 2.5rem;
+    font-size: 2.4rem;
   }
 
   .nav-menu {
@@ -810,6 +835,10 @@ section {
 
   .page-band {
     padding: 3rem 0 2.25rem;
+  }
+
+  .page-divider {
+    height: 84px;
   }
 
   .page-band h1 {
@@ -870,7 +899,8 @@ section {
   height: 88px;
   background-color: var(--ink);
   background-image: url("../images/backgrounds/hero-frame-strip.jpg");
-  background-image: image-set(url("../images/backgrounds/hero-frame-strip.webp") type("image/webp"),
+  background-image: image-set(url("../images/backgrounds/hero-frame-strip.avif") type("image/avif"),
+                              url("../images/backgrounds/hero-frame-strip.webp") type("image/webp"),
                               url("../images/backgrounds/hero-frame-strip.jpg") type("image/jpeg"));
   background-position: center top;
   background-size: 100% auto;
@@ -896,7 +926,7 @@ section {
 
 .page-home .tagline {
   color: var(--paper);
-  font-size: 1.15rem;
+  font-size: 1.2rem;
   max-width: 46ch;
   line-height: 1.5;
   margin-bottom: 2rem;
@@ -936,7 +966,8 @@ section {
   height: 170px;
   background-color: var(--ink);
   background-image: url("../images/backgrounds/eye-divider-strip.jpg");
-  background-image: image-set(url("../images/backgrounds/eye-divider-strip.webp") type("image/webp"),
+  background-image: image-set(url("../images/backgrounds/eye-divider-strip.avif") type("image/avif"),
+                              url("../images/backgrounds/eye-divider-strip.webp") type("image/webp"),
                               url("../images/backgrounds/eye-divider-strip.jpg") type("image/jpeg"));
   background-position: center 50%;
   background-size: cover;
@@ -991,24 +1022,28 @@ section {
 
 .page-bio {
   --band-image: url("../images/backgrounds/pattern-bio.jpg");
-  --band-image: image-set(url("../images/backgrounds/pattern-bio.webp") type("image/webp"),
-                          url("../images/backgrounds/pattern-bio.jpg") type("image/jpeg"));
+  --band-image: image-set(url("../images/backgrounds/pattern-bio.avif") type("image/avif"),
+                            url("../images/backgrounds/pattern-bio.webp") type("image/webp"),
+                            url("../images/backgrounds/pattern-bio.jpg") type("image/jpeg"));
 }
 
 .page-portfolio {
   --band-image: url("../images/backgrounds/pattern-portfolio.jpg");
-  --band-image: image-set(url("../images/backgrounds/pattern-portfolio.webp") type("image/webp"),
-                          url("../images/backgrounds/pattern-portfolio.jpg") type("image/jpeg"));
+  --band-image: image-set(url("../images/backgrounds/pattern-portfolio.avif") type("image/avif"),
+                            url("../images/backgrounds/pattern-portfolio.webp") type("image/webp"),
+                            url("../images/backgrounds/pattern-portfolio.jpg") type("image/jpeg"));
 }
 
 .page-projects {
   --band-image: url("../images/backgrounds/pattern-projects.jpg");
-  --band-image: image-set(url("../images/backgrounds/pattern-projects.webp") type("image/webp"),
-                          url("../images/backgrounds/pattern-projects.jpg") type("image/jpeg"));
+  --band-image: image-set(url("../images/backgrounds/pattern-projects.avif") type("image/avif"),
+                            url("../images/backgrounds/pattern-projects.webp") type("image/webp"),
+                            url("../images/backgrounds/pattern-projects.jpg") type("image/jpeg"));
 }
 
 .page-contact {
   --band-image: url("../images/backgrounds/pattern-contact.jpg");
-  --band-image: image-set(url("../images/backgrounds/pattern-contact.webp") type("image/webp"),
-                          url("../images/backgrounds/pattern-contact.jpg") type("image/jpeg"));
+  --band-image: image-set(url("../images/backgrounds/pattern-contact.avif") type("image/avif"),
+                            url("../images/backgrounds/pattern-contact.webp") type("image/webp"),
+                            url("../images/backgrounds/pattern-contact.jpg") type("image/jpeg"));
 }

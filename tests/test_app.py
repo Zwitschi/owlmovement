@@ -260,6 +260,62 @@ class TestPageBands:
         assert 'eye-divider-strip.webp' in css
 
 
+class TestDesignSystem:
+    """One palette, one type scale, one card treatment, and modern image formats (T20)."""
+
+    def css(self, app):
+        return (Path(app.static_folder) / 'css' / 'style.css').read_text()
+
+    def test_no_colour_outside_the_token_block(self, app):
+        """Every colour is a token or a token's alpha, so a restyle stays one edit."""
+        import re
+
+        css = self.css(app)
+        root = re.search(r':root \{[^}]*\}', css).group(0)
+        assert re.findall(r'#[0-9a-fA-F]{3,8}\b', css.replace(root, '')) == []
+        allowed = {'20, 15, 29', '231, 162, 53', '233, 211, 176'}
+        for rgb in re.findall(r'rgba\(([^,]+,[^,]+,[^,]+),', css.replace(root, '')):
+            assert rgb in allowed, rgb
+
+    def test_type_scale_stays_short(self, app):
+        """Twelve steps, all from one scale, instead of twenty-one ad-hoc sizes."""
+        import re
+
+        sizes = {float(m) for m in re.findall(r'font-size:\s*([\d.]+)rem', self.css(app))}
+        assert sizes <= {0.72, 0.8, 0.9, 1.0, 1.1, 1.2, 1.3, 1.5, 2.0, 2.4, 3.4, 4.6}
+        assert len(sizes) <= 12
+
+    def test_every_background_ships_avif_webp_and_jpg(self, app):
+        """AVIF first, webp second, jpg last; all three exist on disk."""
+        css = self.css(app)
+        backgrounds = Path(app.static_folder) / 'images' / 'backgrounds'
+        for name in ('hero-frame-strip', 'eye-divider-strip', 'pattern-bio', 'pattern-portfolio',
+                     'pattern-projects', 'pattern-contact', 'divider-frames', 'divider-branch'):
+            for ext in ('avif', 'webp', 'jpg'):
+                assert (backgrounds / f'{name}.{ext}').exists(), (name, ext)
+            assert f'{name}.avif") type("image/avif")' in css, name
+
+    def test_avif_is_smaller_than_webp(self, app):
+        """The point of the extra format: less payload."""
+        backgrounds = Path(app.static_folder) / 'images' / 'backgrounds'
+        for name in ('pattern-bio', 'pattern-contact', 'divider-branch'):
+            avif = (backgrounds / f'{name}.avif').stat().st_size
+            webp = (backgrounds / f'{name}.webp').stat().st_size
+            assert avif < webp, name
+
+    def test_divider_sits_between_content_on_the_long_pages(self, client):
+        """Portfolio and projects split their content with a full-bleed band."""
+        portfolio = client.get('/portfolio').data.decode('utf-8')
+        projects = client.get('/projects').data.decode('utf-8')
+        assert 'page-divider page-divider--frames' in portfolio
+        assert 'page-divider page-divider--branch' in projects
+        assert 'page-divider' not in client.get('/bio').data.decode('utf-8')
+
+    def test_bleed_cannot_scroll_sideways(self, app):
+        """The divider spans 100vw, so the body has to clip the overflow."""
+        assert 'overflow-x: clip' in self.css(app)
+
+
 class TestSpotify:
     """The artist page is reachable from the footer, the contact page and the music project."""
 

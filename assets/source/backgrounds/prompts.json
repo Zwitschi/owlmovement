@@ -1,5 +1,5 @@
 {
-  "note": "Backgrounds for T15 and T16. Regenerate with the local ComfyUI script and these seeds. The T16 page bands are deliberately dimmed (mean luminance about 0.03, 99th percentile about 0.1) so chalk and paper text on top stays above 5:1 contrast behind a 0.5-0.85 ink scrim.",
+  "note": "Backgrounds for T15 and T16. Regenerate with the local ComfyUI script and these seeds. The T16 page bands are deliberately dimmed (mean luminance about 0.03, 99th percentile about 0.1) so chalk and paper text on top stays above 5:1 contrast behind a 0.5-0.85 ink scrim. T20 added AVIF next to every webp: the CSS uses image-set() with avif first, webp second and jpg last, cutting 29-45 % off the pattern payload.",
   "style_suffix": "Screen-printed poster illustration, flat limited palette, bold ink outlines, risograph grain, 1970s psychedelic rock poster influence. For the T16 page bands: deep low-key night palette, mostly near-black ink, muted plum, clay and terracotta, evenly dim overall, no bright cream or amber fields, no white paper.",
   "scenes": {
     "bg-hero-feathers": {
@@ -72,6 +72,28 @@
       "rendered": "2026-12-07",
       "page": "/projects",
       "export": "webp q72 and jpg q82"
+    },
+    "bg-divider-frames": {
+      "prompt": "A horizontal ornamental band of owl eyes inside decorative picture frames and paisley corners, repeating motif across the width, plum magenta terracotta amber and cream on ink black, screen-printed poster border, dense and evenly lit, bright accents",
+      "negative": "text, words, letters, captions, watermark, signature, logo, ui, photorealistic, photograph, 3d render, blurry, low contrast, pale, washed out, empty centre",
+      "steps": 10,
+      "cfg": 1.0,
+      "seed": 336012167,
+      "generator": "ComfyUI 0.47.0, krea2_turbo_nvfp4, 1920x1080, 10 steps, cfg 1.0",
+      "rendered": "2026-12-07",
+      "page": "/portfolio",
+      "export": "cropped to 1920x320, avif crf38, webp q78, jpg q82"
+    },
+    "bg-divider-branch": {
+      "prompt": "A horizontal band of owls perched in a row along a curling paisley branch, leaves and berries between them, plum, clay, amber and cream shapes on ink black, screen-printed poster border, dense, evenly lit",
+      "negative": "text, words, letters, captions, watermark, signature, logo, ui, photorealistic, photograph, 3d render, blurry, low contrast, pale, washed out, empty",
+      "steps": 10,
+      "cfg": 1.0,
+      "seed": 1413443166,
+      "generator": "ComfyUI 0.47.0, krea2_turbo_nvfp4, 1920x1080, 10 steps, cfg 1.0",
+      "rendered": "2026-12-07",
+      "page": "/projects",
+      "export": "cropped to 1920x320, avif crf38, webp q78, jpg q82"
     }
   }
 }

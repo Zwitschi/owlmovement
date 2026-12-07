@@ -2,6 +2,29 @@
 
 This file contains all completed tasks for the project, moved here from the [TODO.md](TODO.md) file for record-keeping and reference.
 
+## 2026-12-07 - Design system audit, AVIF backgrounds, divider bands
+
+Outcome: the stylesheet has one palette and one type scale, the backgrounds travel in the format that saves the
+most bytes, and the two longest pages split their content with a full-bleed band like the home page does.
+
+- W1 audit: no hex value survives outside `:root`, and every functional colour is a token with alpha — the two
+  strays were a tag tint still using the pre-palette `#f7b801` and a black overlay, now `--amber` and `--ink`.
+  Twenty-one ad-hoc font sizes collapsed to twelve steps (0.72, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.5, 2, 2.4, 3.4,
+  4.6 rem). `TestDesignSystem` now holds both rules.
+- W2: eight backgrounds ship AVIF, WebP and JPEG, offered through `image-set()` in that order. Encoded with
+  libsvtav1 at crf 40 for the band patterns and 38 for the dividers and strips: patterns fall from 72-77 KB of
+  WebP to 42-48 KB of AVIF, the strips from 64 and 49 KB to 56 and 39 KB. A page load fetches the `.avif`.
+  ImageMagick on this machine has no AVIF delegate, so the pipeline uses `ffmpeg`.
+- W3: `/portfolio` runs `divider-frames` (owl eyes inside printed frames, seed 336012167) under its page band;
+  `/projects` runs `divider-branch` (owls on a paisley branch, seed 1413443166) between "Featured Shows" and
+  "Other Projects". Both bleed to 100vw — the body carries `overflow-x: clip` so the bleed cannot scroll
+  sideways — and both drop to 84 px on a phone.
+
+Verified with `python3 -m pytest -q` (54 passed, six new `TestDesignSystem` cases covering the palette, the type
+scale, the three formats per background, AVIF beating WebP, the divider placement and the overflow guard),
+`python3 generate_static.py`, a 200 from every page and every image format in the exported build, and screenshots
+at 1280 px and 390 px.
+
 ## 2026-12-07 - One poster layout for every page
 
 Outcome: `/bio`, `/portfolio`, `/projects` and `/contact` no longer look like the old site wearing new colours.
