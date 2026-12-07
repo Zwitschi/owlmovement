@@ -2,6 +2,37 @@
 
 This file contains all completed tasks for the project, moved here from the [TODO.md](TODO.md) file for record-keeping and reference.
 
+## 2026-12-07 - Music page
+
+Outcome: `/music` exists as a page in its own right, reachable from the header, the home showcase, the bio and the
+portfolio, and it opens on a pattern of its own. It also produced the repository's first pull request, which closed
+the last blocked register item.
+
+- W1: branch `feat/music-page` off `main` at `7d4306f`.
+- W2: `content.json` gained a `music` block — a heading, an intro, three platforms and two releases, all built from
+  URLs the site already published (Spotify artist page, the two SoundCloud accounts, the portfolio's music items).
+- W3: `metadata.json` gained its own entry: title, description, keywords, Open Graph tags, canonical
+  `https://coreypellizzi.com/music`.
+- W4: `/music` route; `load_content()` returns the block as `MUSIC`.
+- W5: `app/templates/music.html` — page band, platform row with brand marks, release grid with `<picture>` sources.
+- W6: `.music-section`, `.platform-list`, `.release-grid` and the `.page-music` band only; `TestDesignSystem`
+  still passes, so no new colour or type size entered the stylesheet.
+- W7: `/music` in the export route table; `build/music.html` ships and appears in `sitemap.xml`.
+- W8: the home card, the bio list (same JSON entry, so it followed for free) and the portfolio collection all point
+  at `/music`; internal links stopped opening a new tab.
+- W9: `bg-music-dim` — lute, hand drums, owl and feathers, seed 1554852003, mean luminance 0.024 — shipped as
+  avif (66 KB), webp (105 KB) and jpg (275 KB) and wired through `--band-image`.
+- W10: 69 tests pass with nine new `TestMusicPage` cases; `/music` 200 on the dev server and `/music.html` from the
+  export; screenshots at 1280 px and 390 px, the header holding one line with the extra link.
+- W11: pushed to `origin/feat/music-page`.
+- W12: PR #2 is open and mergeable (17 files). Netlify's three checks ran and report neutral. The deploy preview at
+  `deploy-preview-2--owlmovement.netlify.app` serves the branch build — `/music` 200 carrying `page-music`, the band
+  and sixteen brand marks — while `coreypellizzi.com/music` still answers 404.
+
+**Register item `T9/W5` closed here too.** The question it asked — does a pull request produce a deploy preview, and
+does anything reach production — is answered by this PR: the preview exists and builds the branch, production is
+untouched.
+
 ## 2026-12-07 - One header, Spotify everywhere, brand marks from simple-icons
 
 Outcome: the header carries the same navigation and an Instagram link on every page, the Spotify artist page is
