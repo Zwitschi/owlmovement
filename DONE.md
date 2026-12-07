@@ -2,6 +2,29 @@
 
 This file contains all completed tasks for the project, moved here from the [TODO.md](TODO.md) file for record-keeping and reference.
 
+## 2026-12-07 - Navbar shows the owl mark beside the site name
+
+Outcome: the header logo is the owl artwork with "Corey Pellizzi" as real text next to it. The old
+C-and-wordmark `logo.svg` is gone.
+
+- `tools/make_favicon.py`: new `build_nav_mark()` emits `owl-mark.svg`, the tight badge traced at 192x134. Tracing
+  small is deliberate: the favicon trace is 239 KB at 512 px, which a header cannot afford, and the mark is drawn
+  at 72 px.
+- `_nav.html`: `images/owl-mark.svg` with `alt=""`, followed by `<span class="logo-text">Corey Pellizzi</span>`,
+  so the link's accessible name is the visible text and the name stays selectable, searchable and translatable.
+- `style.css`: `.logo a` becomes an inline flex row with a 0.65 rem gap; the mark is 72 px tall (64 px under
+  768 px) and the text is white 1.75 rem (1.35 rem mobile) with a soft shadow, because the navbar is a
+  blue-to-orange gradient rather than a flat colour.
+- `app/static/images/logo.svg` deleted; `TestLogo` now covers the swap.
+
+Verification, same day: `python3 -m pytest -q` reports 36 passed, and pointing the template back at `logo.svg`
+fails `TestLogo`. `python3 generate_static.py` writes the mark into `build/static/images/`, every built page
+renders it with the name, and the Flask test client serves it as `image/svg+xml` (36,588 bytes).
+`grep -rn 'logo.svg' app/ build/` returns nothing.
+
+Weight note: the plan's 30 KB target assumed a PNG. A vector was requested, and the smallest vector that kept the
+black contour is 36.6 KB; a 28 KB trace lost the outline around the face, which shows at navbar size.
+
 ## 2026-12-07 - AGENTS.md diagnostics resolved
 
 Outcome: the three Analyzer findings on `AGENTS.md` are fixed and the re-run on 2026-12-07 reported none.

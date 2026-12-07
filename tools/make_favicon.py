@@ -115,12 +115,14 @@ def fade_bottom_edge(im: Image.Image, fraction: float) -> Image.Image:
     return out
 
 
-def frame(rgba: np.ndarray) -> Image.Image:
+def frame(rgba: np.ndarray) -> tuple[Image.Image, Image.Image]:
+    """Return the square favicon canvas plus the tight badge, which the nav mark reuses."""
     im = Image.fromarray(rgba, mode='RGBA')
     bbox = im.getbbox()  # alpha-aware
     im = im.crop(bbox)
     log(f'✓ alpha bbox {bbox} -> {im.size[0]}x{im.size[1]}')
     im = fade_bottom_edge(im, FADE_BOTTOM)
+    tight = im.copy()
 
     inner = int(CANVAS * (1 - 2 * MARGIN))
     scale = inner / max(im.size)
@@ -130,7 +132,7 @@ def frame(rgba: np.ndarray) -> Image.Image:
     canvas = Image.new('RGBA', (CANVAS, CANVAS), (0, 0, 0, 0))
     canvas.paste(im, ((CANVAS - im.size[0]) // 2, (CANVAS - im.size[1]) // 2), im)
     log(f'✓ framed on {CANVAS}x{CANVAS} canvas (margin {MARGIN:.0%})')
-    return canvas
+    return canvas, tight
 
 
 # ------------------------------------------------------------ 5. vectorise
@@ -162,18 +164,58 @@ def vectorise(png: Path, svg: Path) -> None:
     )
     vtracer.convert_file(str(trace_src), str(svg), cfg)
 
-    text = svg.read_text()
-    lines = text.splitlines()
+    rewrite_head(svg, TRACE_RES, TRACE_RES, 'Owlmovement owl badge')
+    log(f'✓ svg {svg.name} ({svg.stat().st_size / 1024:.1f} KB)')
+
+
+def rewrite_head(svg: Path, width: int, height: int, label: str) -> None:
+    """Replace vtracer's bare <svg> tag with one that carries a viewBox and a title."""
+    lines = svg.read_text().splitlines()
     for i, line in enumerate(lines):
         if line.startswith('<svg'):
             lines[i] = (
-                f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {TRACE_RES} {TRACE_RES}" '
-                f'width="{TRACE_RES}" height="{TRACE_RES}" role="img" aria-label="Owlmovement owl badge">'
+                f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
+                f'width="{width}" height="{height}" role="img" aria-label="{label}">'
             )
-            lines.insert(i + 1, '  <title>Owlmovement — owl badge</title>')
+            lines.insert(i + 1, f'  <title>{label}</title>')
             break
     svg.write_text('\n'.join(lines) + '\n')
-    log(f'✓ svg {svg.name} ({svg.stat().st_size / 1024:.1f} KB)')
+
+
+NAV_RES = 192   # the navbar draws the mark about 72 px tall, so 192 px covers a 2x screen
+
+
+def build_nav_mark(tight: Image.Image, svg: Path) -> None:
+    """Vector owl without the wordmark, for the navbar. The site name is HTML text there.
+
+    Traced small on purpose: the favicon trace is 239 KB at 512 px, which is not a price a
+    navbar may pay, and at 72 px display height the extra detail never reaches the screen.
+    """
+    import vtracer
+
+    w, h = tight.size
+    scale = NAV_RES / max(w, h)
+    small = tight.resize((max(1, round(w * scale)), max(1, round(h * scale))), Image.LANCZOS)
+    src = WORK / 'nav-mark-src.png'
+    small.save(src)
+
+    cfg = vtracer.Config(
+        hierarchical='stacked',
+        mode='spline',
+        filter_speckle=5,       # 8 erased the black contour at this size
+        color_precision=4,
+        layer_difference=48,
+        corner_threshold=60,
+        length_threshold=3.0,
+        max_iterations=10,
+        splice_threshold=45,
+        path_precision=1,
+        optimize=1,
+        adaptive=False,
+    )
+    vtracer.convert_file(str(src), str(svg), cfg)
+    rewrite_head(svg, small.size[0], small.size[1], 'Owlmovement owl mark')
+    log(f'✓ svg {svg.name} ({svg.stat().st_size / 1024:.1f} KB, {small.size[0]}x{small.size[1]})')
 
 
 # --------------------------------------------------------------- 6. favicon
@@ -217,7 +259,7 @@ def main() -> int:
     log(f'✓ background {100 * bg.mean():.1f}% of crop')
 
     rgba = to_rgba(rgb, bg)
-    framed = frame(rgba)
+    framed, tight = frame(rgba)
     png = WORK / 'owlmovement-badge.png'
     framed.save(png)
     log(f'✓ png {png}')
@@ -227,6 +269,7 @@ def main() -> int:
 
     svg = IMG_DIR / 'owlmovement.svg'
     vectorise(png, svg)
+    build_nav_mark(tight, IMG_DIR / 'owl-mark.svg')
     build_favicons(framed)
     return 0
 

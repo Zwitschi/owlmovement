@@ -7,7 +7,7 @@ The suite lives in `tests/` and drives the Flask app through its test client. `p
 
 ```sh
 python3 -m pip install -r requirements.txt pytest
-python3 -m pytest                 # 35 tests
+python3 -m pytest                 # 36 tests
 python3 -m pytest -q              # one line per failure
 python3 -m pytest tests/test_app.py::TestRoutes::test_contact_route_rejects_post
 python3 -m pytest -k metadata     # anything whose name matches
@@ -27,7 +27,7 @@ which is why the import of `app` and `config` sits below that line.
 
 ## What is covered
 
-35 tests in eight classes:
+36 tests in nine classes:
 
 | Class | Tests | Asserts |
 | --- | --- | --- |
@@ -38,6 +38,7 @@ which is why the import of `app` and `config` sits below that line.
 | `TestNavigation` | 3 | every page carries the navigation and the expected links |
 | `TestHTML` | 4 | document shell: doctype, `lang`, the stylesheet, the icon links |
 | `TestIcons` | 2 | every page links `favicon.ico`, `favicon-256.png` and `apple-touch-icon.png`; the files exist and the `.ico` starts with its 4-byte header |
+| `TestLogo` | 1 | every page renders the owl mark and the visible name, and no page references the retired `logo.svg` |
 | `TestResponseHeaders` | 2 | content type and status headers on the served pages |
 
 ## The contact page has no form

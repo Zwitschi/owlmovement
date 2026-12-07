@@ -60,15 +60,26 @@ body {
 }
 
 .logo a {
-  display: block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
 }
 
 .logo img,
 .logo-img {
   display: block;
-  height: 82px;
+  height: 72px;
   width: auto;
-  max-width: min(72vw, 640px);
+}
+
+.logo-text {
+  color: #fff;
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
 }
 
 .nav-menu {
@@ -761,9 +772,11 @@ section {
 
   .logo img,
   .logo-img {
-    height: 90px;
-    margin: 0 auto;
-    max-width: min(96vw, 680px);
+    height: 64px;
+  }
+
+  .logo-text {
+    font-size: 1.35rem;
   }
 
   .hero-container {

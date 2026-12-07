@@ -11,6 +11,7 @@ export copies everything under `app/static` and the 1.09 MB original is not serv
 | Output | Purpose |
 | --- | --- |
 | `owlmovement.svg` | transparent vector badge (512 px trace of the cropped artwork) |
+| `owl-mark.svg` | navbar mark: the owl alone, traced at 192 px (36 KB) because the 239 KB favicon trace is too heavy for a header; no wordmark, the site name is HTML text beside it |
 | `favicon.ico` | 16, 32, 48, 64, 128 px frames, PNG-compressed, transparent |
 | `favicon-256.png` | 256 px hi-dpi fallback, 192-colour palette |
 | `apple-touch-icon.png` | 180 px iOS tile, flattened onto the brand navy `#002E54` (iOS composites alpha on black) |

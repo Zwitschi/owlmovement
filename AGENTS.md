@@ -15,7 +15,7 @@ Owlmovement is Corey Pellizzi's website: a small Flask app that renders Jinja te
 - Runtime: `python3` (3.15 on this machine), Flask 3.1.1, no database, no background jobs.
 - Content source of truth: `content.json` (bio, portfolio, projects, social links) and `metadata.json` (title, description, Open Graph tags per page). Templates render these, so do not hardcode copy into `app/templates/`.
 - Static export: `generate_static.py` writes `build/` (generated, gitignored).
-- Icons: `app/static/images/` holds the favicon set, rebuilt by `tools/make_favicon.py` from the owl artwork.
+- Icons: `app/static/images/` holds the favicon set and the navbar `owl-mark.svg`, rebuilt by `tools/make_favicon.py` from the owl artwork in `assets/source/`.
 - Hosting: Netlify builds and publishes the exported site at `coreypellizzi.com`, which is fronted by a Cloudflare Worker whose `ORIGIN_URL` names the Netlify host — a rename of the Netlify site silently 404s the domain. `netlify.toml`, that coupling, the verification steps and the rollback path are in [`docs/deployment.md`](docs/deployment.md).
 
 ## Documents
@@ -165,7 +165,7 @@ Order matters: run `tools/make_favicon.py` before `generate_static.py`, because 
 | `app/__init__.py` | `create_app()`, all routes, JSON loading | routes and page data wiring |
 | `app/templates/` | Jinja templates, `_base.html` carries `<head>` and asset links | add pages here, keep copy in JSON |
 | `app/static/css/style.css`, `app/static/js/main.js` | Styling and small interactions | no build step, edit directly |
-| `app/static/images/` | Site images plus the derived favicon set | `favicon.ico`, `favicon-256.png`, `apple-touch-icon.png`, `owlmovement.svg` are generated; keep source artwork out of here |
+| `app/static/images/` | Site images plus the derived favicon set | `favicon.ico`, `favicon-256.png`, `apple-touch-icon.png`, `owlmovement.svg` and `owl-mark.svg` are generated; keep source artwork out of here |
 | `assets/source/` | Source artwork the pipeline reads (`owlmovement-original.png`) | never published |
 | `content.json`, `metadata.json` | All page copy and SEO metadata | the source of truth for text |
 | `tests/` | pytest suite, fixtures in `conftest.py` | see T1 before running |

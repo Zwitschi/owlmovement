@@ -349,6 +349,23 @@ class TestIcons:
         assert (images / 'favicon.ico').read_bytes()[:4] == b'\x00\x00\x01\x00'
 
 
+class TestLogo:
+    """The navbar brand: the owl mark plus the site name as text."""
+
+    ROUTES = ['/', '/bio', '/portfolio', '/projects', '/contact']
+
+    def test_nav_shows_the_owl_mark_and_the_name(self, client, app):
+        """Every page renders the mark, the visible name, and no reference to the old logo."""
+        images = Path(app.static_folder) / 'images'
+        assert (images / 'owl-mark.svg').is_file()
+
+        for route in self.ROUTES:
+            data = client.get(route).data.decode('utf-8')
+            assert 'images/owl-mark.svg' in data, f'{route} does not render the owl mark'
+            assert 'Corey Pellizzi' in data, f'{route} lost the brand name'
+            assert 'logo.svg' not in data, f'{route} still references the retired logo.svg'
+
+
 class TestResponseHeaders:
     """Test suite for response headers and content type."""
 
