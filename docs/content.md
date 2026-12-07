@@ -6,16 +6,16 @@ This section documents all discovered content from the Corey Pellizzi website cr
 
 ### Discovered Pages
 
-1. **Home Page** - https://owlmovement.wixsite.com/coreycomedy
-2. **Music** - https://owlmovement.wixsite.com/coreycomedy/music
-3. **Projects** - https://owlmovement.wixsite.com/coreycomedy/projects
-4. **MSG CORKY (Chat)** - https://owlmovement.wixsite.com/coreycomedy/corky-chat
-5. **Merch** - https://owlmovement.wixsite.com/coreycomedy/merch
-6. **Media** - https://owlmovement.wixsite.com/coreycomedy/media
-7. **Mystery (???)** - https://owlmovement.wixsite.com/coreycomedy/mystery
-8. **Super Silly Show** - https://owlmovement.wixsite.com/coreycomedy/supersillyshow
-9. **Blog** - https://owlmovement.wixsite.com/coreycomedy/blog
-10. **Comedy Stains (Podcast)** - https://owlmovement.wixsite.com/coreycomedy/comedystains
+1. **Home Page** - <https://owlmovement.wixsite.com/coreycomedy>
+2. **Music** - <https://owlmovement.wixsite.com/coreycomedy/music>
+3. **Projects** - <https://owlmovement.wixsite.com/coreycomedy/projects>
+4. **MSG CORKY (Chat)** - <https://owlmovement.wixsite.com/coreycomedy/corky-chat>
+5. **Merch** - <https://owlmovement.wixsite.com/coreycomedy/merch>
+6. **Media** - <https://owlmovement.wixsite.com/coreycomedy/media>
+7. **Mystery (???)** - <https://owlmovement.wixsite.com/coreycomedy/mystery>
+8. **Super Silly Show** - <https://owlmovement.wixsite.com/coreycomedy/supersillyshow>
+9. **Blog** - <https://owlmovement.wixsite.com/coreycomedy/blog>
+10. **Comedy Stains (Podcast)** - <https://owlmovement.wixsite.com/coreycomedy/comedystains>
 
 ### Page-Specific Content
 
@@ -28,8 +28,8 @@ This section documents all discovered content from the Corey Pellizzi website cr
 
 #### Music Page
 
-- Link to "Music from Corky Time and Super Silly Sunday Show" SoundCloud: https://soundcloud.com/supersillyshow
-- Link to "Owl Movement" SoundCloud: https://soundcloud.com/owl_movement
+- Link to "Music from Corky Time and Super Silly Sunday Show" SoundCloud: <https://soundcloud.com/supersillyshow>
+- Link to "Owl Movement" SoundCloud: <https://soundcloud.com/owl_movement>
 
 #### Projects Page
 
@@ -46,7 +46,7 @@ This section documents all discovered content from the Corey Pellizzi website cr
 
 #### Merch Page
 
-- PRINT TO ORDER section linking to: https://corkstore.myspreadshop.com/
+- PRINT TO ORDER section linking to: <https://corkstore.myspreadshop.com/>
 - BRAND MERCH section (under construction)
 
 #### Media Page
@@ -68,11 +68,11 @@ This section documents all discovered content from the Corey Pellizzi website cr
 - Logo and branding
 - Description: "Join Corky and Beefroast as they host a variety show like no other!"
 - Social media links:
-  - Facebook: https://www.facebook.com/supersillyshow
-  - Twitter: https://www.twitter.com/supersillyshow
-  - YouTube: https://www.youtube.com/razzamatazzification
-  - Instagram: https://www.instagram.com/supersillysundayshow
-  - SoundCloud: https://soundcloud.com/supersillyshow
+  - Facebook: <https://www.facebook.com/supersillyshow>
+  - Twitter: <https://www.twitter.com/supersillyshow>
+  - YouTube: <https://www.youtube.com/razzamatazzification>
+  - Instagram: <https://www.instagram.com/supersillysundayshow>
+  - SoundCloud: <https://soundcloud.com/supersillyshow>
 
 #### Blog Page
 
@@ -87,54 +87,54 @@ This section documents all discovered content from the Corey Pellizzi website cr
 **Description:** A show where two fully grown adults discuss the business and art of humor.
 **Official Accounts:**
 
-- YouTube: https://www.youtube.com/channel/UCLwzUapNl8f2hQi6iflw_Gg
-- Anchor: https://anchor.fm/comedystains
-- Twitter: https://www.twitter.com/ComedyStains
-- Instagram: https://www.instagram.com/ComedyStains
-- Facebook: https://www.facebook.com/ComedyStains/
-- SoundCloud: https://soundcloud.com/comedystains
-- TikTok: https://www.tiktok.com/@comedystains?lang=en
-- Twitch: https://twitch.com/comedystains
+- YouTube: <https://www.youtube.com/channel/UCLwzUapNl8f2hQi6iflw_Gg>
+- Anchor: <https://anchor.fm/comedystains>
+- Twitter: <https://www.twitter.com/ComedyStains>
+- Instagram: <https://www.instagram.com/ComedyStains>
+- Facebook: <https://www.facebook.com/ComedyStains/>
+- SoundCloud: <https://soundcloud.com/comedystains>
+- TikTok: <https://www.tiktok.com/@comedystains?lang=en>
+- Twitch: <https://twitch.com/comedystains>
 
 **Hosts:**
 
-- Corky (Twitter: https://www.twitter.com/CorkyComedyNow, Instagram: https://www.instagram.com/OwlMovement)
-- Dave (Twitter: https://twitter.com/DaveXHALE, Instagram: https://www.instagram.com/Dave.Sarra, YouTube: http://www.youtube.com/DaveSarra, Twitch: https://www.twitch.tv/davesarra)
+- Corky (Twitter: <https://www.twitter.com/CorkyComedyNow>, Instagram: <https://www.instagram.com/OwlMovement>)
+- Dave (Twitter: <https://twitter.com/DaveXHALE>, Instagram: <https://www.instagram.com/Dave.Sarra>, YouTube: <http://www.youtube.com/DaveSarra>, Twitch: <https://www.twitch.tv/davesarra>)
 
 ### Images and Media URLs
 
 #### Logo and Branding
 
-1. **Corky's eye and pizza** (GIF) - https://static.wixstatic.com/media/11d46c_b97cf97a3e754c13a503e2fd6b800264~mv2.gif
-2. **Corkster biz website logo** (PNG) - https://static.wixstatic.com/media/11d46c_8508e60b07bf46e3a5a386987aa88529~mv2.png
-3. **Comedy square logo** (PNG) - https://static.wixstatic.com/media/11d46c_f2cffe20d5b848c18163074c0754629b~mv2.png
-4. **Comedy stains logo banner** (JPG) - https://static.wixstatic.com/media/11d46c_7439f513351e479c89cb129a9002d411~mv2.jpg
-5. **Super silly sunday show logo** (PNG) - https://static.wixstatic.com/media/11d46c_4edf89bfd02243b0886637a41c35169b~mv2.png
-6. **Site under construction** (PNG) - https://static.wixstatic.com/media/11d46c_2aba38e93309499b8e5fa34dc2695de5~mv2.png
+1. **Corky's eye and pizza** (GIF) - <https://static.wixstatic.com/media/11d46c_b97cf97a3e754c13a503e2fd6b800264~mv2.gif>
+2. **Corkster biz website logo** (PNG) - <https://static.wixstatic.com/media/11d46c_8508e60b07bf46e3a5a386987aa88529~mv2.png>
+3. **Comedy square logo** (PNG) - <https://static.wixstatic.com/media/11d46c_f2cffe20d5b848c18163074c0754629b~mv2.png>
+4. **Comedy stains logo banner** (JPG) - <https://static.wixstatic.com/media/11d46c_7439f513351e479c89cb129a9002d411~mv2.jpg>
+5. **Super silly sunday show logo** (PNG) - <https://static.wixstatic.com/media/11d46c_4edf89bfd02243b0886637a41c35169b~mv2.png>
+6. **Site under construction** (PNG) - <https://static.wixstatic.com/media/11d46c_2aba38e93309499b8e5fa34dc2695de5~mv2.png>
 
 #### Blog Post Images
 
-7. **Getting caught up** (JPG) - https://static.wixstatic.com/media/11d46c_894b8abbce22443187515709a2dedb9c~mv2.jpg
-8. **The Stains of Comedy** (PNG) - https://static.wixstatic.com/media/11d46c_62f309fab95b43b595aa234703f56bfe~mv2.png
-9. **New Beginnings and Old Endings** (JPG) - https://static.wixstatic.com/media/11d46c_4d823c329744484bb8b092480ed44cad~mv2.jpg
+1. **Getting caught up** (JPG) - <https://static.wixstatic.com/media/11d46c_894b8abbce22443187515709a2dedb9c~mv2.jpg>
+2. **The Stains of Comedy** (PNG) - <https://static.wixstatic.com/media/11d46c_62f309fab95b43b595aa234703f56bfe~mv2.png>
+3. **New Beginnings and Old Endings** (JPG) - <https://static.wixstatic.com/media/11d46c_4d823c329744484bb8b092480ed44cad~mv2.jpg>
 
 #### YouTube Thumbnails
 
-10. **The Ding-dong show** (JPG) - https://yt3.ggpht.com/ytc/AIdro_kTv0bX_37Lqi2_K13_b3b5hMMgsx35Hzfe__5GQjwCey0=s800-c-k-c0x00ffffff-no-rw
+ 1. **The Ding-dong show** (JPG) - <https://yt3.ggpht.com/ytc/AIdro_kTv0bX_37Lqi2_K13_b3b5hMMgsx35Hzfe__5GQjwCey0=s800-c-k-c0x00ffffff-no-rw>
 
 ### External Social Media Links
 
-- Instagram: https://instagram.com/owlmovement
-- Twitter: https://twitter.com/corkycomedynow
-- Facebook: https://facebook.com/corkycomedynow
-- YouTube (Coreyowl): https://youtube.com/coreyowl
-- YouTube (Corkytube): https://www.youtube.com/user/Razzamatazzification
-- IMDB: https://www.imdb.com/name/nm3869184/
-- Twitch: https://www.twitch.tv/officialbroadcast
-- Periscope: https://www.periscope.tv/coreyowl/
-- SoundCloud: https://soundcloud.com/owl_movement
-- StoryFire: https://storyfire.app.link/LAynRlWXg7
-- Firework TV: https://fireworktv.com/ch/owlmovement
+- Instagram: <https://instagram.com/owlmovement>
+- Twitter: <https://twitter.com/corkycomedynow>
+- Facebook: <https://facebook.com/corkycomedynow>
+- YouTube (Coreyowl): <https://youtube.com/coreyowl>
+- YouTube (Corkytube): <https://www.youtube.com/user/Razzamatazzification>
+- IMDB: <https://www.imdb.com/name/nm3869184/>
+- Twitch: <https://www.twitch.tv/officialbroadcast>
+- Periscope: <https://www.periscope.tv/coreyowl/>
+- SoundCloud: <https://soundcloud.com/owl_movement>
+- StoryFire: <https://storyfire.app.link/LAynRlWXg7>
+- Firework TV: <https://fireworktv.com/ch/owlmovement>
 
 ## Content Population
 
@@ -206,22 +206,22 @@ Links are automatically displayed in:
 
 ### Implementation Challenges & Solutions
 
-**Challenge 1: Image Hosting**
+#### Challenge 1: Image Hosting
 
 - Original website uses Wix's CDN
 - Solution: Direct linking to original CDN URLs preserves existing images and avoids redundant storage
 
-**Challenge 2: Dynamic Content**
+#### Challenge 2: Dynamic Content
 
 - Multiple categories and filtering needed
 - Solution: Implemented JavaScript-based portfolio filtering for seamless category navigation
 
-**Challenge 3: Multi-Platform Links**
+#### Challenge 3: Multi-Platform Links
 
 - Projects exist on 8+ different platforms
 - Solution: Organized links by platform type in project data structure for easy management
 
-**Challenge 4: Responsive Media**
+#### Challenge 4: Responsive Media
 
 - Videos and images needed to work on all devices
 - Solution: Used responsive CSS classes and viewport-aware image sizing
