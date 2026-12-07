@@ -1,96 +1,94 @@
-# DONE — Owlmovement logo → trimmed SVG → favicon.ico
+# TODO
 
-Source asset: `app/static/images/owlmovement.png` (1024×1024, RGB, **no alpha**, white background,
-owl artwork + "Corey Pellizzi" wordmark burned in).
-Deliverables: transparent owl badge, vector SVG, multi-resolution `favicon.ico`, wired into the app + static build.
-Reproducible pipeline: `python tools/make_favicon.py` (add `--preview` to stop after the PNG stage).
+Current focus: **T1 - runnable test suite**. Tasks are ordered by priority; one commit per task.
+Status markers and conventions: [`AGENTS.md`](AGENTS.md) § Task Management.
 
-## Skills / tooling note
+## T1 - runnable test suite
+Goal: `python3 -m pytest -q` starts from the repo root and collects all 36 tests (finding F2).
 
-Checked the installed skill set (`~/.pi/agent/skills`, `~/.agents/skills`). **No installed skill covers
-raster→vector logo tracing or favicon generation** — this was CLI work, not a Blender/art-direction job.
+- [ ] W1: change `tests/conftest.py:5` to `from app import create_app` — the suite no longer raises `ModuleNotFoundError: No module named 'run'`
+- [ ] W2: move the `sys.path.insert(0, …)` line above the app import — collection succeeds when pytest is run from the repo root
+- [ ] W3: add `pytest.ini` with `testpaths = tests` — `python3 -m pytest -q` collects without a path argument
 
-| Skill | Fit |
-|---|---|
-| `technical-svg-diagrams` | *Marginal — used for SVG hygiene only.* Its palette/grid/monospace rules target diagrams and do **not** apply to a logo. Reused from it: explicit `viewBox`, `<title>`, `role="img"`, and verifying the SVG by re-rendering it. |
-| `diagram-design` | Not applicable (architecture/flow diagrams). |
-| `de-ai-ui` | Not applicable (UI refactor). |
-| `local-ai-gen` | Not needed — artwork already exists. |
-| Blender skills (`materials`, `lighting`, `rendering`, `qa-review`, …) | Not applicable — no 3D pipeline. `qa-review` is the conceptual analogue for the QA gate, but it drives Blender viewport screenshots. |
+Done when: the suite collects and runs; the remaining failure is the contact assertion owned by T3/W3.
 
-Actual toolchain: `ImageMagick 7.1.2` (rsvg delegate, used to verify vector output),
-`Python 3.15 + Pillow + numpy`, `vtracer 1.0.0` (`pip install --user vtracer`),
-`Flask 3.1.1` (needed by `generate_static.py`, was missing).
+## T2 - line endings and git attributes
+Goal: one normalisation, then no recurring whole-file diffs (findings F4, F10).
 
----
+- [ ] W1: add `.gitattributes` with `* text=auto eol=lf` plus binary rules for `*.png *.jpg *.gif *.ico *.webp` — `git check-attr text -- README.md` prints `text: set`
+- [ ] W2: renormalise in a commit that contains nothing else (`git add --renormalize .`) — afterwards `git ls-files --eol | grep i/crlf` is empty
+- [ ] W3: add `.editorconfig` with `end_of_line = lf` and `insert_final_newline = true` — saving a file in the editor leaves `git diff` empty
+- [ ] W4: dedupe `.gitignore` and save it as LF, dropping the repeated `build/`, `dist/` and `*.egg-info/` lines 60-62 — `grep -c '^build/$' .gitignore` prints 1
 
-## Steps
+Done when: a fresh clone shows no diff after touching a file. W2 touches every text file, so run it when no other branch is open.
 
-### 1. Analyse the source image — measure crop bounds — ✅
-- Non-white mask (`min(RGB) < 245`) + row/column profiles.
-- Owl body `x 158–866`, first ink `y 36`; wordmark glyphs start `y ≈ 561`, its white halo `y ≈ 546`;
-  owl symmetric about `x ≈ 511.5`.
+## T3 - contact page contract
+Goal: page, route, tests and docs describe the same contact path (findings F3, F5, F6).
 
-### 2. Crop to the owl badge (drop the wordmark) — ✅
-- `CROP = (166, 22, 858, 510)` — ear tufts preserved, text + halo and the wide lower body excluded.
+- [C] W1: choose the contact mechanism — question: Netlify Forms, links-only, or Flask mail? Recommended: Netlify Forms if T9/W1 confirms Netlify serves the exported site, links-only as the fallback; Flask mail only with a Python host
+- [ ] W2: apply the choice in `app/__init__.py:91-103` and `app/templates/contact.html` — no code path returns `{"status": "success"}` while discarding the message
+- [ ] W3: replace `test_contact_has_form` (`tests/test_app.py:226`) with an assertion of the shipped contract — the test passes against the page as rendered
+- [ ] W4: rewrite or delete `TestFormValidation` (`tests/test_app.py:332-368`) — no test asserts the removed stub
+- [ ] W5: correct `docs/testing.md` (lines 23, 56, 125, 210-214, 220): drop the form claims, `--cov=run`, `pytest==7.4.0`, `pytest-flask`, and the win32/Python 3.10 banner — every command left in the document was run in this repo
+- [ ] W6: state in `README.md` how a visitor reaches Corey — the paragraph matches the shipped route
 
-### 3. Remove the white background → real alpha — ✅
-- BFS flood fill from the crop border only (`min(RGB) > 232`), so enclosed whites (eye highlights,
-  cream face patches) stay opaque. Background measured 14.1 % of the crop.
-- Edge alpha recovered with a 0.7 px blur on the mask, then colours un-premultiplied
-  (`(c − (1−a)·255) / a`) so no white fringe appears on dark tabs (verified against `#111` and `#0b1f2a`).
+Done when: `python3 -m pytest -q` is green and `grep -ri "contact form" README.md docs/` returns nothing the code contradicts.
 
-### 4. Frame for icon use — ✅
-- Tight alpha crop (692×484) → 2 % safe margin on a 1024² transparent canvas.
-- Bottom edge (where the crop sliced the chest) dissolved with a smoothstep alpha ramp over the last 7 %.
+## T4 - asset pipeline reproducibility
+Goal: the icon script and the static export run in either order, and the toolchain is declared (findings F7, F8).
 
-### 5. Vectorise to SVG — ✅ `app/static/images/owlmovement.svg` (239 KB)
-- `vtracer` colour trace of a **512 px copy** (`mode=spline`, `filter_speckle=4`, `color_precision=6`,
-  `layer_difference=8`, `path_precision=2`). Tracing at half resolution keeps the feather lines but halves
-  the byte count versus tracing the 1024² source (394 KB).
-- Post-processed head: `viewBox="0 0 512 512"`, `role="img"`, `aria-label`, `<title>`.
-- Rejected sizes during tuning: 96 KB (`color_precision=5`, speckle 16) flattened the tuft feathering;
-  ~350 KB variants only helped below the visible threshold.
+- [ ] W1: move the scratch directory from `build/favicon-work` to `.cache/favicon-work` and add `.cache/` to `.gitignore` — `generate_static.py` then `make_favicon.py`, and the reverse order, both succeed
+- [ ] W2: warn in `generate_static.py` when `favicon.ico`, `favicon-256.png` or `apple-touch-icon.png` is missing, naming `tools/make_favicon.py` — deleting one prints the hint and still exits 0
+- [ ] W3: add `requirements-dev.txt` with `pytest` and `vtracer>=1.0` — `python3 -m pip install -r requirements-dev.txt` in a clean venv installs the pipeline
+- [ ] W4: add the missing trailing newline to `requirements.txt` and keep it runtime-only — `git diff --check` is silent
+- [x] W5: document the build requirements (vtracer, Pillow, numpy, ImageMagick) in `tools/README.md` — "Requirements" paragraph added 2026-12-07
 
-### 6. Verify the vector against the raster — ✅
-- Re-rendered with ImageMagick (rsvg) at 16/32/64/128/256 px and compared to the trimmed PNG
-  (composited MAE at 256 px ≈ 8/255). Corners alpha 0, alpha bbox matches the raster — no missing shapes,
-  no background bleed.
+Done when: a clean rebuild reproduces the icons byte for byte (`md5sum app/static/images/favicon.ico` before and after) and `generate_static.py` imports no tracer.
 
-### 7. Build `favicon.ico` — ✅ `app/static/images/favicon.ico` (42.5 KB)
-- 5 frames: 16, 32, 48, 64, 128 px, PNG-compressed, downscaled with Lanczos **from the 1024² badge**
-  (better fidelity than rendering the trace).
-- 256 px was left out of the `.ico` on purpose — it alone costs ~110 KB; it ships as
-  `favicon-256.png` (17 KB, 192-colour palette, MAE ≈ 2.7/255) plus `apple-touch-icon.png` (180 px, 11 KB).
+## T5 - source artwork location
+Goal: the 1.09 MB original stays in the repository but out of the published static directory (finding F9).
 
-### 8. Wire it into the app — ✅
-- `app/templates/_base.html`: `rel="icon"` → `favicon.ico` (`sizes="any"`), `rel="icon"` PNG `256x256`,
-  `rel="apple-touch-icon"` `180x180`. Old `images/favicon.svg` (the "C" mark) is **kept, unreferenced**.
-- Verified through the Flask test client: all four assets return 200 with correct content types.
+- [ ] W1: `git mv app/static/images/owlmovement.png assets/source/owlmovement-original.png` — `grep -rn "owlmovement.png" app/ build/` finds nothing
+- [ ] W2: point `SRC` in `tools/make_favicon.py` at the new path — the pipeline rebuilds the committed icons unchanged
+- [ ] W3: record the deploy size change — `du -sh build/static/images` before and after, roughly 1.1 MB smaller
 
-### 9. Regenerate the static build — ✅
-- `python generate_static.py` → `build/static/images/{favicon.ico, favicon-256.png, apple-touch-icon.png,
-  owlmovement.svg}` present; `build/*.html` carry the new `<link>` tags.
-- Note: `generate_static.py` wipes `build/`, including the intermediate `build/favicon-work/`.
-  Run `tools/make_favicon.py` **before** `generate_static.py`.
+Done when: the static export carries no source artwork and the icons still regenerate from the moved file.
 
-### 10. QA gate — ✅ (1 pre-existing failure, unrelated)
-- `identify favicon.ico` → 16, 32, 48, 64, 128 px frames, all transparent at the corners (38–49 % opaque pixels).
-- Visual check at 16, 32, 64, 128 px on `#111`, `#777`, `#00FF00` and brand navy `#002E54`: owl face reads,
-  tufts survive at 32 px+, no wordmark, no white halo.
-- `pytest tests`: 35 passed, 1 failed — `test_contact_has_form` expects the word "message" in the contact page
-  (pre-existing; `conftest.py` also still imports a `run` module that does not exist, so tests only run with
-  a shim).
+## T6 - 16 px icon legibility
+Goal: the mark stays visible on a near-black tab at 16 px (finding F1).
 
----
+- [C] W1: choose the small-size treatment — question: 1-2 px cream halo behind the silhouette, opaque navy badge, or accept the current frame? Recommended: halo, because it stays invisible on light tabs and keeps the icon transparent
+- [ ] W2: implement the choice in `build_favicons()` in `tools/make_favicon.py` — the 16 px frame is distinguishable on `#000`, `#1f2430` and `#fff`
+- [ ] W3: rebuild and check — `identify app/static/images/favicon.ico` still lists 16/32/48/64/128, and corners stay transparent for the halo option
 
-## Follow-ups (not done)
+Done when: the 16 px entry reads on a dark tab strip and no larger frame changed appearance unintentionally.
 
-- Dark tab strips: the artwork's black outer outline merges with a near-black tab, so at 16 px mostly
-  the eyes read (32 px is fine). If that matters, add an opaque rounded badge behind the owl for the
-  16/32 px frames only (`tools/make_favicon.py` → `build_favicons()`, paste the frame onto a rounded
-  `#002E54`/cream square before saving). Not applied here because the brief asked for a cropped, transparent icon.
-- `tests/conftest.py` imports `from run import create_app` — the module is `app.py`; the suite cannot start
-  without a shim.
-- `test_contact_has_form` — contact template has no "message" field.
-- Working tree shows whole-file diffs on 25 files (line endings), unrelated to this change.
+## T7 - favicon regression tests
+Goal: a template edit cannot silently drop the icon links (finding F12).
+
+- [B] W1: add a `TestIcons` class asserting the three `<link>` tags on all five routes — blocked by T1, the suite cannot start; unblocks when T1/W3 is `[x]`
+- [B] W2: assert the referenced files exist on disk and `favicon.ico` begins with `\x00\x00\x01\x00` — blocked by T1; unblocks when T1/W3 is `[x]`
+
+Done when: removing a `<link>` line or an icon file turns the suite red.
+
+## T8 - icon cleanup
+Goal: no transparent iOS tile and no unreferenced icon files (findings F11, F13).
+
+- [C] W1: decide the fate of the legacy `favicon.svg` — question: keep it as a brand asset or delete it? Recommended: delete, the history keeps it
+- [ ] W2: flatten `apple-touch-icon.png` onto `#002E54` in `build_favicons()` — `identify -verbose` reports no alpha channel for that file only
+- [ ] W3: apply W1's decision — nothing under `app/static/images/` is unreferenced, with T7/W2 guarding the wiring
+
+Done when: every file in `app/static/images/` is used by a template or documented as a build deliverable, and the iOS tile has no alpha.
+
+## T9 - deployment mapping
+Goal: `/static/...` resolves on the published site (finding F14).
+
+- [C] W1: confirm where the site is served from and which directory is published — question: Netlify project settings or `netlify.toml`, repo root or `build/`? Recommended: answer this before any deploy edit, because every other step in this task depends on it
+- [ ] W2: set the build command and publish directory, or add redirects, to match the answer — `curl -I https://<site>/static/css/style.css` returns 200
+- [ ] W3: verify the icon over HTTP — `curl -I https://<site>/static/images/favicon.ico` returns 200 with `image/vnd.microsoft.icon`
+
+Done when: every asset the templates reference resolves on the published site.
+
+## Deferred and blocked
+
+Nothing yet. Items land here when a task is otherwise complete and its remainder is `[B]`, `[C]` or `[D]`.

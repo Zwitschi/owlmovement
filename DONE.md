@@ -2,6 +2,35 @@
 
 This file contains all completed tasks for the project, moved here from the [TODO.md](TODO.md) file for record-keeping and reference.
 
+## 2026-12-07 - Owlmovement favicon set
+
+Outcome: the owl artwork now supplies the site icon. The "Corey Pellizzi" wordmark is cropped away, the
+white background is gone, and every tab size is covered by files built from one script.
+
+Delivered:
+
+- `app/static/images/owlmovement.svg` (239 KB): transparent vector badge, traced at 512 px, `viewBox 0 0 512 512`
+- `app/static/images/favicon.ico` (42.5 KB): 16/32/48/64/128 px frames, PNG-compressed, transparent corners
+- `app/static/images/favicon-256.png` (17 KB) and `app/static/images/apple-touch-icon.png` (11 KB): 192-colour palettes
+- `tools/make_favicon.py`: reproducer for all four files, `--preview` stops after the transparent PNG
+- `tools/README.md`: outputs, requirements, and the order the scripts have to run in
+- `app/templates/_base.html`: `favicon.ico` (`sizes="any"`), 256 px PNG, and apple-touch-icon links
+
+Verification run:
+
+- `identify app/static/images/favicon.ico` lists five frames, all transparent at the corners
+- the Flask test client returns 200 with the correct content type for all four assets
+- `python3 generate_static.py` copies them into `build/static/images/` and every generated page links them
+- `python3 -m pytest -q` through a shim: 35 passed, 1 failed (`test_contact_has_form`, tracked as T3/W3)
+
+Notes worth keeping:
+
+- tracing a 512 px copy instead of the 1024 px source halved the SVG size with no visible loss at icon sizes
+- a 256 px frame inside the `.ico` adds about 85 KB, so it ships as a separate PNG
+- edge pixels must be un-premultiplied after the background is flooded out, otherwise a white fringe shows on dark tabs
+- the wordmark starts at y 561 with its halo at y 546, which is why the crop stops at y 510
+
+
 ## Source discovery
 
 - [x] Crawl the page `https://owlmovement.wixsite.com/coreycomedy` and all internal links to discover all sources of content (HTML elements, text, images, videos, etc.) that are used on the website.

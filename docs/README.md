@@ -13,5 +13,6 @@ The project also keeps task tracking in the repository root:
 
 - [`TODO.md`](../TODO.md) tracks planned work and follow-ups.
 - [`DONE.md`](../DONE.md) keeps a record of completed work.
+- [`AGENTS.md`](../AGENTS.md) holds the working rules for AI agents, including the task and work item conventions the trackers follow.
 
 These files are for project task management, not user-facing website documentation.
