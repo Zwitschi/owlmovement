@@ -1,25 +1,14 @@
-plugins = []
-headers = []
-redirects = []
+# Netlify build configuration for the Owlmovement static export.
+# File-based settings override whatever the dashboard holds, so this file is the source of truth.
+# Details and verification steps: docs/deployment.md
 
-[functions]
-
-[functions."*"]
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
 
 [build]
-publish = "/opt/build/repo"
-publishOrigin = "default"
+  # Dependencies first (Netlify normally installs requirements.txt on its own), then the export.
+  command = "python -m pip install -r requirements.txt && python generate_static.py"
+  publish = "build"
 
 [build.environment]
-
-[build.processing]
-
-[build.processing.css]
-
-[build.processing.html]
-
-[build.processing.images]
-
-[build.processing.js]
-
-[build.services]
+  # Kept in step with docs/deployment.md. The build image installs any official CPython version.
+  PYTHON_VERSION = "3.13"
