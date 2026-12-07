@@ -2,6 +2,33 @@
 
 This file contains all completed tasks for the project, moved here from the [TODO.md](TODO.md) file for record-keeping and reference.
 
+## 2026-12-07 - AI-design tells removed from the stylesheet
+
+Outcome: the site no longer reads as a generated template. The audit against the `de-ai-ui` banned list found
+four failures and five clean patterns; three of the four are fixed and the fourth is deferred by decision.
+
+- pills: `.filter-btn` (25 px), `.category-tag` (20 px), `.project-type` and `.project-link-btn` (999 px) are
+  rectangular now, sharing one `--radius: 2px` token with the buttons and form controls
+- radii: 15 values (5, 10, 12, 16, 20, 25, 999 px) collapsed to that single token; cards and photos are square
+- arrows: the `→` before every item of `.expertise-list` and `.bio-projects-list` is gone, replaced by a
+  hairline `border-top` between items
+- card chrome: the near-white sheen gradient on `.featured-item` and every card shadow are gone, hover changes
+  the border colour instead of lifting or scaling, and the only shadow left is the sticky navbar's
+- deferred: the two three-up card grids (home "Featured Work", `/projects` "Featured Shows") stay as cards by
+  the owner's decision, so `T13/W6` sits in the register
+
+Two defects surfaced while editing and were fixed in the same pass:
+
+- `.btn-primary:hover` set `background-color: darken(var(--accent-color), 10%)`, a Sass function that plain CSS
+  ignores, so the primary button had no hover colour at all. Replaced with `#d99c00`, 10% darker than the accent.
+- `.project-card` kept a two-line `transition` for `transform` and `box-shadow` after both were removed, and the
+  portfolio card had lost its transition with the shadow; both now animate the border colour.
+
+Verification, same day: `python3 -m pytest -q` reports 36 passed; `python3 generate_static.py` rebuilds the five
+pages; the stylesheet has balanced braces, one `border-radius` value, no `"→"`, no `darken(`, and a single
+`box-shadow`; `grep -c "2px solid var(--border-color)"` is 0. The pixel check at 1280 px and 375 px is the
+owner's: no browser is installed here, and the change is CSS-only with no markup touched.
+
 ## 2026-12-07 - Every icon rebuilt from the curated blueprint
 
 Outcome: `assets/source/owlmovement.svg` is the single source of the icon set. It moved out of

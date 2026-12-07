@@ -8,6 +8,7 @@
   --bg-light: #f9f9f9;
   --border-color: #ddd;
   --spacing-unit: 1rem;
+  --radius: 2px;
 }
 
 * {
@@ -146,14 +147,13 @@ body {
 .hero-image img {
   max-width: 100%;
   height: auto;
-  border-radius: 10px;
 }
 
 /* Buttons */
 .btn {
   display: inline-block;
   padding: 0.75rem 2rem;
-  border-radius: 5px;
+  border-radius: var(--radius);
   text-decoration: none;
   font-weight: 600;
   transition: all 0.3s ease;
@@ -168,9 +168,7 @@ body {
 }
 
 .btn-primary:hover {
-  background-color: darken(var(--accent-color), 10%);
-  transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  background-color: #d99c00;   /* 10% darker than --accent-color #f7b801 */
 }
 
 .btn-secondary {
@@ -215,18 +213,14 @@ section {
 }
 
 .project-card {
+  border: 1px solid var(--border-color);
   background: white;
-  border-radius: 10px;
   overflow: hidden;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
+  transition: border-color 0.2s ease;
 }
 
 .project-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  border-color: var(--secondary-color);
 }
 
 .project-image img {
@@ -254,7 +248,6 @@ section {
   width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  border-radius: 10px;
   background: var(--bg-light);
 }
 .project-featured-image img {
@@ -299,9 +292,9 @@ section {
 
 .filter-btn {
   padding: 0.5rem 1.5rem;
-  border: 2px solid var(--border-color);
+  border: 1px solid var(--border-color);
   background: white;
-  border-radius: 25px;
+  border-radius: var(--radius);
   cursor: pointer;
   transition: all 0.3s ease;
 }
@@ -320,15 +313,14 @@ section {
 }
 
 .portfolio-item {
+  border: 1px solid var(--border-color);
   background: white;
-  border-radius: 10px;
   overflow: hidden;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s ease;
+  transition: border-color 0.2s ease;
 }
 
 .portfolio-item:hover {
-  transform: scale(1.02);
+  border-color: var(--secondary-color);
 }
 
 .portfolio-image {
@@ -366,7 +358,7 @@ section {
   text-decoration: none;
   padding: 0.75rem 2rem;
   background: var(--primary-color);
-  border-radius: 5px;
+  border-radius: var(--radius);
   font-weight: 600;
 }
 
@@ -384,7 +376,7 @@ section {
   background: var(--accent-color);
   color: var(--text-dark);
   padding: 0.25rem 0.75rem;
-  border-radius: 20px;
+  border-radius: var(--radius);
   font-size: 0.85rem;
   margin-bottom: 0.5rem;
 }
@@ -415,10 +407,8 @@ section {
   gap: 1rem;
   height: 100%;
   padding: 1.5rem;
-  background: linear-gradient(180deg, #ffffff 0%, #f9fbff 100%);
-  border: 1px solid rgba(0, 78, 137, 0.12);
-  border-radius: 16px;
-  box-shadow: 0 14px 30px rgba(0, 78, 137, 0.1);
+  background: white;
+  border: 1px solid var(--border-color);
 }
 
 .featured-item-image {
@@ -426,7 +416,6 @@ section {
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
-  border-radius: 12px;
   background: var(--bg-light);
 }
 
@@ -461,8 +450,6 @@ section {
   padding: 1.75rem;
   background: white;
   border: 1px solid var(--border-color);
-  border-radius: 12px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
 }
 
 .project-header {
@@ -483,7 +470,7 @@ section {
   align-items: center;
   flex-shrink: 0;
   padding: 0.35rem 0.8rem;
-  border-radius: 999px;
+  border-radius: var(--radius);
   background: rgba(247, 184, 1, 0.2);
   color: var(--secondary-color);
   font-size: 0.85rem;
@@ -521,7 +508,7 @@ section {
   align-items: center;
   justify-content: center;
   padding: 0.65rem 1rem;
-  border-radius: 999px;
+  border-radius: var(--radius);
   background: var(--secondary-color);
   color: white;
   text-decoration: none;
@@ -533,7 +520,6 @@ section {
 
 .project-link-btn:hover {
   background: var(--primary-color);
-  transform: translateY(-1px);
 }
 
 /* Bio Section */
@@ -553,8 +539,6 @@ section {
 
 .bio-image img {
   width: 100%;
-  border-radius: 10px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
 }
 
 .bio-content h2 {
@@ -576,18 +560,14 @@ section {
 
 .expertise-list li,
 .bio-projects-list li {
-  padding-left: 2rem;
-  position: relative;
-  margin-bottom: 0.75rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--border-color);
+  margin: 0;
 }
 
-.expertise-list li:before,
-.bio-projects-list li:before {
-  content: "→";
-  position: absolute;
-  left: 0;
-  color: var(--primary-color);
-  font-weight: bold;
+.expertise-list li:first-child,
+.bio-projects-list li:first-child {
+  border-top: 0;
 }
 
 /* Contact Section */
@@ -624,8 +604,8 @@ section {
 .form-group input,
 .form-group textarea {
   padding: 0.75rem;
-  border: 2px solid var(--border-color);
-  border-radius: 5px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
   font-family: inherit;
   font-size: 1rem;
   transition: border-color 0.3s ease;
