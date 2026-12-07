@@ -110,6 +110,7 @@ def create_app():
     @app.route('/sitemap.xml')
     def sitemap_xml():
         """Serve sitemap.xml of all pages and images"""
+        base_url = "https://coreypellizzi.com"
         pages = ['/', '/bio', '/portfolio', '/projects', '/contact']
         images = []
         for project in FEATURED_PROJECTS + PORTFOLIO_ITEMS + PROJECTS:
@@ -120,9 +121,9 @@ def create_app():
         urlset_close = '</urlset>'
         url_entries = ''
         for page in pages:
-            url_entries += f'  <url>\n    <loc>{request.url_root[:-1]}{page}</loc>\n  </url>\n'
+            url_entries += f'  <url>\n    <loc>{base_url}{page}</loc>\n  </url>\n'
         for image in images:
-            url_entries += f'  <url>\n    <loc>{request.url_root[:-1]}{image}</loc>\n  </url>\n'
+            url_entries += f'  <url>\n    <loc>{base_url}{image}</loc>\n  </url>\n'
         sitemap = xml_header + urlset_open + url_entries + urlset_close
         return sitemap, 200, {'Content-Type': 'application/xml'}
 

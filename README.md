@@ -6,6 +6,7 @@ This is the repository for the Owlmovement website.
 
 - [Owlmovement website](#owlmovement-website)
   - [Overview](#overview)
+  - [Documentation](#documentation)
   - [Flask Application](#flask-application)
     - [Project Structure](#project-structure)
     - [Configuration](#configuration)
@@ -17,6 +18,8 @@ This is the repository for the Owlmovement website.
         - [2. **portfolio_items**](#2-portfolio_items)
         - [3. **projects**](#3-projects)
         - [4. **social_media**](#4-social_media)
+        - [5. **contact_links**](#5-contact_links)
+        - [6. **bio**](#6-bio)
       - [metadata.json Structure](#metadatajson-structure)
       - [Editing content.json and metadata.json](#editing-contentjson-and-metadatajson)
     - [Static Assets](#static-assets)
@@ -24,6 +27,10 @@ This is the repository for the Owlmovement website.
     - [Template Structure](#template-structure)
     - [Template Variables](#template-variables)
     - [Usage](#usage)
+
+## Documentation
+
+See the [documentation index](docs/README.md) for an overview of the focused guides in `docs/`.
 
 ## Flask Application
 
@@ -48,6 +55,8 @@ owlmovement/
 │       ├── js/
 │       │   └── main.js     # Main JavaScript
 │       └── images/         # Image assets
+├── docs/                  # Focused project documentation
+│   └── README.md          # Documentation index
 ├── app.py                  # Application entry point
 ├── config.py               # Configuration settings
 ├── content.json            # Dynamic content data
@@ -65,11 +74,9 @@ owlmovement/
 - `TestingConfig` - Testing mode with debug enabled
 - `ProductionConfig` - Production mode with debugging disabled
 
-Set the environment with the `FLASK_ENV` variable:
-
-```bash
-export FLASK_ENV=development  # or testing, production
-```
+`create_app()` currently loads the base `Config` class. Although development, testing, and production
+configuration classes are defined in `config.py`, the application entry point does not select among
+them based on `FLASK_ENV`.
 
 ### Routes
 
@@ -106,7 +113,7 @@ All dynamic content (projects, portfolio items, social links) is stored in **con
 
 #### content.json Structure
 
-The `content.json` file contains five main sections:
+The `content.json` file contains six main sections:
 
 ##### 1. **featured_projects**
 
@@ -163,6 +170,14 @@ Social media links displayed in footer and contact page:
   "platform_name": "https://platform-url.com/profile"
 }
 ```
+
+##### 5. **contact_links**
+
+Grouped contact and support links shown on the contact page.
+
+##### 6. **bio**
+
+Biography text, image details, and expertise items shown on the biography page.
 
 #### metadata.json Structure
 
@@ -264,6 +279,9 @@ Each page extends the base template and provides its own content:
 Templates have access to the following variables passed from Flask routes:
 
 - `title` - Page title for the HTML head tag
+- `meta` - Page-specific metadata from `metadata.json`
+- `bio` - Biography content for the bio page
+- `contact_links` - Grouped contact and support links
 - `featured_projects` - List of featured project objects
 - `portfolio_items` - List of portfolio items with filtering metadata
 - `projects` - List of detailed project information

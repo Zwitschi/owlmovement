@@ -41,10 +41,23 @@
     />
     {% endif %}
     <title>{{ title }} - Corey Pellizzi</title>
+    <!-- Owlmovement owl badge: multi-size .ico + hi-res PNG + iOS touch icon.
+         Legacy mark kept as images/favicon.svg (unreferenced). -->
     <link
       rel="icon"
-      href="{{ url_for('static', filename='images/favicon.svg') }}"
-      type="image/svg+xml"
+      href="{{ url_for('static', filename='images/favicon.ico') }}"
+      sizes="any"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="256x256"
+      href="{{ url_for('static', filename='images/favicon-256.png') }}"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="{{ url_for('static', filename='images/apple-touch-icon.png') }}"
     />
     <link
       rel="stylesheet"
