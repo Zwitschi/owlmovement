@@ -1,3 +1,9 @@
+---
+title: AGENTS.md
+description: Instructions for AI agents working in this repository.
+# applyTo: 'Use every conversation' # when provided, instructions will automatically be added to the request context when the pattern matches an attached file
+---
+
 # AGENTS.md
 
 Instructions for AI agents working in this repository. Read this file before editing code, content, or the task trackers.
@@ -117,6 +123,23 @@ A commit that leaves the trackers describing a different repository is unfinishe
 `TODO.md` has followed this convention since 2026-12-07. Older notes, commit messages and `DONE.md` entries may refer to findings `F1`-`F14`; each task's `Goal:` line names the findings it closes, so an `F` number still leads to its task.
 
 The four decisions that gate T3, T6, T8 and T9 are the first work item of each task, marked `[C]` with the question and the recommended answer.
+
+## Task workflow
+
+- Work one work item at a time: mark it `[A]` when you start, `[x]` in the same change that finishes it, with the verification command that proved it.
+- Commit often — ideally one commit per work item, and always before starting the next task. A finished task must never sit uncommitted at the end of a session.
+- Use Conventional Commits: `<type>: <summary>`, e.g. `feat: add multi-category project filter`, `docs: link docs index from README`, `fix: correct 404 handler template`. Use at least `feat`, `docs`, `fix`; `chore`, `refactor`, `test`, `build`, `ci` are fine when they fit better.
+- Use Semantic Versioning (`MAJOR.MINOR.PATCH`) for releases.
+
+## Releases and version tags
+
+- When a task is finished, check whether related tasks should also be finished first; bundle them into one release rather than tagging twice.
+- Decide the next version from the change:
+  - `patch` — bug fixes, copy/metadata corrections, internal cleanups with no behaviour change.
+  - `minor` — new pages, routes, features, or content sections added backwards-compatibly.
+  - `major` — removed routes or pages, restructured JSON contracts, or anything breaking existing URLs or data expectations.
+- Tag the release commit `vMAJOR.MINOR.PATCH` (annotated: `git tag -a v0.2.0 -m "v0.2.0"`).
+- Push as soon as a new version tag exists: `git push --follow-tags`.
 
 ## Commands
 
