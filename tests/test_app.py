@@ -260,6 +260,33 @@ class TestPageBands:
         assert 'eye-divider-strip.webp' in css
 
 
+class TestPageTitle:
+    """The brand appears once in every <title>; metadata titles stay verbatim (T23)."""
+
+    ROUTES = ('/', '/bio', '/portfolio', '/projects', '/contact', '/music')
+
+    def title(self, client, route):
+        import re
+
+        html = client.get(route).data.decode('utf-8')
+        return re.search(r'<title>([^<]*)</title>', html).group(1)
+
+    def test_brand_appears_exactly_once(self, client):
+        for route in self.ROUTES:
+            title = self.title(client, route)
+            assert title.count('Corey Pellizzi') == 1, (route, title)
+
+    def test_suffix_is_added_only_when_missing(self, client):
+        # metadata already names the brand here, so it is used verbatim
+        assert self.title(client, '/contact') == 'Contact - Get In Touch With Corey Pellizzi'
+        # this one does not, so the template appends it
+        assert self.title(client, '/portfolio').endswith(' - Corey Pellizzi')
+
+    def test_no_doubled_separator(self, client):
+        for route in self.ROUTES:
+            assert ' - Corey Pellizzi - Corey Pellizzi' not in self.title(client, route), route
+
+
 class TestMusicPage:
     """The music page, its backdrop and the three links that lead to it (T22)."""
 
