@@ -33,8 +33,9 @@ The ten work items, as they closed:
   skin at that point, which was the scoping check.
 - W7: card images ship as WebP. `tools/make_card_images.py` writes `app/static/images/cards/` from every image
   `content.json` references: stills get 400 px and 800 px variants, animations get one file with all frames
-  (2.3 MB GIF to 295 KB). Six sources totalling 5.5 MB became 500 KB of variants; the images a 1280 px home load
-  picks total about 460 KB, so the 1.5 MB target is met.
+  (2.3 MB GIF to 295 KB). Six sources totalling 5.5 MB became 500 KB of variants. A 1280 px load of `/` picks
+  342 KB of content images plus 235 KB of chrome (two background strips, the navbar mark, the icon, the stylesheet),
+  about 588 KB in all against the 1.5 MB target.
 - W8: the six legacy variables are gone — `grep -c 'var(--primary-color)\|var(--secondary-color)\|var(--accent-color)'`
   on `style.css` returns 0.
 - W9: header and footer are shared rules now. The `.page-home .navbar` and `.page-home .footer` overrides were
