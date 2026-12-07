@@ -151,7 +151,8 @@ The four decisions that gate T3, T6, T8 and T9 are the first work item of each t
 | Dev server | `python3 app.py` | Flask debug on port 5000 |
 | Static export | `python3 generate_static.py` | deletes `build/` first, then rewrites pages and copies `app/static` |
 | Rebuild icons | `python3 tools/make_favicon.py` | needs `pip install -r requirements-dev.txt` and ImageMagick; `--preview` stops after the transparent PNG |
-| Tests | `python3 -m pytest -q` | 35 tests, `testpaths` pinned by `pytest.ini` |
+| Rebuild card images | `python3 tools/make_card_images.py` | needs ImageMagick; reads `content.json` and writes `app/static/images/cards/` |
+| Tests | `python3 -m pytest -q` | 40 tests, `testpaths` pinned by `pytest.ini` |
 | Serve the export | `python3 -m http.server 8000 --directory build/` | run `generate_static.py` first |
 | Inspect the icon | `identify app/static/images/favicon.ico` | expect 16, 32, 48, 64, 128 |
 | Preview a vector | `magick -background none assets/source/owlmovement.svg -resize 256x256 /tmp/preview.png` | composite over a background before judging transparency |
@@ -167,12 +168,14 @@ Order matters: run `tools/make_favicon.py` before `generate_static.py`, because 
 | `app/templates/` | Jinja templates, `_base.html` carries `<head>` and asset links | add pages here, keep copy in JSON |
 | `app/static/css/style.css`, `app/static/js/main.js` | Styling and small interactions | no build step, edit directly |
 | `app/static/images/` | Site images plus the derived icon set | `favicon.ico`, `favicon-256.png`, `apple-touch-icon.png` and `owl-mark.svg` are generated from the blueprint; keep source artwork out of here |
+| `app/static/images/cards/` | Web-sized WebP variants of every image `content.json` references, served through the `card_webp` filter and a `<picture>` source | generated; rerun `tools/make_card_images.py` instead of editing |
 | `assets/source/` | Source artwork the pipeline reads: `owlmovement.svg` (the blueprint every icon is built from) and `owlmovement-original.png` (the raster it was traced from) | never published |
 | `assets/source/backgrounds/` | Generated page backgrounds, their prompts and seeds | never published; the copies that ship go to `app/static/images/backgrounds/` |
 | `assets/source/design/` | Layout prototype and before/after screenshots | never published |
 | `content.json`, `metadata.json` | All page copy and SEO metadata | the source of truth for text |
 | `tests/` | pytest suite, fixtures in `conftest.py` | see T1 before running |
 | `tools/make_favicon.py` | Crop, alpha, vector trace, ICO packing | regenerate rather than hand-editing icons |
+| `tools/make_card_images.py` | WebP variants of the content images, 400/800 px for stills and one file for animations | regenerate rather than hand-editing |
 | `generate_static.py` | Static site export | never edit `build/` by hand |
 | `build/` | Generated output, gitignored | throw it away and regenerate |
 | `docs/` | Human-facing guides | describes current state, not the backlog |
@@ -196,6 +199,7 @@ Run every option that applies to the change, and record each command you ran on 
 1. `python3 -m pytest -q` for route, metadata, and template behaviour; it runs green and takes well under a second.
 2. `python3 generate_static.py` for template or asset changes, then confirm the new files appear in `build/static/`.
 3. `identify app/static/images/favicon.ico` plus a visual check at 16, 32, 64, and 128 px for icon changes.
+3a. `python3 tools/make_card_images.py` after changing an image `content.json` references, then confirm the variant appears in `app/static/images/cards/` and renders on the card.
 4. A Flask test client request for anything served: `client.get('/static/images/...')` must return 200 with the right content type.
 5. For copy-only changes, confirm the text renders on the affected route and the string comes from JSON.
 

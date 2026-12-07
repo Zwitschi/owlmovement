@@ -180,6 +180,36 @@ class TestImageEmbedding:
         assert '/static/images/' in data or 'alt=' in data
 
 
+class TestCardImages:
+    """Card images ship as WebP variants, with the original as the fallback."""
+
+    def test_card_webp_filter_lists_variants(self, app):
+        """The filter returns width descriptors for a source that has variants."""
+        with app.test_request_context():
+            srcset = app.jinja_env.filters['card_webp'](
+                '/static/images/thumbnail_for_odyssey.png')
+        assert '-400w.webp 400w' in srcset
+        assert '-800w.webp 800w' in srcset
+
+    def test_card_webp_filter_keeps_animation(self, app):
+        """An animated source maps to its single WebP file, not width variants."""
+        with app.test_request_context():
+            srcset = app.jinja_env.filters['card_webp']('/static/images/corky-eye-pizza.gif')
+        assert srcset == '/static/images/cards/corky-eye-pizza.webp'
+
+    def test_card_webp_filter_returns_empty_without_variants(self, app):
+        """An image with no generated variant falls back to the original alone."""
+        with app.test_request_context():
+            assert app.jinja_env.filters['card_webp']('/static/images/favicon-256.png') == ''
+
+    def test_cards_render_a_webp_source_and_a_fallback(self, client):
+        """Each card offers a WebP source and keeps the original in the img tag."""
+        data = client.get('/').data.decode('utf-8')
+        assert 'type="image/webp"' in data
+        assert '/static/images/cards/thumbnail_for_odyssey-400w.webp' in data
+        assert 'src="/static/images/thumbnail_for_odyssey.png"' in data
+
+
 class TestPageContent:
     """Test suite for page content rendering."""
 

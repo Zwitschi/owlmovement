@@ -36,3 +36,35 @@ opaque badge, which would have changed the mark's look at every size.
 Intermediate files go to `.cache/favicon-work/`, outside `build/`. `generate_static.py` deletes `build/`
 on every run, so keeping the scratch files there made the two scripts order-dependent; they are not any more,
 and either order produces the same icons.
+
+## `make_card_images.py`
+
+Cards draw an image about 360 px wide, so the full-size originals are wasted bytes: `thumbnail_for_odyssey.png`
+is 1672 px and 2.2 MB, `corky-eye-pizza.gif` is 2.4 MB of animation. This script reads every image path in
+`content.json` and writes WebP copies into `app/static/images/cards/`.
+
+| Source | Output | Rule |
+| --- | --- | --- |
+| still images | `<stem>-400w.webp`, `<stem>-800w.webp` | half and 2x card size, quality 80, `webp:method=6`; a width at or above the source width is skipped |
+| animations | `<stem>.webp` | one file, all frames kept, resized to 280 px and quality 58 (2.3 MB → 295 KB) |
+
+The originals stay in place and stay the fallback. Templates reach the variants through the `card_webp` Jinja
+filter, which returns a `srcset` string for stills, a single URL for animations, and an empty string when no
+variant exists:
+
+```html
+{% set card_webp = project.image|card_webp %}
+<picture>
+  {% if card_webp %}
+  <source type="image/webp" srcset="{{ card_webp }}" sizes="(min-width: 960px) 30vw, 92vw" />
+  {% endif %}
+  <img src="{{ project.image }}" alt="{{ project.title }}" />
+</picture>
+```
+
+```sh
+python3 tools/make_card_images.py   # prints source size → variant size for every content image
+```
+
+The six content images go from 5.5 MB of originals to 500 KB of variants. Re-run it after adding or replacing an
+image that `content.json` references; the script is idempotent and needs ImageMagick and Pillow.

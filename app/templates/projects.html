@@ -11,11 +11,18 @@
         {% for item in featured_projects %}
         <div class="featured-item">
           {% if item.image %}
-          <img
-            src="{{ item.image }}"
-            alt="{{ item.title }}"
-            class="featured-item-image"
-          />
+          {% set card_webp = item.image|card_webp %}
+          <picture>
+            {% if card_webp %}
+            <source type="image/webp" srcset="{{ card_webp }}"
+              sizes="(min-width: 960px) 30vw, (min-width: 640px) 45vw, 92vw" />
+            {% endif %}
+            <img
+              src="{{ item.image }}"
+              alt="{{ item.title }}"
+              class="featured-item-image"
+            />
+          </picture>
           {% endif %}
           <h3>{{ item.title }}</h3>
           <p>{{ item.description }}</p>

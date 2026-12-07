@@ -14,10 +14,17 @@
       </div>
     </div>
     <div class="hero-image">
-      <img
-        src="{{ url_for('static', filename='images/comedy-square-logo.png') }}"
-        alt="Corey Pellizzi"
-      />
+      {% set hero_webp = '/static/images/comedy-square-logo.png'|card_webp %}
+      <picture>
+        {% if hero_webp %}
+        <source type="image/webp" srcset="{{ hero_webp }}"
+          sizes="(min-width: 960px) 45vw, 92vw" />
+        {% endif %}
+        <img
+          src="{{ url_for('static', filename='images/comedy-square-logo.png') }}"
+          alt="Corey Pellizzi"
+        />
+      </picture>
     </div>
   </div>
 </section>
@@ -29,7 +36,14 @@
       {% if featured_projects %} {% for project in featured_projects %}
       <div class="project-card">
         <div class="project-image">
-          <img src="{{ project.image }}" alt="{{ project.title }}" />
+          {% set card_webp = project.image|card_webp %}
+          <picture>
+            {% if card_webp %}
+            <source type="image/webp" srcset="{{ card_webp }}"
+              sizes="(min-width: 960px) 30vw, (min-width: 640px) 45vw, 92vw" />
+            {% endif %}
+            <img src="{{ project.image }}" alt="{{ project.title }}" />
+          </picture>
         </div>
         <div class="project-info">
           <h3>{{ project.title }}</h3>

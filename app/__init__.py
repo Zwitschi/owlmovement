@@ -3,7 +3,7 @@ Flask application package.
 """
 import json
 from pathlib import Path
-from flask import Flask, render_template
+from flask import Flask, current_app, render_template, url_for
 from config import Config
 
 
@@ -29,11 +29,34 @@ def load_metadata():
         return json.load(f)
 
 
+def card_webp(url):
+    """srcset for the WebP variants of a content image, or '' when none exist.
+
+    `tools/make_card_images.py` writes `images/cards/<stem>-<width>w.webp` for stills and
+    `images/cards/<stem>.webp` for animations. Templates degrade to the original file.
+    """
+    if not url or not url.startswith('/static/'):
+        return ''
+    stem = Path(url).stem
+    cards = Path(current_app.static_folder) / 'images' / 'cards'
+    variants = sorted(cards.glob(f'{stem}-*w.webp'))
+    if variants:
+        return ', '.join(
+            f"{url_for('static', filename=f'images/cards/{v.name}')} "
+            f"{v.stem.rsplit('-', 1)[-1].rstrip('w')}w"
+            for v in variants
+        )
+    if (cards / f'{stem}.webp').exists():
+        return url_for('static', filename=f'images/cards/{stem}.webp')
+    return ''
+
+
 def create_app():
     """Application factory"""
     app = Flask(__name__, template_folder='templates',
                 static_folder='static')
     app.config.from_object(Config)
+    app.template_filter('card_webp')(card_webp)
 
     # Load content data from JSON files
     (FEATURED_PROJECTS,

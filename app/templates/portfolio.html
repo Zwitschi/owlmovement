@@ -21,7 +21,14 @@
         data-category="{{ item.categories | join(' ') }}"
       >
         <div class="portfolio-image">
-          <img src="{{ item.image }}" alt="{{ item.title }}" />
+          {% set card_webp = item.image|card_webp %}
+          <picture>
+            {% if card_webp %}
+            <source type="image/webp" srcset="{{ card_webp }}"
+              sizes="(min-width: 1200px) 30vw, (min-width: 700px) 45vw, 92vw" />
+            {% endif %}
+            <img src="{{ item.image }}" alt="{{ item.title }}" />
+          </picture>
           <div class="portfolio-overlay">
             <a href="{{ item.link }}" target="_blank" class="portfolio-link"
               >View</a
