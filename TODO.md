@@ -1,9 +1,11 @@
 # TODO
 
-Current focus: **T1 - runnable test suite**. Tasks are ordered by priority; one commit per task.
+Current focus: **T9 - first Netlify deploy**. W3-W6 wait on the first build log; T1 (test suite) is next.
+Tasks are ordered by priority; one commit per task.
 Status markers and conventions: [`AGENTS.md`](AGENTS.md) § Task Management.
 
 ## T1 - runnable test suite
+
 Goal: `python3 -m pytest -q` starts from the repo root and collects all 36 tests (finding F2).
 
 - [ ] W1: change `tests/conftest.py:5` to `from app import create_app` — the suite no longer raises `ModuleNotFoundError: No module named 'run'`
@@ -13,6 +15,7 @@ Goal: `python3 -m pytest -q` starts from the repo root and collects all 36 tests
 Done when: the suite collects and runs; the remaining failure is the contact assertion owned by T3/W3.
 
 ## T2 - line endings and git attributes
+
 Goal: one normalisation, then no recurring whole-file diffs (findings F4, F10).
 
 - [ ] W1: add `.gitattributes` with `* text=auto eol=lf` plus binary rules for `*.png *.jpg *.gif *.ico *.webp` — `git check-attr text -- README.md` prints `text: set`
@@ -23,6 +26,7 @@ Goal: one normalisation, then no recurring whole-file diffs (findings F4, F10).
 Done when: a fresh clone shows no diff after touching a file. W2 touches every text file, so run it when no other branch is open.
 
 ## T3 - contact page contract
+
 Goal: page, route, tests and docs describe the same contact path (findings F3, F5, F6).
 
 - [C] W1: choose the contact mechanism — question: Netlify Forms, links-only, or Flask mail? Recommended: Netlify Forms if T9/W1 confirms Netlify serves the exported site, links-only as the fallback; Flask mail only with a Python host
@@ -35,6 +39,7 @@ Goal: page, route, tests and docs describe the same contact path (findings F3, F
 Done when: `python3 -m pytest -q` is green and `grep -ri "contact form" README.md docs/` returns nothing the code contradicts.
 
 ## T4 - asset pipeline reproducibility
+
 Goal: the icon script and the static export run in either order, and the toolchain is declared (findings F7, F8).
 
 - [ ] W1: move the scratch directory from `build/favicon-work` to `.cache/favicon-work` and add `.cache/` to `.gitignore` — `generate_static.py` then `make_favicon.py`, and the reverse order, both succeed
@@ -46,6 +51,7 @@ Goal: the icon script and the static export run in either order, and the toolcha
 Done when: a clean rebuild reproduces the icons byte for byte (`md5sum app/static/images/favicon.ico` before and after) and `generate_static.py` imports no tracer.
 
 ## T5 - source artwork location
+
 Goal: the 1.09 MB original stays in the repository but out of the published static directory (finding F9).
 
 - [ ] W1: `git mv app/static/images/owlmovement.png assets/source/owlmovement-original.png` — `grep -rn "owlmovement.png" app/ build/` finds nothing
@@ -55,6 +61,7 @@ Goal: the 1.09 MB original stays in the repository but out of the published stat
 Done when: the static export carries no source artwork and the icons still regenerate from the moved file.
 
 ## T6 - 16 px icon legibility
+
 Goal: the mark stays visible on a near-black tab at 16 px (finding F1).
 
 - [C] W1: choose the small-size treatment — question: 1-2 px cream halo behind the silhouette, opaque navy badge, or accept the current frame? Recommended: halo, because it stays invisible on light tabs and keeps the icon transparent
@@ -64,6 +71,7 @@ Goal: the mark stays visible on a near-black tab at 16 px (finding F1).
 Done when: the 16 px entry reads on a dark tab strip and no larger frame changed appearance unintentionally.
 
 ## T7 - favicon regression tests
+
 Goal: a template edit cannot silently drop the icon links (finding F12).
 
 - [B] W1: add a `TestIcons` class asserting the three `<link>` tags on all five routes — blocked by T1, the suite cannot start; unblocks when T1/W3 is `[x]`
@@ -72,6 +80,7 @@ Goal: a template edit cannot silently drop the icon links (finding F12).
 Done when: removing a `<link>` line or an icon file turns the suite red.
 
 ## T8 - icon cleanup
+
 Goal: no transparent iOS tile and no unreferenced icon files (findings F11, F13).
 
 - [C] W1: decide the fate of the legacy `favicon.svg` — question: keep it as a brand asset or delete it? Recommended: delete, the history keeps it
@@ -80,15 +89,23 @@ Goal: no transparent iOS tile and no unreferenced icon files (findings F11, F13)
 
 Done when: every file in `app/static/images/` is used by a template or documented as a build deliverable, and the iOS tile has no alpha.
 
-## T9 - deployment mapping
-Goal: `/static/...` resolves on the published site (finding F14).
+## T9 - Netlify build and deploy
 
-- [C] W1: confirm where the site is served from and which directory is published — question: Netlify project settings or `netlify.toml`, repo root or `build/`? Recommended: answer this before any deploy edit, because every other step in this task depends on it
-- [ ] W2: set the build command and publish directory, or add redirects, to match the answer — `curl -I https://<site>/static/css/style.css` returns 200
-- [ ] W3: verify the icon over HTTP — `curl -I https://<site>/static/images/favicon.ico` returns 200 with `image/vnd.microsoft.icon`
+Goal: pushes to `main` build through Netlify's build pipeline and publish `build/`, pull requests get deploy previews, and the live site serves every asset the templates reference (finding F14).
 
-Done when: every asset the templates reference resolves on the published site.
+- [x] W1: confirm how the Netlify project is wired — answered 2026-12-07: the repo is being imported on the Sinn Consulting team, production branch `main`, and the dashboard still held no build command
+- [x] W2: replace `netlify.toml` with the build command, `publish = "build"`, `[build.environment] PYTHON_VERSION = "3.13"` and the `$schema` key — file written 2026-12-07; file-based settings override the dashboard, so the import screen values are only initial defaults
+- [ ] W3: confirm the build log shows `pip install -r requirements.txt` and Flask 3.1.1 before the export runs — the export writes five pages and does not raise `ModuleNotFoundError`
+- [ ] W4: confirm the interpreter the build image resolves from `PYTHON_VERSION` — the build log prints `3.13.x`; bump to `3.15` for local parity only after a build proves the image provides it
+- [ ] W5: confirm a pull request produces a deploy preview and nothing reaches production — the PR gets a preview URL and the production deploy list is unchanged
+- [ ] W6: verify the published site serves the assets — `curl -sI https://<site>/static/css/style.css` returns 200, `/static/images/favicon.ico` returns 200 `image/vnd.microsoft.icon`, and the home page contains exactly one `rel="icon"` link
+- [x] W7: document the Netlify build pipeline, the settings, verification and rollback in `docs/deployment.md` — the document was revised to the Netlify design on 2026-12-07, replacing the GitHub Actions design before it was ever implemented
+- [D] W8: cache `/static/images/*` for a year with a `[[headers]]` rule — deferred: the paths are unhashed, so a rename would serve a stale icon; revisit when the asset naming question is settled
+
+Done when: a `main` push builds and publishes without manual steps, a PR produces a preview and no production deploy, and every referenced asset resolves on the live site.
 
 ## Deferred and blocked
 
-Nothing yet. Items land here when a task is otherwise complete and its remainder is `[B]`, `[C]` or `[D]`.
+- [D] T10/W1-W8: GitHub Actions publish pipeline — retired 2026-12-07, publishing goes through Netlify's build tools instead (T9); nothing was implemented, and the research that made Actions attractive is kept in `docs/deployment.md` § Alternatives considered
+
+Items land here when a task is otherwise complete and its remainder is `[B]`, `[C]` or `[D]`.

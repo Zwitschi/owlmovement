@@ -2,6 +2,25 @@
 
 This file contains all completed tasks for the project, moved here from the [TODO.md](TODO.md) file for record-keeping and reference.
 
+## 2026-12-07 - Publish approach changed to Netlify builds
+
+Outcome: the deployment design no longer runs a GitHub Actions workflow. `docs/deployment.md` was rewritten
+for Netlify's own build pipeline, `T9` was rewritten around the `netlify.toml` build settings, and `T10`
+(GitHub Actions publish pipeline) was retired before any of it was implemented.
+
+- decision: Netlify clones the repository, runs `python generate_static.py`, and publishes `build/`; no deploy
+  token, no CI secret, and deploy previews come with the git integration
+- research kept: the Actions option and its checked versions (`netlify-cli` 27.23.0, `nwtgck/actions-netlify`
+  v4.0.0, `netlify/actions/cli` without releases, `South-Paw/action-netlify-deploy` archived) live in
+  `docs/deployment.md` under "Alternatives considered"
+- bookkeeping: `T10/W1-W8` retired into the deferred register of `TODO.md`; `docs/README.md` and `AGENTS.md`
+  point at the revised document; `.env.example` no longer describes a CI secret
+
+Verification: the `netlify.toml` keys used (`build.command`, `build.publish`, `build.environment`) and the
+Python selection rules (`PYTHON_VERSION`, `runtime.txt` needs `x.y` with no trailing newline) were read from
+Netlify's file-based configuration and dependency-management documentation on 2026-12-07.
+
+
 ## 2026-12-07 - Owlmovement favicon set
 
 Outcome: the owl artwork now supplies the site icon. The "Corey Pellizzi" wordmark is cropped away, the

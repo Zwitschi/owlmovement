@@ -10,7 +10,7 @@ Owlmovement is Corey Pellizzi's website: a small Flask app that renders Jinja te
 - Content source of truth: `content.json` (bio, portfolio, projects, social links) and `metadata.json` (title, description, Open Graph tags per page). Templates render these, so do not hardcode copy into `app/templates/`.
 - Static export: `generate_static.py` writes `build/` (generated, gitignored).
 - Icons: `app/static/images/` holds the favicon set, rebuilt by `tools/make_favicon.py` from the owl artwork.
-- Hosting: `netlify.toml` exists but is unverified; its publish path points at the repo root rather than `build/`, so `/static/...` may not resolve in production. Confirm before changing deploy behaviour (task T9).
+- Hosting: `netlify.toml` exists but is unverified; its publish path points at the repo root rather than `build/`, so `/static/...` may not resolve in production. Confirm before changing deploy behaviour (task T9). Netlify builds and publishes the exported site; the target `netlify.toml`, the verification steps and the rollback path are in [`docs/deployment.md`](docs/deployment.md) (task T9).
 
 ## Documents
 
