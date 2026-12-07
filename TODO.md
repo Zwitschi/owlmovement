@@ -37,7 +37,7 @@ entries in `portfolio_items` — so the page adds no claim the site does not alr
 - [x] W9: generate the page pattern and wire it — a dimmed band image as avif, webp and jpg, set through `--band-image` on `.page-music` — `bg-music-dim` (lute, hand drums, owl and feathers, seed 1554852003), mean luminance 0.024 so the copy measures well past 4.5:1; avif 66 KB, webp 105 KB, jpg 275 KB
 - [x] W10: verify — `python3 -m pytest -q` green with a test per new surface, `python3 generate_static.py`, 200 from `/music` on the dev server and from the export, screenshots at 1280 px and 390 px — 69 tests pass with nine new `TestMusicPage` cases; `/music` answers 200 on the dev server and `/music.html` from the export; captured at both widths, header holds one line at 390 px with the extra link
 - [x] W11: commit and push the branch — `git push -u origin feat/music-page` — pushed; the branch is one commit ahead of `main`
-- [ ] W12: open the pull request — the compare URL gets pasted for the owner; once its deploy preview is confirmed, the register item `T9/W5` closes with it
+- [C] W12: open the pull request — the compare URL is https://github.com/Zwitschi/owlmovement/pull/new/feat/music-page, which needs a GitHub login; question for the owner: open it, or should I have pushed with a token? Once it exists, the deploy preview URL confirms `T9/W5` and both close together
 
 ## Deferred and blocked
 
