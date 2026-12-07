@@ -32,12 +32,12 @@ Layout proposal, prototyped and screenshotted at 1280 px (`assets/source/design/
 
 - [ ] W1: add the palette tokens to `:root` and delete the blue/orange pair — `grep -c "004e89\|ff6b35" app/static/css/style.css` returns 0 and every colour in the file comes from a token
 - [ ] W2: move the three generated backgrounds into `app/static/images/backgrounds/` as webp with a jpg fallback — `hero-frame-strip` 64 KB, `eye-divider-strip` 49 KB, `owls-poster` 195 KB as webp
-- [ ] W3: rebuild the header and hero on the ink ground with the frame strips — a 1280 px screenshot shows no gradient, the headline at 4.6 rem and both strips visible
-- [ ] W4: restyle the three content bands (paper, poster, plum) and the footer per the proposal — a 1280 px screenshot matches `assets/source/design/proposed-home.jpg` in structure
+- [ ] W3: rebuild the header and hero on the ink ground with the frame strips, portrait kept beside the copy — a 1280 px screenshot shows no gradient, the headline at 4.6 rem, both strips and the photo
+- [ ] W4: restyle the three content bands (paper, poster, plum) and the footer per the proposal, featured cards keeping their images — a 1280 px screenshot matches `assets/source/design/proposed-home.jpg` in structure
 - [ ] W5: rework the remaining pages onto the same tokens — `/bio`, `/portfolio`, `/projects`, `/contact` keep their layout but lose the old gradient and blue accents
 - [ ] W6: verify — `python3 -m pytest -q` green, `python3 generate_static.py` clean, screenshots at 1280 px and 390 px for all five pages, and the heaviest page stays under ~1.5 MB
 
-Open questions: whether the hero keeps the portrait photo (the prototype uses the talk photo, which is the current hero image) and whether the three-up featured cards keep their images now that `T13/W6` is deferred.
+Decided by the owner 2026-12-07: the hero keeps the portrait photo beside the copy, and the three featured cards keep their images. Both are what `assets/source/design/prototype.html` already shows, so the prototype is the target.
 
 Done when: the site reads as poster-print owl, every colour is a token from the artwork, and the page weight does not exceed today's by more than the two band images.
 
