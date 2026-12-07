@@ -2,6 +2,27 @@
 
 This file contains all completed tasks for the project, moved here from the [TODO.md](TODO.md) file for record-keeping and reference.
 
+## 2026-12-07 - The test suite gates pull requests
+
+Outcome: a pull request that breaks a test or the static export now fails a check instead of relying on someone
+running the suite by hand. GitHub previously saw only Netlify's three inspectors, which confirm a preview built and
+list what changed but execute none of the code.
+
+- W1: `.github/workflows/tests.yml` runs `python -m pytest -q`, then `python generate_static.py`, then asserts every
+  page reached `build/`. Triggers: pull requests, pushes to `main`, manual dispatch. Python 3.13, the version
+  `netlify.toml` pins for the build image; pip cache keyed on both requirements files; `permissions: contents: read`
+  and no secrets, so fork pull requests run it too; one run per ref with superseded runs cancelled.
+- W2: `requirements-dev.txt` gained `Pillow>=11`. The luminance assertions in the tests import it, and neither
+  requirements file declared it — it had worked only because the system interpreter carries it. `tools/make_card_images.py`
+  had the same undeclared dependency.
+- W3: proven in a throwaway venv installing only the two requirements files — Flask 3.1.1, pytest 9.2.0, Pillow
+  13.0.0, vtracer 1.0.0 — where the suite reported 74 passed and the export wrote all six pages.
+- W4: PR #5 merged as `60343df`. The check "pytest and export" reported **success** on the pull request, and the
+  `push` run on `main` that followed also reported success, so both triggers are live.
+
+`docs/deployment.md` gained a "Checks on a pull request" section separating what Netlify's inspectors do from what
+the workflow does, and noting that a new page must be added to the page list the final step checks.
+
 ## 2026-12-07 - The domain no longer names the Netlify site
 
 Outcome: `coreypellizzi.com` reaches Netlify through a hostname this zone owns, `origin.coreypellizzi.com`. The
