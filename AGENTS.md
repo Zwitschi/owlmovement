@@ -141,7 +141,8 @@ The four decisions that gate T3, T6, T8 and T9 are the first work item of each t
   - `minor` — new pages, routes, features, or content sections added backwards-compatibly.
   - `major` — removed routes or pages, restructured JSON contracts, or anything breaking existing URLs or data expectations.
 - Tag the release commit `vMAJOR.MINOR.PATCH` (annotated: `git tag -a v0.2.0 -m "v0.2.0"`).
-- Push as soon as a new version tag exists: `git push --follow-tags`.
+- Ask user for confirmation before pushing the release.
+- Push the release: `git push --follow-tags`.
 
 ## Commands
 
