@@ -15,7 +15,7 @@ Owlmovement is Corey Pellizzi's website: a small Flask app that renders Jinja te
 - Runtime: `python3` (3.15 on this machine), Flask 3.1.1, no database, no background jobs.
 - Content source of truth: `content.json` (bio, portfolio, projects, social links) and `metadata.json` (title, description, Open Graph tags per page). Templates render these, so do not hardcode copy into `app/templates/`.
 - Static export: `generate_static.py` writes `build/` (generated, gitignored).
-- Icons: `app/static/images/` holds the favicon set and the navbar `owl-mark.svg`, rebuilt by `tools/make_favicon.py` from the owl artwork in `assets/source/`.
+- Icons: every icon is derived by `tools/make_favicon.py` from the blueprint `assets/source/owlmovement.svg`; edit that file, not the outputs.
 - Hosting: Netlify builds and publishes the exported site at `coreypellizzi.com`, which is fronted by a Cloudflare Worker whose `ORIGIN_URL` names the Netlify host — a rename of the Netlify site silently 404s the domain. `netlify.toml`, that coupling, the verification steps and the rollback path are in [`docs/deployment.md`](docs/deployment.md).
 
 ## Documents
@@ -153,7 +153,7 @@ The four decisions that gate T3, T6, T8 and T9 are the first work item of each t
 | Tests | `python3 -m pytest -q` | 35 tests, `testpaths` pinned by `pytest.ini` |
 | Serve the export | `python3 -m http.server 8000 --directory build/` | run `generate_static.py` first |
 | Inspect the icon | `identify app/static/images/favicon.ico` | expect 16, 32, 48, 64, 128 |
-| Preview a vector | `magick -background none app/static/images/owlmovement.svg -resize 256x256 /tmp/preview.png` | composite over a background before judging transparency |
+| Preview a vector | `magick -background none assets/source/owlmovement.svg -resize 256x256 /tmp/preview.png` | composite over a background before judging transparency |
 
 Order matters: run `tools/make_favicon.py` before `generate_static.py`, because the static generator wipes `build/` and the icon pipeline keeps its scratch output there (T4).
 
@@ -165,8 +165,8 @@ Order matters: run `tools/make_favicon.py` before `generate_static.py`, because 
 | `app/__init__.py` | `create_app()`, all routes, JSON loading | routes and page data wiring |
 | `app/templates/` | Jinja templates, `_base.html` carries `<head>` and asset links | add pages here, keep copy in JSON |
 | `app/static/css/style.css`, `app/static/js/main.js` | Styling and small interactions | no build step, edit directly |
-| `app/static/images/` | Site images plus the derived favicon set | `favicon.ico`, `favicon-256.png`, `apple-touch-icon.png`, `owlmovement.svg` and `owl-mark.svg` are generated; keep source artwork out of here |
-| `assets/source/` | Source artwork the pipeline reads (`owlmovement-original.png`) | never published |
+| `app/static/images/` | Site images plus the derived icon set | `favicon.ico`, `favicon-256.png`, `apple-touch-icon.png` and `owl-mark.svg` are generated from the blueprint; keep source artwork out of here |
+| `assets/source/` | Source artwork the pipeline reads: `owlmovement.svg` (the blueprint every icon is built from) and `owlmovement-original.png` (the raster it was traced from) | never published |
 | `content.json`, `metadata.json` | All page copy and SEO metadata | the source of truth for text |
 | `tests/` | pytest suite, fixtures in `conftest.py` | see T1 before running |
 | `tools/make_favicon.py` | Crop, alpha, vector trace, ICO packing | regenerate rather than hand-editing icons |

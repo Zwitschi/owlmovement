@@ -2,6 +2,32 @@
 
 This file contains all completed tasks for the project, moved here from the [TODO.md](TODO.md) file for record-keeping and reference.
 
+## 2026-12-07 - Every icon rebuilt from the curated blueprint
+
+Outcome: `assets/source/owlmovement.svg` is the single source of the icon set. It moved out of
+`app/static/images/`, where it sat unreferenced at 265 KB, and `tools/make_favicon.py` was rewritten around it.
+Every other version was replaced by output derived from that file.
+
+- blueprint: hand-cleaned Inkscape trace, 843 filled paths, 512x512 viewBox, transparent corners, no wordmark
+- `owl-mark.svg`: cropped to the artwork's bounding box and re-traced at 224 px, 66.5 KB. Copying the 843 paths
+  straight into the navbar file would cost about 240 KB for a mark drawn at 72 px; 224 px keeps the black
+  contour that a 192 px trace flattened
+- `favicon.ico`: 16, 32, 48, 64, 128 px, each rendered from the blueprint at its own size rather than
+  downscaled from one image, 40.1 KB (was 43.5)
+- `favicon-256.png`: 15.3 KB (was 17.6); `apple-touch-icon.png`: 10.3 KB, opaque navy
+- `--rebuild-blueprint` keeps the old raster-to-trace path reachable and warns that it destroys hand edits; the
+  default run never touches the blueprint
+
+A defect found while wiring the touch icon: pasting the transparent render onto the navy canvas without an
+alpha mask copied the transparent pixels' RGB, so the tile came out with black corners. The paste now uses the
+image as its own mask and the corners read `(0, 45, 83)`.
+
+Verification, same day: `python3 -m pytest -q` reports 36 passed; `python3 generate_static.py` publishes
+`favicon.ico`, `favicon-256.png`, `apple-touch-icon.png` and `owl-mark.svg` and no longer carries
+`owlmovement.svg`; every frame of the `.ico` has corner alpha 0; the touch icon reports alpha extrema
+`(255, 255)`; rendering the mark at 288 px keeps the outline, and the 32/64/128 px frames are visibly sharper
+than the previous raster downscales.
+
 ## 2026-12-07 - Navbar shows the owl mark beside the site name
 
 Outcome: the header logo is the owl artwork with "Corey Pellizzi" as real text next to it. The old

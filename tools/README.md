@@ -4,26 +4,26 @@ Build-time helpers. Nothing here runs as part of the site.
 
 ## `make_favicon.py`
 
-Turns the owl artwork into the icon set in `app/static/images/`. The source image lives outside the published
-tree, at `assets/source/owlmovement-original.png` (1024x1024, white background, wordmark included), because the
-export copies everything under `app/static` and the 1.09 MB original is not served to visitors.
+Builds every icon from one blueprint: `assets/source/owlmovement.svg`, a hand-cleaned trace of the owl badge
+(512x512 viewBox, transparent, no wordmark). Edit that file and re-run the script; do not hand-edit the outputs.
+The raster it was first traced from, `assets/source/owlmovement-original.png`, stays for provenance and for
+`--rebuild-blueprint`, which re-traces it and overwrites the blueprint.
 
 | Output | Purpose |
 | --- | --- |
-| `owlmovement.svg` | transparent vector badge (512 px trace of the cropped artwork) |
-| `owl-mark.svg` | navbar mark: the owl alone, traced at 192 px (36 KB) because the 239 KB favicon trace is too heavy for a header; no wordmark, the site name is HTML text beside it |
-| `favicon.ico` | 16, 32, 48, 64, 128 px frames, PNG-compressed, transparent |
-| `favicon-256.png` | 256 px hi-dpi fallback, 192-colour palette |
+| `owl-mark.svg` | navbar mark: the blueprint cropped to the artwork and re-traced at 224 px (66 KB), because 843 paths at full detail cost ~240 KB and the header draws it at 72 px |
+| `favicon.ico` | 16, 32, 48, 64, 128 px frames, each rendered from the blueprint at its own size |
+| `favicon-256.png` | 256 px hi-dpi fallback, 192-colour palette, transparent |
 | `apple-touch-icon.png` | 180 px iOS tile, flattened onto the brand navy `#002E54` (iOS composites alpha on black) |
 
 ```sh
-python3 tools/make_favicon.py            # full pipeline
-python3 tools/make_favicon.py --preview  # stop after the transparent PNG
+python3 tools/make_favicon.py                       # rebuild every derived file
+python3 tools/make_favicon.py --rebuild-blueprint   # re-trace the raster artwork into the
+                                                    # blueprint; destroys hand edits
 ```
 
-Pipeline: crop to the badge (the wordmark is dropped), flood-fill the white background away from the
-crop border only, recover edge alpha and un-premultiply the colours, frame on a square canvas, trace with
-`vtracer`, then downscale `favicon.ico` and the PNGs from the 1024 px badge.
+Pipeline: read the blueprint, render it with ImageMagick's SVG renderer at each icon size, pack the `.ico`,
+quantise the two PNGs, and re-trace a small cropped copy for the navbar mark.
 
 Requirements: `vtracer`, Pillow and numpy, all declared in `requirements-dev.txt`
 (`python3 -m pip install -r requirements-dev.txt`), plus ImageMagick for the verification renders.
