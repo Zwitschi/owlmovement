@@ -2,6 +2,19 @@
 
 This file contains all completed tasks for the project, moved here from the [TODO.md](TODO.md) file for record-keeping and reference.
 
+## 2026-12-07 - Source artwork moved out of the published tree
+
+Outcome: the 1.09 MB owl original is no longer copied into every deploy, and the icon pipeline still builds the
+same assets from its new home.
+
+- `app/static/images/owlmovement.png` → `assets/source/owlmovement-original.png`
+- `tools/make_favicon.py`: `SRC` points at the new path
+- `tools/README.md` and the `AGENTS.md` repository map describe `assets/source/` as unpublished input
+
+Verification, same day: `grep -rn 'owlmovement.png' app/ build/` returns nothing; `md5sum -c` confirms the four
+generated files are byte-identical after the move; `du -sh build/static/images` fell from 8.8 MB to 7.8 MB, a
+1.1 MB saving on every deploy.
+
 ## 2026-12-07 - The asset pipeline is reproducible
 
 Outcome: `tools/make_favicon.py` and `generate_static.py` can run in either order, the toolchain is declared, and

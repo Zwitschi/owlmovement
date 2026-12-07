@@ -165,7 +165,8 @@ Order matters: run `tools/make_favicon.py` before `generate_static.py`, because 
 | `app/__init__.py` | `create_app()`, all routes, JSON loading | routes and page data wiring |
 | `app/templates/` | Jinja templates, `_base.html` carries `<head>` and asset links | add pages here, keep copy in JSON |
 | `app/static/css/style.css`, `app/static/js/main.js` | Styling and small interactions | no build step, edit directly |
-| `app/static/images/` | Site images plus the derived favicon set | `favicon.ico`, `favicon-256.png`, `apple-touch-icon.png`, `owlmovement.svg` are generated |
+| `app/static/images/` | Site images plus the derived favicon set | `favicon.ico`, `favicon-256.png`, `apple-touch-icon.png`, `owlmovement.svg` are generated; keep source artwork out of here |
+| `assets/source/` | Source artwork the pipeline reads (`owlmovement-original.png`) | never published |
 | `content.json`, `metadata.json` | All page copy and SEO metadata | the source of truth for text |
 | `tests/` | pytest suite, fixtures in `conftest.py` | see T1 before running |
 | `tools/make_favicon.py` | Crop, alpha, vector trace, ICO packing | regenerate rather than hand-editing icons |
@@ -208,7 +209,6 @@ If a check cannot run, leave the item `[A]` or `[C]`, write the failing command 
 | Icon previews look wrong on a dark background | a correct transparent SVG appears as a dark block when composited over `#111` | check alpha numerically (`getpixel` at a corner returns `(0,0,0,0)`) before concluding the trace lost its transparency |
 | 256 px inside the `.ico` | icon file jumps from 42 KB to ~128 KB | 256 px ships as `favicon-256.png`, not in the `.ico` |
 | `git status` lists every file as modified after a renormalisation | the index keeps the old CRLF size in its stat cache | `git add -u` refreshes it; `git diff` was already empty |
-| 1.09 MB `owlmovement.png` sits in `app/static/images/` | publishes with every deploy although no template uses it | source art belongs outside `app/static` (T5) |
 
 ## What not to do
 

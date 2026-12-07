@@ -25,7 +25,7 @@ import numpy as np
 from PIL import Image, ImageFilter
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / 'app' / 'static' / 'images' / 'owlmovement.png'
+SRC = ROOT / 'assets' / 'source' / 'owlmovement-original.png'
 IMG_DIR = ROOT / 'app' / 'static' / 'images'
 WORK = ROOT / '.cache' / 'favicon-work'   # outside build/, which the export deletes
 

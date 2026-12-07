@@ -4,7 +4,9 @@ Build-time helpers. Nothing here runs as part of the site.
 
 ## `make_favicon.py`
 
-Turns the owl artwork into the icon set in `app/static/images/`:
+Turns the owl artwork into the icon set in `app/static/images/`. The source image lives outside the published
+tree, at `assets/source/owlmovement-original.png` (1024x1024, white background, wordmark included), because the
+export copies everything under `app/static` and the 1.09 MB original is not served to visitors.
 
 | Output | Purpose |
 | --- | --- |

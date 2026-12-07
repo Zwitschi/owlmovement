@@ -1,18 +1,8 @@
 # TODO
 
-Current focus: **T5 - source artwork location**. T1-T4 and T9 are in `DONE.md`.
+Current focus: **T7 - favicon regression tests**. T1-T5 and T9 are in `DONE.md`; T6 and T8 wait on decisions D2 and D3.
 Tasks are ordered by priority; one commit per task.
 Status markers and conventions: [`AGENTS.md`](AGENTS.md) § Task Management.
-
-## T5 - source artwork location
-
-Goal: the 1.09 MB original stays in the repository but out of the published static directory (finding F9).
-
-- [ ] W1: `git mv app/static/images/owlmovement.png assets/source/owlmovement-original.png` — `grep -rn "owlmovement.png" app/ build/` finds nothing
-- [ ] W2: point `SRC` in `tools/make_favicon.py` at the new path — the pipeline rebuilds the committed icons unchanged
-- [ ] W3: record the deploy size change — `du -sh build/static/images` before and after, roughly 1.1 MB smaller
-
-Done when: the static export carries no source artwork and the icons still regenerate from the moved file.
 
 ## T6 - 16 px icon legibility
 
