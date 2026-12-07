@@ -4,9 +4,6 @@ Current focus: nothing is open. T17-T21 closed on 2026-12-07; the register below
 Tasks are ordered by priority; one commit per task.
 Status markers and conventions: [`AGENTS.md`](AGENTS.md) § Task Management.
 
-
-
-
 ## Deferred and blocked
 
 Items land here when a task would otherwise be complete and its remainder is `[B]`, `[C]` or `[D]`.
