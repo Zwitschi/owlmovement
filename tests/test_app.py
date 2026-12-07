@@ -260,6 +260,69 @@ class TestPageBands:
         assert 'eye-divider-strip.webp' in css
 
 
+class TestMusicPage:
+    """The music page, its backdrop and the three links that lead to it (T22)."""
+
+    def test_route_renders(self, client):
+        response = client.get('/music')
+        assert response.status_code == 200
+        html = response.data.decode('utf-8')
+        assert '<body class="page-music">' in html
+        assert 'class="page-band"' in html
+        assert 'Music - Owl Movement' in html
+
+    def test_platforms_and_releases_come_from_json(self, client):
+        html = client.get('/music').data.decode('utf-8')
+        music = CONTENT['music']
+        for platform in music['platforms']:
+            assert platform['url'] in html
+        for release in music['releases']:
+            assert release['title'] in html
+
+    def test_three_surfaces_link_to_the_page(self, client):
+        assert 'href="/music"' in client.get('/').data.decode('utf-8')
+        assert 'href="/music"' in client.get('/bio').data.decode('utf-8')
+        assert 'href="/music"' in client.get('/portfolio').data.decode('utf-8')
+
+    def test_internal_link_does_not_open_a_new_tab(self, client):
+        html = client.get('/').data.decode('utf-8')
+        start = html.index('href="/music"')
+        assert 'target="_blank"' not in html[start:start + 80]
+
+    def test_metadata_is_complete(self):
+        meta = json.loads((Path(__file__).parent.parent / 'metadata.json').read_text())['music']
+        for key in ('title', 'description', 'og_title', 'og_image', 'canonical'):
+            assert meta.get(key), key
+        assert meta['canonical'] == 'https://coreypellizzi.com/music'
+
+    def test_pattern_ships_in_three_formats(self, app):
+        css = (Path(app.static_folder) / 'css' / 'style.css').read_text()
+        backgrounds = Path(app.static_folder) / 'images' / 'backgrounds'
+        for ext in ('avif', 'webp', 'jpg'):
+            assert (backgrounds / f'pattern-music.{ext}').exists(), ext
+        assert '.page-music' in css
+        assert 'pattern-music.avif") type("image/avif")' in css
+
+    def test_pattern_is_dark_enough_for_the_copy(self, app):
+        from PIL import Image
+
+        path = Path(app.static_folder) / 'images' / 'backgrounds' / 'pattern-music.webp'
+        with Image.open(path) as im:
+            raw = im.convert('RGB').resize((60, 20)).tobytes()
+        assert sum(raw) / len(raw) < 60
+
+    def test_export_route_is_listed(self):
+        source = (Path(__file__).parent.parent / 'generate_static.py').read_text()
+        assert "'/music': 'music.html'" in source
+
+    def test_navigation_and_sitemap_include_it(self, client):
+        """A new page nobody can reach is not shipped."""
+        for route in ('/', '/bio', '/portfolio', '/projects', '/contact', '/music'):
+            assert 'href="/music"' in client.get(route).data.decode('utf-8'), route
+        sitemap = client.get('/sitemap.xml').data.decode('utf-8')
+        assert 'https://coreypellizzi.com/music' in sitemap
+
+
 class TestCachePurge:
     """A deploy drops the Cloudflare edge cache through a Netlify build plugin (T21)."""
 

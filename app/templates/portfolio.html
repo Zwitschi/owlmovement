@@ -36,7 +36,7 @@
             <img src="{{ item.image }}" alt="{{ item.title }}" />
           </picture>
           <div class="portfolio-overlay">
-            <a href="{{ item.link }}" target="_blank" class="portfolio-link"
+            <a href="{{ item.link }}" {% if item.link.startswith('http') %}target="_blank" rel="noopener noreferrer"{% endif %} class="portfolio-link"
               >View</a
             >
           </div>

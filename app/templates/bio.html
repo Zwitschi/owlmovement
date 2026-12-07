@@ -34,7 +34,7 @@
           {% for project in featured_projects %}
           <li>
             <strong>
-              {% if project.link %}<a href="{{ project.link }}" target="_blank"
+              {% if project.link %}<a href="{{ project.link }}" {% if project.link.startswith('http') %}target="_blank" rel="noopener noreferrer"{% endif %}
                 >{{ project.title }}</a
               >{% else %}{{ project.title }}{% endif %}
             </strong>
