@@ -2,6 +2,27 @@
 
 This file contains all completed tasks for the project, moved here from the [TODO.md](TODO.md) file for record-keeping and reference.
 
+## 2026-12-07 - Text files normalised to LF
+
+Outcome: the repository stores every text file with LF, and editors are told to write LF. The 30 trailing
+files that were CRLF no longer produce whole-file diffs when a single line changes.
+
+- `.gitattributes`: `* text=auto eol=lf`, with `binary` (`-text -diff`) for png, jpg, gif, ico, webp and the
+  two woff formats
+- `.editorconfig`: `root = true`, LF, final newline, trailing whitespace trimmed, except Markdown, which keeps
+  its meaningful trailing spaces
+- `.gitignore`: the duplicated `build/`, `dist/` and `*.egg-info/` block removed and the file saved as LF
+- renormalisation committed separately from the config change, so the diff is reviewable as content-neutral
+
+Verification, same day: `git ls-files --eol` reports 43 `i/lf` and no `i/crlf`; `git diff --ignore-cr-at-eol`
+between the renormalisation commit and its parent is empty; `git check-attr text eol` gives `auto`/`lf` for text
+and `unset` for the icons; `grep -c '^build/$' .gitignore` prints 1; the suite still reports 35 passing and the
+export still produces a byte-identical `favicon.ico` (md5 `761e3c24…`, 43,485 bytes, equal to the live file).
+
+One trap worth keeping: after `git add --renormalize`, the index keeps the *old* CRLF size in its stat cache, so
+`git status` reports every normalised file as modified while `git diff` shows nothing. `git add -u` refreshes the
+stat data and the status returns to normal.
+
 ## 2026-12-07 - Test suite runs from the repo root
 
 Outcome: `python3 -m pytest -q` starts without a shim, collects all 36 tests and reports 35 passing.

@@ -1,25 +1,14 @@
 # TODO
 
-Current focus: **T2 - line endings and git attributes**. T1 and T9 are in `DONE.md`; the deploy is live on `coreypellizzi.com`.
+Current focus: **T3 - contact page contract**. D1 is answered (links-only), so the route, the tests and `docs/testing.md` can be aligned; T1, T2 and T9 are in `DONE.md`.
 Tasks are ordered by priority; one commit per task.
 Status markers and conventions: [`AGENTS.md`](AGENTS.md) § Task Management.
-
-## T2 - line endings and git attributes
-
-Goal: one normalisation, then no recurring whole-file diffs (findings F4, F10).
-
-- [ ] W1: add `.gitattributes` with `* text=auto eol=lf` plus binary rules for `*.png *.jpg *.gif *.ico *.webp` — `git check-attr text -- README.md` prints `text: set`
-- [ ] W2: renormalise in a commit that contains nothing else (`git add --renormalize .`) — afterwards `git ls-files --eol | grep i/crlf` is empty
-- [ ] W3: add `.editorconfig` with `end_of_line = lf` and `insert_final_newline = true` — saving a file in the editor leaves `git diff` empty
-- [ ] W4: dedupe `.gitignore` and save it as LF, dropping the repeated `build/`, `dist/` and `*.egg-info/` lines 60-62 — `grep -c '^build/$' .gitignore` prints 1
-
-Done when: a fresh clone shows no diff after touching a file. W2 touches every text file, so run it when no other branch is open.
 
 ## T3 - contact page contract
 
 Goal: page, route, tests and docs describe the same contact path (findings F3, F5, F6).
 
-- [C] W1: choose the contact mechanism — question: Netlify Forms, links-only, or Flask mail? Recommended: Netlify Forms if T9/W1 confirms Netlify serves the exported site, links-only as the fallback; Flask mail only with a Python host
+- [x] W1: choose the contact mechanism — decided by the owner 2026-12-07: links-only, no form; the page keeps sending visitors to the social links and the route loses its fake-success stub
 - [ ] W2: apply the choice in `app/__init__.py:91-103` and `app/templates/contact.html` — no code path returns `{"status": "success"}` while discarding the message
 - [ ] W3: replace `test_contact_has_form` (`tests/test_app.py:226`) with an assertion of the shipped contract — the test passes against the page as rendered
 - [ ] W4: rewrite or delete `TestFormValidation` (`tests/test_app.py:332-368`) — no test asserts the removed stub
