@@ -1,21 +1,8 @@
 # TODO
 
-Current focus: **T3 - contact page contract**. D1 is answered (links-only), so the route, the tests and `docs/testing.md` can be aligned; T1, T2 and T9 are in `DONE.md`.
+Current focus: **T4 - asset pipeline reproducibility**. T1, T2, T3 and T9 are in `DONE.md`.
 Tasks are ordered by priority; one commit per task.
 Status markers and conventions: [`AGENTS.md`](AGENTS.md) § Task Management.
-
-## T3 - contact page contract
-
-Goal: page, route, tests and docs describe the same contact path (findings F3, F5, F6).
-
-- [x] W1: choose the contact mechanism — decided by the owner 2026-12-07: links-only, no form; the page keeps sending visitors to the social links and the route loses its fake-success stub
-- [ ] W2: apply the choice in `app/__init__.py:91-103` and `app/templates/contact.html` — no code path returns `{"status": "success"}` while discarding the message
-- [ ] W3: replace `test_contact_has_form` (`tests/test_app.py:226`) with an assertion of the shipped contract — the test passes against the page as rendered
-- [ ] W4: rewrite or delete `TestFormValidation` (`tests/test_app.py:332-368`) — no test asserts the removed stub
-- [ ] W5: correct `docs/testing.md` (lines 23, 56, 125, 210-214, 220): drop the form claims, `--cov=run`, `pytest==7.4.0`, `pytest-flask`, and the win32/Python 3.10 banner — every command left in the document was run in this repo
-- [ ] W6: state in `README.md` how a visitor reaches Corey — the paragraph matches the shipped route
-
-Done when: `python3 -m pytest -q` is green and `grep -ri "contact form" README.md docs/` returns nothing the code contradicts.
 
 ## T4 - asset pipeline reproducibility
 

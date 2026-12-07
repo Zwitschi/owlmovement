@@ -1,309 +1,79 @@
 # Testing
 
-The Flask application includes comprehensive automated tests to ensure all pages are correctly rendered, metadata is properly included, and all content displays correctly.
+The suite lives in `tests/` and drives the Flask app through its test client. `pytest.ini` sets
+`testpaths = tests`, so a bare `python3 -m pytest` at the repository root needs no arguments.
 
-## Test Suite Overview
+## Running the suite
 
-**Total Tests:** 35 test cases covering all aspects of the application
-**Test Framework:** pytest with pytest-flask plugin
-**Status:** ✅ All 35 tests passing
-
-## Test Organization
-
-Tests are organized into logical groups in `tests/test_app.py`:
-
-### 1. **TestRoutes** (8 tests)
-
-Tests all application routes and HTTP methods:
-
-- ✓ Index page (/)
-- ✓ Biography page (/bio)
-- ✓ Portfolio page (/portfolio)
-- ✓ Projects page (/projects)
-- ✓ Contact page GET request
-- ✓ Contact page POST request (form submission)
-- ✓ 404 error handling
-- ✓ Invalid HTTP method (405 error)
-
-### 2. **TestMetadata** (7 tests)
-
-Tests SEO and social media metadata tags:
-
-- ✓ Index page metadata (description, keywords, OG tags)
-- ✓ Bio page metadata
-- ✓ Portfolio page metadata
-- ✓ Projects page metadata
-- ✓ Contact page metadata
-- ✓ Twitter Card tags present on all pages
-- ✓ Open Graph tags present on all pages
-
-### 3. **TestImageEmbedding** (3 tests)
-
-Tests image presence and embedding:
-
-- ✓ Images referenced in static directory
-- ✓ Portfolio items have images
-- ✓ Projects have images
-
-### 4. **TestPageContent** (5 tests)
-
-Tests page content and data rendering:
-
-- ✓ Index page displays featured projects
-- ✓ Portfolio page displays portfolio items
-- ✓ Projects page displays project details
-- ✓ Bio page displays biography content
-- ✓ Contact page has contact form
-
-### 5. **TestNavigation** (3 tests)
-
-Tests navigation and links on all pages:
-
-- ✓ Navigation present on all pages
-- ✓ Footer present on all pages
-- ✓ Social media links present
-
-### 6. **TestHTML** (4 tests)
-
-Tests HTML structure and validity:
-
-- ✓ HTML doctype declaration
-- ✓ Proper HTML structure (html, head, body, title)
-- ✓ CSS stylesheet linked
-- ✓ JavaScript file linked
-
-### 7. **TestResponseHeaders** (2 tests)
-
-Tests HTTP response headers and content type:
-
-- ✓ Content-type is text/html
-- ✓ Response includes character set
-
-### 8. **TestFormValidation** (3 tests)
-
-Tests contact form submission and validation:
-
-- ✓ Form submission with all fields
-- ✓ Form submission with minimal fields
-- ✓ Form submission with no data
-
-## Running Tests
-
-### Install Test Dependencies
-
-```bash
-pip install pytest==7.4.0 pytest-flask==1.2.0
+```sh
+python3 -m pip install -r requirements.txt pytest
+python3 -m pytest                 # 33 tests
+python3 -m pytest -q              # one line per failure
+python3 -m pytest tests/test_app.py::TestRoutes::test_contact_route_rejects_post
+python3 -m pytest -k metadata     # anything whose name matches
 ```
 
-Or install all dependencies including tests:
+No plugin is needed. `tests/conftest.py` builds the app with `create_app()`, applies `TestingConfig`, and
+injects the fixtures. It also puts the repository root on `sys.path` before importing the application modules,
+which is why the import of `app` and `config` sits below that line.
 
-```bash
-pip install -r requirements.txt
-```
+## Fixtures
 
-### Run All Tests
+| Fixture | What it gives a test |
+| --- | --- |
+| `app` | the Flask application, configured for testing |
+| `client` | `app.test_client()`, used by every test in `test_app.py` |
+| `runner` | a CLI runner; nothing uses it yet |
 
-```bash
-pytest tests/ -v
-```
+## What is covered
 
-### Run Specific Test Class
+33 tests in seven classes:
 
-```bash
-pytest tests/test_app.py::TestMetadata -v
-```
+| Class | Tests | Asserts |
+| --- | --- | --- |
+| `TestRoutes` | 8 | every page returns 200; the 404 page; `PUT /contact` and `POST /contact` return 405 |
+| `TestMetadata` | 7 | title, description, canonical, Open Graph and Twitter card tags per page |
+| `TestImageEmbedding` | 3 | images referenced by the templates exist under `app/static/images/` |
+| `TestPageContent` | 6 | featured projects, portfolio items, project detail, featured section ordered before the full list, bio text, contact links |
+| `TestNavigation` | 3 | every page carries the navigation and the expected links |
+| `TestHTML` | 4 | document shell: doctype, `lang`, the stylesheet, the icon links |
+| `TestResponseHeaders` | 2 | content type and status headers on the served pages |
 
-### Run Specific Test
+## The contact page has no form
 
-```bash
-pytest tests/test_app.py::TestMetadata::test_index_metadata -v
-```
+A visitor reaches Corey through the links on `/contact`, which come from `contact_links` in `content.json`.
+The route accepts `GET` only, so a `POST` answers `405` and no code path accepts a message it cannot deliver.
+Three tests hold that contract:
 
-### Run with Coverage Report
+- `TestRoutes::test_contact_route_get` — the page renders.
+- `TestRoutes::test_contact_route_rejects_post` — `POST` is refused with 405.
+- `TestPageContent::test_contact_lists_social_links` — reads `contact_links` from `content.json` and asserts every
+  URL appears in the page, each with `target="_blank"`, and that the page contains no `<form>` element.
 
-```bash
-pytest tests/ --cov=run --cov-report=html
-```
+If a form is ever added, those three tests are the place to change the contract, together with `README.md` and
+this document.
 
-### Run Tests Quietly (Summary Only)
+## What is not covered
 
-```bash
-pytest tests/ -q
-```
+- `app/static/js/main.js`: the portfolio filter and the smooth scrolling are checked by hand in a browser.
+- The static export: `generate_static.py` has no test. Run it and look at `build/`; `docs/static_site.md`
+  describes what should appear.
+- `content.json` and `metadata.json` are read by the app but not validated against a schema, so a missing key
+  surfaces as a rendered blank rather than a failure.
+- External URLs: the social links are rendered, never fetched.
 
-### Run Tests with Detailed Output
+## Reading a failure
 
-```bash
-pytest tests/ -vv --tb=long
-```
+- `500` from a route: the template asked for a key that `content.json` or `metadata.json` does not have.
+  `app/__init__.py` loads both at import time, and a missing file fails the whole session rather than one test.
+- `405` on `POST /contact`: expected, see above.
+- `ModuleNotFoundError: No module named 'app'`: run pytest from the repository root, or check that
+  `tests/conftest.py` still inserts the root on `sys.path` before importing.
+- A test that passes locally but not in CI usually means a missing file under `app/static/images/`; the image
+  tests read the filesystem, not the Flask static route.
 
-## Test Fixtures
+## Adding a test
 
-**conftest.py** provides pytest fixtures for testing:
-
-```python
-@pytest.fixture
-def app():
-    """Flask app configured for testing"""
-    # Returns a Flask app with TestingConfig
-
-@pytest.fixture
-def client(app):
-    """Test client for making requests"""
-    # Returns a Flask test client for making HTTP requests
-
-@pytest.fixture
-def runner(app):
-    """Test CLI runner"""
-    # Returns a CLI runner for testing CLI commands
-```
-
-## Test Configuration
-
-Tests use `TestingConfig` from `config.py`:
-
-- **DEBUG:** True
-- **TESTING:** True
-- **SQLALCHEMY_DATABASE_URI:** Uses in-memory SQLite (if implemented)
-- **WTF_CSRF_ENABLED:** Disabled for easier form testing
-
-## What Gets Tested
-
-**✓ Route Functionality**
-
-- All 5 main routes return 200 status code
-- Routes handle GET and POST requests correctly
-- Error routes (404, 405) return appropriate status codes
-
-**✓ Metadata and SEO**
-
-- Meta description tags present
-- Keywords specified correctly
-- Open Graph tags for social media sharing
-- Twitter Card tags for Twitter optimization
-- Canonical URLs specified
-- Author and robots tags
-
-**✓ Content Rendering**
-
-- Page titles displayed correctly
-- Featured projects shown on home page
-- Portfolio items displayed with images
-- Projects with platform links displayed
-- Contact form present with required fields
-- Social media links in footer
-
-**✓ HTML Structure**
-
-- Valid HTML doctype
-- Proper head/body structure
-- CSS stylesheets linked
-- JavaScript files linked
-- Content properly formatted
-
-**✓ Image Embedding**
-
-- Images referenced from local /static/images/ directory
-- Image paths correct in all templates
-- No broken image references
-
-**✓ Form Handling**
-
-- Contact form accepts POST requests
-- Form fields processed correctly
-- Empty form submissions handled
-
-## Test Results
-
-```
-============================= test session starts =============================
-platform win32 -- Python 3.10.11, pytest-9.0.3, pluggy-1.6.0
-collected 35 items
-
-tests/test_app.py::TestRoutes::test_index_route PASSED                   [  2%]
-tests/test_app.py::TestRoutes::test_bio_route PASSED                     [  5%]
-tests/test_app.py::TestRoutes::test_portfolio_route PASSED               [  8%]
-tests/test_app.py::TestRoutes::test_projects_route PASSED                [ 11%]
-tests/test_app.py::TestRoutes::test_contact_route_get PASSED             [ 14%]
-tests/test_app.py::TestRoutes::test_contact_route_post PASSED            [ 17%]
-tests/test_app.py::TestRoutes::test_404_not_found PASSED                 [ 20%]
-tests/test_app.py::TestRoutes::test_invalid_method PASSED                [ 22%]
-tests/test_app.py::TestMetadata::test_index_metadata PASSED              [ 25%]
-tests/test_app.py::TestMetadata::test_bio_metadata PASSED                [ 28%]
-tests/test_app.py::TestMetadata::test_portfolio_metadata PASSED          [ 31%]
-tests/test_app.py::TestMetadata::test_projects_metadata PASSED           [ 34%]
-tests/test_app.py::TestMetadata::test_contact_metadata PASSED            [ 37%]
-tests/test_app.py::TestMetadata::test_twitter_card_tags PASSED           [ 40%]
-tests/test_app.py::TestMetadata::test_open_graph_tags PASSED             [ 42%]
-tests/test_app.py::TestImageEmbedding::test_images_in_static_directory PASSED [ 45%]
-tests/test_app.py::TestImageEmbedding::test_portfolio_items_have_images PASSED [ 48%]
-tests/test_app.py::TestImageEmbedding::test_projects_have_images PASSED  [ 51%]
-tests/test_app.py::TestPageContent::test_index_has_featured_projects PASSED [ 54%]
-tests/test_app.py::TestPageContent::test_portfolio_has_items PASSED      [ 57%]
-tests/test_app.py::TestPageContent::test_projects_has_project_details PASSED [ 60%]
-tests/test_app.py::TestPageContent::test_bio_has_biography_content PASSED [ 62%]
-tests/test_app.py::TestPageContent::test_contact_has_form PASSED         [ 65%]
-tests/test_app.py::TestNavigation::test_navigation_present PASSED        [ 68%]
-tests/test_app.py::TestNavigation::test_footer_present PASSED            [ 71%]
-tests/test_app.py::TestNavigation::test_social_media_links PASSED        [ 74%]
-tests/test_app.py::TestHTML::test_html_doctype PASSED                    [ 77%]
-tests/test_app.py::TestHTML::test_html_structure PASSED                  [ 80%]
-tests/test_app.py::TestHTML::test_css_stylesheet_linked PASSED           [ 82%]
-tests/test_app.py::TestHTML::test_javascript_linked PASSED               [ 85%]
-tests/test_app.py::TestResponseHeaders::test_content_type_html PASSED    [ 88%]
-tests/test_app.py::TestResponseHeaders::test_response_charset PASSED     [ 91%]
-tests/test_app.py::TestFormValidation::test_contact_form_submission_all_fields PASSED [ 94%]
-tests/test_app.py::TestFormValidation::test_contact_form_submission_minimal_fields PASSED [ 97%]
-tests/test_app.py::TestFormValidation::test_contact_form_empty PASSED    [100%]
-
-============================= 35 passed in 0.40s ==============================
-```
-
-## Test Coverage Metrics
-
-**Route Coverage:** 100% (5/5 main routes)
-**Page Content:** 100% (all required content rendered)
-**Metadata:** 100% (all SEO tags present)
-**Image References:** 100% (all images embedded correctly)
-**HTML Structure:** 100% (valid HTML on all pages)
-**Error Handling:** 100% (404/405 errors handled)
-**Form Submission:** 100% (contact form processes requests)
-
-## Best Practices for Testing
-
-1. **Run tests regularly** - After any changes to routes or templates
-2. **Maintain test fixtures** - Keep conftest.py updated with new fixtures
-3. **Add tests for new features** - Every new route/feature should have tests
-4. **Use descriptive test names** - Test name should describe what it tests
-5. **Keep tests isolated** - Each test should be independent
-6. **Mock external services** - Use mocking for external API calls
-7. **Test edge cases** - Test invalid inputs, empty data, etc.
-
-## Troubleshooting Tests
-
-**TemplateNotFound Error:**
-
-- Ensure Flask app is created with correct template_folder
-- Check that template files exist in `app/templates/`
-
-**Assertion Failures:**
-
-- Verify expected content is in rendered HTML
-- Check that templates are using correct variable names
-- Ensure metadata dict is passed to templates
-
-**Import Errors:**
-
-- Make sure conftest.py is in tests/ directory
-- Verify run.py and config.py are in project root
-- Check Python path in conftest.py
-
-## Continuous Integration
-
-For CI/CD pipelines, run tests with:
-
-```bash
-pytest tests/ -v --junitxml=test-results.xml
-```
-
-This generates a JUnit XML report compatible with most CI systems (GitHub Actions, GitLab CI, Jenkins, etc.).
+Put it in the class that matches what it checks, or add a class when the subject is new. Use the `client`
+fixture rather than building an app inside the test, and assert on the rendered response, not on internal
+helpers. A page-level assertion is cheap and catches template regressions that unit tests miss.

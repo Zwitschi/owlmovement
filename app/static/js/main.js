@@ -4,7 +4,6 @@
 
 document.addEventListener("DOMContentLoaded", function () {
   initializePortfolioFilters();
-  initializeFormValidation();
 });
 
 /**
@@ -65,47 +64,6 @@ function initializePortfolioFilters() {
       });
     });
   });
-}
-
-/**
- * Contact form validation
- */
-function initializeFormValidation() {
-  const contactForm = document.querySelector(".contact-form");
-  if (!contactForm) return;
-
-  contactForm.addEventListener("submit", function (e) {
-    e.preventDefault();
-
-    const name = document.getElementById("name").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const subject = document.getElementById("subject").value.trim();
-    const message = document.getElementById("message").value.trim();
-
-    // Basic validation
-    if (!name || !email || !subject || !message) {
-      alert("Please fill in all required fields");
-      return;
-    }
-
-    if (!isValidEmail(email)) {
-      alert("Please enter a valid email address");
-      return;
-    }
-
-    // Submit form (would be handled by Flask backend)
-    console.log("Form submitted:", { name, email, subject, message });
-    alert("Thank you for your message! I will get back to you soon.");
-    contactForm.reset();
-  });
-}
-
-/**
- * Email validation helper
- */
-function isValidEmail(email) {
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  return emailRegex.test(email);
 }
 
 /**

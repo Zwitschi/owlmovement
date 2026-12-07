@@ -1,8 +1,18 @@
 """
 Unit tests for the Flask application routes and functionality.
-Tests all pages, metadata rendering, image embedding, and form submission.
+Tests all pages, metadata rendering, image embedding, and the contact links.
 """
+import json
+from pathlib import Path
+
 import pytest
+
+CONTENT = json.loads((Path(__file__).parent.parent / 'content.json').read_text())
+CONTACT_URLS = [
+    link['url']
+    for group in CONTENT['contact_links']
+    for link in group['links']
+]
 
 
 class TestRoutes:
@@ -40,15 +50,14 @@ class TestRoutes:
         assert b'Contact' in response.data
         assert b'contact' in response.data.lower()
 
-    def test_contact_route_post(self, client):
-        """Test the contact page POST request (form submission)."""
+    def test_contact_route_rejects_post(self, client):
+        """The contact page offers links, not a form, so it accepts GET only."""
         response = client.post('/contact', data={
             'name': 'Test User',
             'email': 'test@example.com',
-            'subject': 'Test Subject',
             'message': 'Test message content'
-        }, follow_redirects=True)
-        assert response.status_code == 200
+        })
+        assert response.status_code == 405
 
     def test_404_not_found(self, client):
         """Test 404 error page for non-existent route."""
@@ -223,16 +232,16 @@ class TestPageContent:
         # Check for biography-related content
         assert 'bio' in data.lower() or 'about' in data.lower() or 'journey' in data.lower()
 
-    def test_contact_has_form(self, client):
-        """Test that contact page has contact form."""
+    def test_contact_lists_social_links(self, client):
+        """The contact page sends visitors to every contact link and renders no form."""
         response = client.get('/contact')
         assert response.status_code == 200
         data = response.data.decode('utf-8')
 
-        # Check for form elements
-        assert 'form' in data.lower()
-        assert 'email' in data.lower()
-        assert 'message' in data.lower()
+        assert '<form' not in data.lower()
+        for url in CONTACT_URLS:
+            assert url in data
+        assert data.count('target="_blank"') >= len(CONTACT_URLS)
 
 
 class TestNavigation:
@@ -329,35 +338,3 @@ class TestResponseHeaders:
         assert response.content_type is not None
 
 
-class TestFormValidation:
-    """Test suite for form validation and submission."""
-
-    def test_contact_form_submission_all_fields(self, client):
-        """Test contact form submission with all fields."""
-        response = client.post('/contact', data={
-            'name': 'John Doe',
-            'email': 'john@example.com',
-            'subject': 'Inquiry',
-            'message': 'This is a test message'
-        }, follow_redirects=True)
-
-        # Should return 200 (success or redirect)
-        assert response.status_code == 200
-
-    def test_contact_form_submission_minimal_fields(self, client):
-        """Test contact form submission with minimal fields."""
-        response = client.post('/contact', data={
-            'name': 'Jane',
-            'email': 'jane@example.com',
-            'message': 'Test'
-        })
-
-        # Should handle POST request
-        assert response.status_code in [200, 302]
-
-    def test_contact_form_empty(self, client):
-        """Test contact form submission with no data."""
-        response = client.post('/contact', data={})
-
-        # Should still respond (with or without validation)
-        assert response.status_code in [200, 302, 400]

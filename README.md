@@ -88,7 +88,11 @@ The Flask application provides the following routes:
 | `/bio`       | GET       | Biography page     |
 | `/portfolio` | GET       | Portfolio showcase |
 | `/projects`  | GET       | Projects details   |
-| `/contact`   | GET, POST | Contact form page  |
+| `/contact`   | GET       | Contact and support links |
+
+There is no contact form. A visitor reaches Corey through the links listed on `/contact`, which come from
+`contact_links` in `content.json` (social profiles, shop, Ko-fi and similar). The route answers `GET` only, so a
+`POST` to it returns `405`, and nothing on the site pretends to deliver a message.
 
 ### Running the Application
 
@@ -228,7 +232,6 @@ To add or update content:
 **JavaScript** (`app/static/js/main.js`)
 
 - Portfolio filter functionality
-- Contact form validation
 - Smooth scroll navigation
 - Event handling and DOM manipulation
 
@@ -269,10 +272,9 @@ Each page extends the base template and provides its own content:
    - Links to external platforms
    - Featured shows and collaborations section
 
-5. **contact.html** - Contact form
-   - Contact form with validation
-   - Social media links
-   - Support/donation links
+5. **contact.html** - Contact page
+   - Grouped social, platform and support links from `contact_links`
+   - No form: the application does not accept messages
 
 ### Template Variables
 

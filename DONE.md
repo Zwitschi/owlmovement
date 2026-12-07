@@ -2,6 +2,28 @@
 
 This file contains all completed tasks for the project, moved here from the [TODO.md](TODO.md) file for record-keeping and reference.
 
+## 2026-12-07 - Contact page is links-only, and the suite is green
+
+Outcome: the contact page, its route, the tests and the documentation say the same thing. Visitors reach Corey
+through the links on `/contact`; nothing accepts a message it cannot deliver.
+
+- `app/__init__.py`: `@app.route('/contact')`, `GET` only; the branch that answered `{"status": "success"}` and
+  dropped the payload is gone, and the now-unused `request`/`jsonify` imports went with it
+- `app/static/js/main.js`: removed the contact-form handler and its email helper, 41 lines of code that could
+  never run because the page has no form
+- `tests/test_app.py`: `test_contact_has_form` became `test_contact_lists_social_links`, which reads
+  `contact_links` from `content.json` and asserts every URL renders with `target="_blank"` and no `<form>` exists;
+  `test_contact_route_post` became `test_contact_route_rejects_post`; `TestFormValidation` is deleted
+- `docs/testing.md`: rewritten for the real suite — 33 tests in seven classes, `pytest.ini`, the fixtures, the
+  contact contract, and an explicit list of what is not covered
+- `README.md`: the routes table says `GET` for `/contact`, with a paragraph naming `contact_links` as the path and
+  stating that no form exists
+
+Verification, same day: `python3 -m pytest -q` reports 33 passed in 0.3 s; a test client shows `GET /contact` 200,
+`POST` 405, `PUT` 405; `python3 generate_static.py` produces 30 files with no `<form>` in `build/contact.html` and
+no form handler in `build/static/js/main.js`; `grep -ri 'contact form' README.md docs/` only matches the sentence
+that says there is none.
+
 ## 2026-12-07 - Text files normalised to LF
 
 Outcome: the repository stores every text file with LF, and editors are told to write LF. The 30 trailing

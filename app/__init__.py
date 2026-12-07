@@ -3,7 +3,7 @@ Flask application package.
 """
 import json
 from pathlib import Path
-from flask import Flask, render_template, request, jsonify
+from flask import Flask, render_template
 from config import Config
 
 
@@ -88,14 +88,10 @@ def create_app():
                                featured_projects=FEATURED_PROJECTS,
                                social_media=SOCIAL_MEDIA)
 
-    @app.route('/contact', methods=['GET', 'POST'])
+    @app.route('/contact')
     def contact():
-        """Contact page"""
+        """Contact page. Visitors reach out through the links on the page; there is no form."""
         meta = PAGE_METADATA.get('contact', {})
-        if request.method == 'POST':
-            # TODO: Save message to database or send email
-            return jsonify({'status': 'success', 'message': 'Message sent successfully!'})
-
         return render_template('contact.html',
                                title=meta.get('title', 'Contact'),
                                meta=meta,

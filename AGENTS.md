@@ -125,7 +125,7 @@ The four decisions that gate T3, T6, T8 and T9 are the first work item of each t
 | Dev server | `python3 app.py` | Flask debug on port 5000 |
 | Static export | `python3 generate_static.py` | deletes `build/` first, then rewrites pages and copies `app/static` |
 | Rebuild icons | `python3 tools/make_favicon.py` | needs `vtracer` and ImageMagick; `--preview` stops after the transparent PNG |
-| Tests | `python3 -m pytest -q` | 36 tests; currently cannot start, see T1 |
+| Tests | `python3 -m pytest -q` | 33 tests, `testpaths` pinned by `pytest.ini` |
 | Serve the export | `python3 -m http.server 8000 --directory build/` | run `generate_static.py` first |
 | Inspect the icon | `identify app/static/images/favicon.ico` | expect 16, 32, 48, 64, 128 |
 | Preview a vector | `magick -background none app/static/images/owlmovement.svg -resize 256x256 /tmp/preview.png` | composite over a background before judging transparency |
@@ -163,7 +163,7 @@ Order matters: run `tools/make_favicon.py` before `generate_static.py`, because 
 
 Use the first option that applies, and record the command you ran on the work item:
 
-1. `python3 -m pytest -q` for route, metadata, and template behaviour (blocked until T1 is fixed; until then the suite needs a shim and one test fails on the contact page, see T3).
+1. `python3 -m pytest -q` for route, metadata, and template behaviour; it runs green and takes well under a second.
 2. `python3 generate_static.py` for template or asset changes, then confirm the new files appear in `build/static/`.
 3. `identify app/static/images/favicon.ico` plus a visual check at 16, 32, 64, and 128 px for icon changes.
 4. A Flask test client request for anything served: `client.get('/static/images/...')` must return 200 with the right content type.
@@ -175,16 +175,14 @@ If a check cannot run, leave the item `[A]` or `[C]`, write the failing command 
 
 | Trap | Symptom | What to do |
 | --- | --- | --- |
-| `tests/conftest.py` imports `from run import create_app` | `ModuleNotFoundError: No module named 'run'`, suite collects nothing | the module is `app.py`; fix the import before trusting any test result (T1) |
-| `test_contact_has_form` asserts a form | one failing test on a page that has social links only | the page has no form; the test is stale (T3) |
-| `POST /contact` is a stub | JSON `{"status": "success"}` while the message is discarded | do not describe contact as working (T3) |
+| `POST /contact` returns 405 | a client or script posts to the contact page | expected: the page is links-only by decision (T3), and `TestRoutes::test_contact_route_rejects_post` holds it |
 | `generate_static.py` deletes `build/` | icon pipeline scratch files vanish | run `tools/make_favicon.py` first, or fix T4 |
 | `vtracer` API differs from the README snippet | `AttributeError: convert_image_to_svg_py` | use `vtracer.convert_file(src, dst, vtracer.Config(...))` |
 | `from PIL import Image, Filter` | `ImportError` | the filter module is `PIL.ImageFilter` |
 | Flask not installed for the system interpreter | `ModuleNotFoundError: No module named 'flask'` | `python3 -m pip install --user 'Flask==3.1.1'` |
 | Icon previews look wrong on a dark background | a correct transparent SVG appears as a dark block when composited over `#111` | check alpha numerically (`getpixel` at a corner returns `(0,0,0,0)`) before concluding the trace lost its transparency |
 | 256 px inside the `.ico` | icon file jumps from 42 KB to ~128 KB | 256 px ships as `favicon-256.png`, not in the `.ico` |
-| `docs/testing.md` claims | "form handling works", `--cov=run`, pytest 7.4.0 | the document is stale; verify against `tests/` before quoting it (T3) |
+| `git status` lists every file as modified after a renormalisation | the index keeps the old CRLF size in its stat cache | `git add -u` refreshes it; `git diff` was already empty |
 | 1.09 MB `owlmovement.png` sits in `app/static/images/` | publishes with every deploy although no template uses it | source art belongs outside `app/static` (T5) |
 
 ## What not to do
